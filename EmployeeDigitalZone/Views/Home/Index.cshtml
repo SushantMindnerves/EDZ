@@ -1,0 +1,103 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+ 
+                @*<div id="content" class="col-xs-12">
+                 
+                    <section id="masonry-container" class="masonry-blocks">
+                        <div class="masonry-holder">
+
+                            <article class="block wow fadeInUp" data-wow-delay="0.6s">
+                                <div class="block-holder">
+                                    <div class="video-holder">
+
+                                        <img src="~/All_EDZ_Images/Vinod Tanti – CMD-(370X330).jpg" alt="image description">
+                                    </div>
+                                    <time datetime="2011-01-12"><a href="#">25th May - Travel</a></time>
+                                    <h2><a href="@Url.Action("singlepost", "Home")">I get up in the morning looking for adventure.</a></h2>
+                                    <div class="info">
+                                        <strong class="count comment-count"><span class="icon ico-comment"></span><a href="#">25 comments</a></strong>
+                                        <strong class="count share-count"><span class="icon ico-share"></span><a href="#">138 shares</a></strong>
+                                    </div>
+                                    <div class="descr">
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt...</p>
+                                        <a href="@Url.Action("singlepost", "Home")" class="link-more">Read more</a>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="block wow fadeInUp" data-wow-delay="0.6s">
+                                <div class="block-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:CEOConnect()"><img src="~/All_EDZ_Images/Ashwani Kumar - CEO-(370X330).jpg" alt="image description"></a>
+                                    </div>
+                                    <time datetime="2011-01-12"><a href="javascript:CEOConnect()">CEO-Connect</a></time>
+                                    <h2><a href="javascript:CEOConnect()">Grieience forum addressed by CEO</a></h2>
+                                    <div class="info">
+                                        <strong class="count comment-count"><span class="icon ico-comment"></span><a href="#">25 comments</a></strong>
+                                        <strong class="count share-count"><span class="icon ico-share"></span><a href="#">138 shares</a></strong>
+                                    </div>
+                                    <div class="descr">
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt...</p>
+                                        <a href="javascript:CEOConnect()" class="read-more">Read more</a>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="block wow fadeInUp" data-wow-delay="0.6s">
+                                <div class="block-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:CHROConnect()"><img src="~/All_EDZ_Images/Manjusha Raulkar – CHRO-(370X330).jpg" alt="image description"></a>
+                                    </div>
+                                    <time datetime="2011-01-12"><a href="javascript:CHROConnect()">CHRO-Connect</a></time>
+                                    <h2><a href="javascript:CHROConnect()">Used to express Thoughs and rasie concerns with HR team </a></h2>
+                                    <div class="info">
+                                        <strong class="count comment-count"><span class="icon ico-comment"></span><a href="#">25 comments</a></strong>
+                                        <strong class="count share-count"><span class="icon ico-share"></span><a href="#">138 shares</a></strong>
+                                    </div>
+                                    <div class="descr">
+                                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt...</p>
+                                        <a href="javascript:CHROConnect()" class="link-more">Read more</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                </div>*@
+
+          
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+
+function windchimpsPost() {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    window.open("https://ses.suzlon.com/SuzlonExp?DomainId=" + session.DomainID, 'blank').focus();
+
+        }
+     function CEOConnect() {
+        window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+    }
+
+    function CHROConnect() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://ses.suzlon.com/CHROConnect/",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+</script>

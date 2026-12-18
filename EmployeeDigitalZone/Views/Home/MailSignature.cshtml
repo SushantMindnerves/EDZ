@@ -1,0 +1,78 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Mail Signature</title>
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 97vh;
+        }
+
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            max-width: 700px;
+            text-align: center;
+            min-width: 600px;
+            min-height: 70vh
+        }
+
+        #imagePreview {
+            margin-top: 20px;
+            max-width: 100%;
+        }
+        .info {
+            margin-top: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            @using (Html.BeginForm("UploadImage", "Home", null, FormMethod.Post, new { enctype = "multipart/form-data", role = "form", @id = "form" }))
+            {
+                <div>
+                    <h2>Upload Image</h2>
+                    <div style="display: flex; margin-left: 3%; ">
+                        <div><input type="file" id="uploadInput" name="file" accept="image/*" style="height: 5vh;"></div>
+                        <div><button type="submit" style="background-color: teal; border-radius: 5px; height: 5vh;">Upload</button></div>
+                    </div>
+                    <img id="uploadedImage" src="~/images/Signature/SuzlonSignature.jpg" style="margin-top: 10px; height: 60vh; border: 1px solid #ccc;" />
+                    <div class="info">
+                        <p><strong>Image Size:</strong> <span id="imageSize">@Html.Raw(ViewBag.FileSizeKB)</span></p>
+                        <p><strong>Image Path:</strong> <span id="imagePath">@Html.Raw(ViewBag.ImagePath)</span></p>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    
+    <script type="text/javascript">
+        document.getElementById('imagePath').addEventListener('click', function () {
+            var imagePath = this.innerText.trim(); // Get the text content of the span
+            navigator.clipboard.writeText(imagePath) // Copy the text to the clipboard
+                .then(function () {
+                    alert('Image path copied to clipboard');
+                })
+                .catch(function (error) {
+                    console.error('Unable to copy image path: ', error);
+                    alert('Failed to copy image path to clipboard. Please try again.');
+                });
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@using System.Configuration;
+
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <div class="container ">
+        <div class="row ">
+
+            <div class="col-md-12">
+                <div class="tabs">
+                    <div class="tab-nav-wrapper">
+                        <ul>
+                            <li class="active"><a href="#tab1">People One Manual</a></li>
+                        </ul>
+                    </div>
+                    <div class="tab-content-wrapper">
+                        <div id="tab1" class="tab-content" >
+                            <div class="col-md-4">
+                                <a class="btn btn-primary btn-sm button btn-warning" style="display:flex;align-items:center;" href="~/UserManual/Process Manual Attendance Module for Suzlon.pdf" target="_blank" role="button">Process Manual Attendance <br/>Module </a>
+                            </div>
+                            <div class="col-md-4">
+                                <a class="btn btn-primary btn-sm button btn-warning" style="display:flex;align-items:center;" href="~/UserManual/Process Manual Leave Module for Suzlon.pdf" target="_blank" role="button">Process Manual Leave <br/>Module</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</article>
+
+
+
+<style>
+    .height_header {
+        /*height: 80px;*/
+        height: 115px;
+    }
+
+
+    .tabs {
+        height: 1475px;
+        width: 100%;
+        text-align: left;
+    }
+
+    .tab-nav-wrapper {
+        width: 100%;
+        position: relative !important;
+        z-index: 999 !important;
+        top: 3px;
+    }
+
+    .tabs ul {
+        display: block;
+        /*width: max-content;*/
+        margin: 0px;
+        padding-inline-start: 5px;
+    }
+
+        .tabs ul li {
+            display: inline-block;
+            /*border: 1px solid grey;*/
+            /*border-bottom: 3px solid blue;*/
+            background-color: lightgrey;
+            border-radius: 8px;
+            color: black;
+        }
+
+            .tabs ul li.active {
+                /*border: 1px solid black;
+                border-bottom: 3px solid white;*/
+                border-radius: 8px 8px 0 0;
+                background: #023b72;
+            }
+
+            .tabs ul li a {
+                text-decoration: none;
+                /*color: white;*/
+                /*padding: 30px;*/
+                padding: 70px;
+                line-height: 40px;
+            }
+
+    .tab-content-wrapper {
+        position: relative !important;
+        z-index: 1 !important;
+        /*border: 3px solid blue;*/
+        padding: 20px;
+        min-height: 40px;
+    }
+
+    .tab-nav-wrapper ul li.active a {
+        color: white !important;
+    }
+
+    a:hover {
+        color: black;
+    }
+    .button {
+        height: 50px;
+        width: 100%;
+        justify-content: center;
+       
+    }
+    .btn-primary {
+        background: rgba(21,142,163,1) !important;
+    }
+</style>
+<style>
+    .overlay-thumbnail {
+        top: 40% !important;
+    }
+
+    .nav-tabs > li.active > a, .nav-tabs > li.active > a:hover, .nav-tabs > li.active > a:focus {
+        color: #ffffff !important;
+        cursor: default;
+        background-color: navy !important;
+        border: 1px solid #ddd;
+        border-bottom-color: transparent;
+    }
+
+    ul.grid_list li img {
+        /*width: 234.3px;*/
+        width: 264.3px;
+        height: 200px;
+        margin-bottom: 6px;
+        object-fit: cover;
+    }
+
+    ul.grid_list li {
+        position: relative;
+        z-index: 101;
+        width: 264.3px;
+        height: auto;
+        float: left;
+        margin: 0 0 25px 25px;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $(".tab-nav-wrapper li.active").click();
+        $($(".tab-nav-wrapper li.active a").attr("href")).show();
+
+        $(".tab-nav-wrapper li").click(function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            $(".tab-nav-wrapper li").removeClass("active");
+            $(this).addClass("active");
+
+            var target = $(this).find("a").attr("href");
+            $(".tab-content-wrapper").find(".tab-content").hide();
+            $(".tab-content-wrapper").find(target).show();
+        })
+    });
+</script>

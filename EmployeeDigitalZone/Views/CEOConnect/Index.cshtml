@@ -1,0 +1,63 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "CEOConnect";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<div style="display:flex;justify-content:flex-end;margin-right:20px;">
+    <a href="@Url.Action("Index","Home")" class="btn " style="background:#003b72 !important ;color:white;margin-top:10px; margin-bottom:-10px;"><i class="fa fa-arrow-left"></i> Back</a>
+</div>
+<br />
+
+<div class="container-fluid p-0">
+    @*<div class="d-flex justify-content-center align-items-center w-100" style="background-color: #003b72; color: #fff;">
+            <h2 style="font-size:1.70rem; margin: 0;">CEO Connect</h2>
+        </div>*@
+    <div class="row">
+        <div class="col-md-4 ">
+            <img src="~/All_EDZ_Images/Connect-Home page-CEO-Photo.jpg" title="Mr. Ashwami Kumar" style="width:95%; margin-top:3% ;margin-left:30px" />
+        </div>
+        <div class="col-md-5" style="margin-top:3% ;font-size:13px; text-align:justify;">
+            My fellow teammates,<br />
+            <br />
+            <p>
+                Welcome to CEO Connect. This is a wonderful initiative ingrained in Suzlon and I am going to leverage this platform to fullest. I am a firm believer of direct communications between all levels of the organizations especially between the CEO and his team. I hope this fosters a culture of openness and transparency to make us an even more cohesive team. We have expanded the platform a little beyond just the questions page to a more robust CEO Connect web platform which will also be available through the internet outside the Suzlon network.<br />
+                <br />
+                Your questions and messages, sent through this portal, come directly to me and no one else has access to the same. As before, you have an option to remain anonymous or reveal your identity. All messages are welcome. It can be on suggestions or processs/system changes which will improve our performance or it could be about any issue in your respective work environments around you or personal challenges, where you have exhausted other options and seek my intervention.<br />
+                <br />
+                All emails will be read and suitable action will be taken. You will receive a direct response form me all messages except the anonymous ones where I woluldn't know where to reply to. If for any reason, a suggestion cannot be acted upon, rest assured, I will let you know on that as well.<br />
+                <br />
+                Apart form this feature, I hope to upload pictures and videos that could be my messages to you or just inspirations that I wish to share. I am looking forward to hearing from you and getting your feedback on this initiative.<br />
+                <br />
+                Best regards<br />
+                <br />
+                <b style="color:black">Ashwani Kumar</b>
+        </div>
+        <div class="col-md-3">
+            <div>
+                <h4><span style="color:teal; margin-left:40px;">CEO</span> <span>Connect</span></h4>
+                <a href="@Url.Action("Create","CEOConnect")">
+                    <img src="~/All_EDZ_Images/Connect-Home page-meet-CEO-btn.jpg" style="margin-top:18%; margin-left:40px;" />
+                </a>
+                <br />
+                <a href="@Url.Action("SubmitQues","CEOConnect")">
+                    <img src="~/All_EDZ_Images/Connect-Home page-connect-with-btn.jpg" style="margin-top:22%; margin-left:40px;" />
+                </a>
+            </div>
+        </div>
+        <div class=" col-md-11 d-flex justify-content-end align-items-center mr-5 ">
+            <img src="~/All_EDZ_Images/Turbine-PNG-file.png">
+        </div>
+        <div class="col-md-12" style="padding-left: 44px; padding-right: 40px;background-color:teal;">
+            <div class="col-md-12" id="footerimage" style="padding: 9px;">
+                <span style="color: #ffffff;">
+                    About Ashwani : He joined The Suzlon Group as CEO in October 2020. Acclaimed for his commercial acumen, transformational leadership and contract management skills,<br />
+                    Mr. Ashwani Kumar brings over three decades of experience across leading India Infrastructure and Power companies to Suzlon.
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jquery")

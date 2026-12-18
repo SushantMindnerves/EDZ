@@ -1,0 +1,485 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@using System.Configuration;
+
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:Darwinbox_Post()">
+                        <img alt="image description" src="~/SelfServiceImage/12.jpg">
+                    </a>
+                </div>
+                <time><a href="javascript:Darwinbox_Post()">People One</a></time>
+                <h2><a href="javascript:Darwinbox_Post()" class="ellipsis_2_line">People One HRMS Solution For Hiring to Retirement</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:AcceptMission_Post()">
+                        <img alt="image description" src="~/SelfServiceImage/Iteam-logo-CC.jpg">
+                    </a>
+                </div>
+                <time><a href="javascript:AcceptMission_Post()">Accept Mission </a></time>
+                <h2><a href="javascript:AcceptMission_Post()" class="ellipsis_2_line"> Suzlon Innovation Platform.  </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@Url.Action("Spectrum","Home")" target="_blank"><img alt="image description" src="~/SelfServiceImage/SpectrumLogo.jpg"></a>
+                </div>
+                <time><a href="@Url.Action("Spectrum","Home")" target="_blank">Spectrum </a></time>
+                <h2><a href="@Url.Action("Spectrum","Home")" class="ellipsis_2_line" target="_blank"> SPECTRUM_Diversity, Equity, Inclusion & Belonging at Workplace  </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SuzSehatPost()"><img alt="image description" src="~/SelfServiceImage/Suz_sehat.png"></a>
+                </div>
+                <time><a href="javascript:SuzSehatPost()">Suz Sehat </a></time>
+                <h2><a href="javascript:SuzSehatPost()" class="ellipsis_2_line"> Powering a Greener Tomorrow with Health and Happiness </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ddPost()"><img alt="image description" src="~/SelfServiceImage/Donation Drive.jpg"></a>
+                </div>
+                <time><a href="javascript:ddPost()">Donation Drive</a></time>
+                <h2><a href="javascript:ddPost()" class="ellipsis_2_line">Employee donation facility</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@Url.Action("GLDCalender", "Home")"><img alt="image description" src="~/SelfServiceImage/L_11A8.png"></a>
+                </div>
+                <time><a href="@Url.Action("GLDCalender", "Home")"> GLD CALENDARIZED PROGRAMS</a></time>
+                <h2><a href="@Url.Action("GLDCalender", "Home")" class="ellipsis_2_line">View the current Behavioural Training Calendar – Nov Dec 2023</a></h2>
+            </div>
+        </div>
+
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SAMSPost()"><img alt="image description" src="~/SelfServiceImage/SAMS.jpg"></a>
+                </div>
+                <time><a href="javascript:SAMSPost()">SAMS</a></time>
+                <h2><a href="javascript:SAMSPost()" class="ellipsis_2_line">Suzlon attendance management system.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:EpmsPost()"><img alt="image description" src="~/SelfServiceImage/EPMs.jpg"></a>
+                </div>
+                <time><a href="javascript:EpmsPost()"> ePMS </a></time>
+                <h2><a href="javascript:EpmsPost()" class="ellipsis_2_line">Performance management system used for the performance management  of the employees in India</a></h2>
+            </div>
+        </div>
+
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:VMS_Post()"><img alt="image description" src="~/Content/images/Corporate Service3.jpg"></a>
+                </div>
+                <time><a href="javascript:VMS_Post()">VMS – Pre Invite </a></time>
+                <h2><a href="javascript:VMS_Post()" class="ellipsis_2_line"> VMS – Pre Invite</a></h2>
+            </div>
+        </div>*@
+		<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/CallList.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Suzlon Help Desk.jpg"></a>
+                </div>
+                 <time><a href="~/CallList.aspx" target="_blank"> Admin Helpdesk </a></time>
+               <h2><a href="~/CallList.aspx" target="_blank" class="ellipsis_2_line">Raise tickets for Admin </a></h2>
+            </div>
+        </div>
+		 <div class="post-block single-post-block">
+     <div class="post-holder">
+         <div class="img-holder">
+             <a href="~/CallList_Corp.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Corp comm help desk.jpg"></a>
+         </div>
+         <time><a href="~/CallList_CorpCom.aspx" target="_blank"> CORP COMM HELPDESK</a></time>
+         <h2><a href="~/CallList_CorpCom.aspx" target="_blank" class="ellipsis_2_line">Raise tickets for Corp Comm for Design solutions, Digital and Social media posts, Events, Internal mailers, etc</a></h2>
+     </div>
+ </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:TmsPost()"><img alt="image description" src="~/SelfServiceImage/Travel Management Systeam.jpg"></a>
+                </div>
+                <time><a href="javascript:TmsPost()">Travel Management System</a></time>
+                <h2><a href="javascript:TmsPost()" class="ellipsis_2_line">Travel tickets and expenses are managed using travel management.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/TimesheetEPunch.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Timesheet Management Systeam.jpg"></a>
+                </div>
+                <time><a href="~/TimesheetEPunch.aspx" target="_blank">Timesheet Management System</a></time>
+                <h2><a href="~/TimesheetEPunch.aspx" target="_blank" class="ellipsis_2_line">Working from home facility</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:csDoPost()"><img alt="image description" src="~/Content/images/Suzlon_Facts&Statistics_5.jpg"></a>
+                </div>
+                <time><a href="javascript:csDoPost()">Suzlon Fact & Statistics</a></time>
+                <h2><a href="javascript:csDoPost()" class="ellipsis_2_line">Organizational information updates</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@Url.Action("HelpDesk", "Home")"><img alt="image description" src="~/SelfServiceImage/Help Desk.jpg"></a>
+                </div>
+                <time><a href="@Url.Action("HelpDesk", "Home")">Helpdesk's</a></time>
+                <h2><a href="@Url.Action("HelpDesk", "Home")" class="ellipsis_2_line">Employee can raise tickets for HR, Admin, Corporate communication, and IT.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:cqmPost()"><img alt="image description" src="~/BusinessImages/Quality/CQM-DMS.jpg"></a>
+                </div>
+                <time><a href="javascript:cqmPost()">CQM-DMS </a></time>
+                <h2><a href="javascript:cqmPost()" class="ellipsis_2_line">DMS for Q HSE Management Systems document across the Suzlon.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:NCRPost()"><img alt="image description" src="~/BusinessImages/Quality/NCR Portal.jpg"></a>
+                </div>
+                <time><a href="javascript:NCRPost()">NCR Portal</a></time>
+                <h2><a href="javascript:NCRPost()" class="ellipsis_2_line"> Used for reporting defect-related information to the top level management and also the status of the solution and costing for the same</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:LMSPost()"><img alt="image description" src="~/SelfServiceImage/LMS.jpg"></a>
+                </div>
+                <time><a href="javascript:LMSPost()">LMS </a></time>
+                <h2><a href="javascript:LMSPost()" class="ellipsis_2_line">Learning new skills,upskill and reskill yourself.  </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:StationaryPost()"><img alt="image description" src="~/SelfServiceImage/Stationery.jpg"></a>
+                </div>
+                <time><a href="javascript:StationaryPost()">Stationery</a></time>
+                <h2><a href="javascript:StationaryPost()" class="ellipsis_2_line"> Facility to request for pens, books, etc</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ITDPost()"><img alt="image description" src="~/SelfServiceImage/Income Tax Decleration.jpg"></a>
+                </div>
+                <time><a href="javascript:ITDPost()">Income Tax Declaration (ITD)</a></time>
+                <h2><a href="javascript:ITDPost()" class="ellipsis_2_line">Income Tax Declaration Portal </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ForeignpaymentpPost()"><img alt="image description" src="~/BusinessImages/Finance/Foreign Payments.jpg"></a>
+                </div>
+                <time><a href="javascript:ForeignpaymentpPost()">Foreign Payment</a></time>
+                <h2><a href="javascript:ForeignpaymentpPost()" class="ellipsis_2_line">To manage foreign payment.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:Vendorinvoice()"><img alt="image description" src="~/BusinessImages/Finance/VEndor Invoicing.jpg"></a>
+                </div>
+                <time><a href="javascript:Vendorinvoice()">Vendor Invoicing </a></time>
+                <h2><a href="javascript:Vendorinvoice()" class="ellipsis_2_line">System for processing invoices, approval and SAP posting</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                <div class="img-holder">
+                    <a href="javascript:VendorMaster()"><img alt="image description" src="~/BusinessImages/Finance/Vendor Master Creation.jpg"></a>
+                </div>
+                <time><a href="javascript:VendorMaster()">Vendor Master Creation</a></time>
+                <h2><a href="javascript:VendorMaster()" class="ellipsis_2_line">This application is used to create Vendor Code</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ExpenseReimbursement()"><img alt="image description" src="~/BusinessImages/Finance/Expence Reimbursment.jpg"></a>
+                </div>
+                <time><a href="javascript:ExpenseReimbursement()">Expenses Reimbursement</a></time>
+                <h2><a href="javascript:ExpenseReimbursement()" class="ellipsis_2_line">Employee can reimburse the expenses(Mobile or Conveyance and/or Other) spent for company</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                <div class="img-holder">
+                    <a href="javascript:Vendorinvoice()"><img alt="image description" src="~/BusinessImages/Finance/IT Indent.jpg"></a>
+                </div>
+                <time><a href="javascript:Vendorinvoice()">IT Indent</a></time>
+                <h2><a href="javascript:Vendorinvoice()" class="ellipsis_2_line">System for raising indent for IT assets requirement.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:CarBooking_Post()"><img alt="image description" src="~/SelfServiceImage/Car Booking.jpg"></a>
+                </div>
+                <time><a href="javascript:CarBooking_Post()">Car booking</a></time>
+                <h2><a href="javascript:CarBooking_Post()" class="ellipsis_2_line">Car booking for traveller.</a></h2>
+            </div>
+        </div>
+
+
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ShipItPost()"><img alt="image description" src="~/SelfServiceImage/Ship IT.jpg"></a>
+                </div>
+                <time><a href="javascript:ShipItPost()">Ship IT</a></time>
+                <h2><a href="javascript:ShipItPost()" class="ellipsis_2_line">Tracking the ship transportation related records of importing materials from abroad.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ibhsePost()"><img alt="image description" src="~/BusinessImages/OMS/India Bussiness Health Safety Environment (IBHSE).jpg"></a>
+                </div>
+                <time><a href="javascript:ibhsePost()">Global Health Safety Environment (GHSE) </a></time>
+                <h2><a href="javascript:ibhsePost()" class="ellipsis_2_line">Maintains the records for HSE department related to incidents - health and safety.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.SelfServiceUrl.IT_Support_Url" target="_blank"><img alt="image description" src="~/SelfServiceImage/IT Support.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.SelfServiceUrl.IT_Support_Url" target="_blank">IT Support</a></time>
+                <h2><a href="@EnumCls.SelfServiceUrl.IT_Support_Url" target="_blank" class="ellipsis_2_line">Raise tickets for Hardware, Network and System related issue</a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function CarBooking_Post() {
+        window.open("@ConfigurationManager.AppSettings["CarBooking_Url"].ToString()" + btoa(session.DomainID), '_blank').focus();
+       // window.open("https://qudify.co/visitor-prebooking?refId=6368e091bbb0fd6360ff6601").focus();
+    }
+
+    function AcceptMission_Post() {
+        window.open("@ConfigurationManager.AppSettings["AcceptMissionUrl"].ToString()" , '_blank').focus();
+       // window.open("https://suzlon.acceptmission.com/login" , '_blank').focus();
+    }
+
+    function VMS_Post() {
+      //  window.open("@ConfigurationManager.AppSettings["SuzSehar_Url"].ToString()" + session.DomainID, '_blank').focus();
+        window.open("https://qudify.co/visitor-prebooking?refId=6368e091bbb0fd6360ff6601").focus();
+    }
+
+    function SuzSehatPost() {
+        window.open("@ConfigurationManager.AppSettings["SuzSehar_Url"].ToString()" + session.DomainID, '_blank').focus();
+       // window.open("https://apps.suzlon.com/ohm/auth/index?DomainId=" + btoa(session.DomainID),'_blank').focus();
+    }
+
+    function Vendorinvoice() {
+        window.open("@EnumCls.SelfServiceUrl.Vendor_Invoice_Url" + btoa(session.DomainID) + "", '_blank').focus();
+        //window.open("http://vi.suzlon.com/Account/Login?returnUrl=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function ExpenseReimbursement() {
+        window.open("@EnumCls.SelfServiceUrl.Expense_Reimbursement_Url" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+        //  window.open("https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+    }
+    function VendorMaster() {
+        window.open("@EnumCls.SelfServiceUrl.VendorMaster_Url" + btoa(session.DomainID) + "#/Finance/VendorMaster/Index", '_blank').focus();
+        //  window.open("https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/VendorMaster/Index", '_blank').focus();
+    }
+
+    function TmsPost() {
+        window.open("@EnumCls.SelfServiceUrl.TMS_Url" + btoa(session.DomainID), '_blank').focus();
+       // window.open("https://globaltms.suzlon.com//Login.aspx?isOut=" + btoa(session.DomainID), '_blank').focus();
+    }
+    function cqmPost() {
+       // window.open("@ConfigurationManager.AppSettings["cqm_dms_Url"].ToString()" + btoa(session.DomainID), '_blank').focus();
+
+           $.ajax({
+             //url: "https://ses.suzlon.com/WRD",
+             url: "@ConfigurationManager.AppSettings["cqm_dms_Url"].ToString()",
+             data: { DomainId: session.DomainID },
+             type: "post",
+             success: function (data) {
+                  window.location = data;
+                 //window.open(data, '_blank');
+             }
+         });
+    }
+
+    function ForeignpaymentpPost() {
+        window.open("@EnumCls.SelfServiceUrl.Foreign_payment_Url" + btoa(session.DomainID), '_blank').focus();
+        //window.open("https://foreignpmt.suzlon.com/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+    }
+    function NCRPost() {
+        // window.open("https://ncrport.suzlon.com/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+        window.open("@EnumCls.SelfServiceUrl.NCR_Url" + btoa(session.DomainID), '_blank').focus();
+    }
+    function ShipItPost() {
+        window.open("@EnumCls.SelfServiceUrl.Ship_IT_Url" + btoa(session.DomainID) + "&Type=Internal", '_blank').focus();
+        //window.open("https://shipit.suzlon.com/ShipIT_External/Dashboard/Index?param=" + (session.DomainID)+ &&Type="Internal", '_blank').focus();
+    }
+
+    function ibhsePost() {
+        //window.open("https://ibhse.suzlon.com/?" + btoa(session.DomainID), '_blank').focus();
+        window.open("@EnumCls.SelfServiceUrl.IBHSE_Url" + btoa(session.DomainID), '_blank').focus();
+    }
+
+
+    function Darwinbox_Post() {
+        window.open("@ConfigurationManager.AppSettings["DarwinboxUrl"].ToString()" , '_blank').focus();
+       // window.open("https://Darwinbox.in" , '_blank').focus();
+    }
+
+    function SAMSPost() {
+        window.open("@EnumCls.SelfServiceUrl.SAMS_Url", '_blank').focus();
+    }
+
+    function LMSPost() {
+        window.open("@EnumCls.SelfServiceUrl.LMS_Url", '_blank').focus();
+        }
+
+    function EpmsPost() {
+        window.open("@EnumCls.SelfServiceUrl.EPMS_Url"+ btoa(session.DomainID), '_blank').focus();
+     // window.open("https://pms.suzlon.com/ePMSLogin.aspx?MzM4OTA=", '_blank').focus
+    }
+
+    function ITDPost() {
+        window.open("@EnumCls.SelfServiceUrl.ITD_Url" + btoa(session.DomainID), '_blank').focus();
+      // window.open("https://itd.suzlon.com/Login.aspx?Uname=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function StationaryPost() {
+        // window.open("https://uat-int.suzlon.com/STATIONARY/login.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+        window.open("@EnumCls.SelfServiceUrl.Stationery_Url" + btoa(session.DomainID), '_blank').focus();
+    }
+
+  function ddPost() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+         $.ajax({
+            url:"@EnumCls.SelfServiceUrl.Donation_Drive_Url",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function csDoPost() {
+        window.open("@EnumCls.SelfServiceUrl.SuzlonFactUrl" + session.DomainID);
+       // window.open("https://ses.suzlon.com/CheatSheet?DomainId=" + session.DomainID);
+    }
+
+
+    function OHMPost() {
+        window.open("@EnumCls.HRUrl.OHM_Url" + btoa(session.DomainID), '_blank').focus();
+       // window.open(" https://apps.suzlon.com/ohm/auth/index?DomainId=" + btoa(session.DomainID),'_blank').focus();
+    }
+
+    function NDCPost() {
+        $.ajax({
+            url: "@EnumCls.HRUrl.NDC_Url",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function FacilityIndentPost() {
+        window.open("@EnumCls.HRUrl.FacilityIndent_Url" + btoa(session.DomainID), '_blank').focus();
+        //  window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function IJPPost() {
+        $.ajax({
+            url: "@EnumCls.HRUrl.IJP_Url",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function SSAMS() {
+        $.ajax({
+            url: "@EnumCls.HRUrl.SSAMS_Url",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+
+</script>

@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32825.248
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeDigitalZone", "EmployeeDigitalZone\EmployeeDigitalZone.csproj", "{0AC817A5-9547-43E2-941F-7D53C845F98A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entity", "Entity\Entity.csproj", "{6ED64402-A7E5-41BC-B93F-8C7D97E6B718}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BAL", "BAL\BAL.csproj", "{C140DAF9-ED01-4CD2-821B-86E6B7280691}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{1913C7AD-3598-4C0D-967B-91FC42CD1011}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0AC817A5-9547-43E2-941F-7D53C845F98A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0AC817A5-9547-43E2-941F-7D53C845F98A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0AC817A5-9547-43E2-941F-7D53C845F98A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0AC817A5-9547-43E2-941F-7D53C845F98A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6ED64402-A7E5-41BC-B93F-8C7D97E6B718}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6ED64402-A7E5-41BC-B93F-8C7D97E6B718}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6ED64402-A7E5-41BC-B93F-8C7D97E6B718}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6ED64402-A7E5-41BC-B93F-8C7D97E6B718}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C140DAF9-ED01-4CD2-821B-86E6B7280691}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C140DAF9-ED01-4CD2-821B-86E6B7280691}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C140DAF9-ED01-4CD2-821B-86E6B7280691}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C140DAF9-ED01-4CD2-821B-86E6B7280691}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1913C7AD-3598-4C0D-967B-91FC42CD1011}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1913C7AD-3598-4C0D-967B-91FC42CD1011}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1913C7AD-3598-4C0D-967B-91FC42CD1011}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1913C7AD-3598-4C0D-967B-91FC42CD1011}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2665D6AE-893B-4604-AE22-9BF000373C85}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 5
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://selpunnettfs01:8080/tfs/suzlon_external_application
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = BAL\\BAL.csproj
+		SccProjectName1 = BAL
+		SccLocalPath1 = BAL
+		SccProjectUniqueName2 = DAL\\DAL.csproj
+		SccProjectName2 = DAL
+		SccLocalPath2 = DAL
+		SccProjectUniqueName3 = EmployeeDigitalZone\\EmployeeDigitalZone.csproj
+		SccProjectName3 = EmployeeDigitalZone
+		SccLocalPath3 = EmployeeDigitalZone
+		SccProjectUniqueName4 = Entity\\Entity.csproj
+		SccProjectName4 = Entity
+		SccLocalPath4 = Entity
+	EndGlobalSection
+EndGlobal

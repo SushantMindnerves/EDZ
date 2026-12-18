@@ -1,0 +1,63 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:oasispost()"><img alt="image description" src="~/BusinessImages/OMS/OASIS.jpg"></a>
+                </div>
+                <time><a href="javascript:oasispost()">OASIS</a></time>
+                <h2><a href="javascript:oasispost()" class="ellipsis_2_line">It is a help desk interface for the customers to record their calls, view their data of daily performance and monthly performance.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SctrinityPost()"><img alt="image description" src="~/BusinessImages/OMS/SC-Trinity.jpg"></a>
+                </div>
+                <time><a href="javascript:SctrinityPost()">SC-Trinity</a></time>
+                <h2><a href="javascript:SctrinityPost()" class="ellipsis_2_line">Online automated workflow for Management Assurance team.	</a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function oasispost() {
+        window.open("https://oasis-webapp.azurewebsites.net/Account/Login", '_blank').focus();
+
+    }
+    function SctrinityPost() {
+        window.open("https://scadaind.suzlon.com/SC-SCADA-Trinity/", '_blank').focus();
+    }
+
+    function DigitalBox() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/DigitalIdeaBox",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+</script>

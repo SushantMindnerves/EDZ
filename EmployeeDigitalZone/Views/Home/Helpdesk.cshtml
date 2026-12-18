@@ -1,0 +1,78 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+	
+		 @*<div class="post-block single-post-block">
+     <div class="post-holder">
+         <div class="img-holder">
+             <a href="~/CallList_Corp.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Suzlon Help Desk.jpg"></a>
+         </div>
+         <time><a href="~/CallList_CorpCom.aspx" target="_blank"> CORP COMM HELPDESK</a></time>
+         <h2><a href="~/CallList_CorpCom.aspx" target="_blank" class="ellipsis_2_line">Raise tickets for Corp Comm for Design solutions, Digital and Social media posts, Events, Internal mailers, etc</a></h2>
+     </div>*@
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ITHelpdeskPost()"><img alt="image description" src="~/SelfServiceImage/IT Help Desk.jpg"></a>
+                </div>
+                <time><a href="javascript:ITHelpdeskPost()">IT-HelpDesk</a></time>
+                <h2><a href="javascript:ITHelpdeskPost()" class="ellipsis_2_line">Raise tickets for .NET, Mobility, and SAP.</a></h2>
+            </div>
+        </div>
+       <!-- <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/CorpCallList.aspx" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Corp Comm Helpdesk.jpg"></a>
+                </div>
+                <time><a href="~/CorpCallList.aspx" target="_blank">Corporate Communication</a></time>
+                <h2><a href="~/CorpCallList.aspx" target="_blank" class="ellipsis_2_line">Raise tickets for Corporate communication</a></h2>
+            </div>
+        </div>-->
+    </section>
+</article>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+
+
+        function SuzlonHelpdeskPost() {
+            //window.open(" https://ses.suzlon.com/CallList.aspx", '_blank').focus();
+            window.open("https://uat-int.suzlon.com/ses/CallList.aspx", '_blank').focus();
+        }
+
+    function CorpComp() {
+        window.open("https://uat-int.suzlon.com/ses/CorpCallList.aspx", '_blank').focus();
+    }
+
+    function ITHelpdeskPost() {
+      //  window.open("https://apps.suzlon.com/ITHelpDesk/Login", '_blank').focus();
+	 
+	       window.open("https://apps.suzlon.com/ITHelpdesk/Login/ValidateUserSOS?DomainID="+ btoa(session.DomainID));
+    }
+    function CHROConnect() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/CHRO",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    </script>

@@ -1,0 +1,120 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Stms.master.cs" Inherits="EmployeeDigitalZone.Stms" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Suzlon Timesheet Management System</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap-theme.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link href="assets/css/Site.css" rel="stylesheet" />
+    <link href="assets/css/custom/ssd.css" rel="stylesheet" />
+    <link href="assets/css/timepicker.css" rel="stylesheet" />
+    <%--new files--%>
+    <%--<script src="assets/js/custom/jquery-1.11.0.min.js"></script>--%>
+    <script src="assets/js/custom/jquery-3.7.1.min.js"></script>
+    <script src="assets/DataTables/DataTables-1.10.16/js/jquery.dataTables.js"></script>
+    <link href="assets/DataTables/DataTables-1.10.16/css/jquery.dataTables.css" rel="stylesheet" />
+    <%--new files--%>
+
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+        <header id="header" class="container-fluid">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <a href="#">
+                        <img style="margin-top: 5px;" src="images/Suzlon Logo-white.png" />
+                    </a>
+                </div>
+
+                <div class="conatiner-fluid" style="margin-right: 80px;">
+                    <div class="row">
+                        <div>
+                            <%--<a id="lnkDashboard" style="color: white" runat="server" href="Dashboard.aspx">
+                                <i class="icon fa-home" style="text-decoration: none !important"></i>&nbsp;HOME
+                            </a>&nbsp;&nbsp;--%>
+
+                                <%--<a id="A1" runat="server" style="color: white" href="Timesheet.aspx" onclick="return confirm('Are you want to avail work from home (WFH)?')">
+                                    <i class="icon fa-clock-o" style="text-decoration: none !important"></i>&nbsp;Timesheet
+                                </a>&nbsp;&nbsp;--%>
+                              
+                           <%-- <a id="A1" runat="server" style="color: white"  href="btnTimesheet_Click" onclick="btnTimesheet_Click">
+                                    <i class="icon fa-clock-o" style="text-decoration: none !important"></i>&nbsp;Timesheet
+                                </a>&nbsp;&nbsp;--%>
+
+                            <i class="icon fa-clock-o" style="text-decoration: none !important;color:#ffffff;margin-right: -3px;"></i>&nbsp;
+                            <asp:Button ID="btnEpunch" runat="server"   style="margin-right: 10px;padding: 0 0rem !important;background: #00ffff00;color: #fff !important;text-transform: none !important;"
+                                Text="Timesheet"  OnClick="btnTimesheet_Click" />                                
+                           
+
+								<a id="lnkMyTask" runat="server" style="color: white" href="MyTask.aspx">
+                                    <i class="icon fa-tasks" style="text-decoration: none !important"></i>&nbsp;My Task
+                                </a>&nbsp;&nbsp;
+                              <a id="MyInstance" runat="server" style="color: white" href="MyInstance.aspx">
+                                    <i class="icon fa-tasks" style="text-decoration: none !important"></i>&nbsp;Previous Timesheet
+                                </a>&nbsp;&nbsp;
+
+								<a id="lnkReport" runat="server" style="color: white" href="TimesheetRpt.aspx">
+                                    <i class="icon fa-tasks" style="text-decoration: none !important"></i>&nbsp;Report
+                                </a>&nbsp;&nbsp;
+							<%--	<asp:LinkButton ID="lnkLogout" Style="color: white" runat="server" OnClick="lnkLogout_Click">
+                                <i class="icon fa-sign-out" style="text-decoration:none !important"></i>&nbsp;LOGOUT
+                                </asp:LinkButton>&nbsp;&nbsp;--%>
+                        </div>
+                    </div>
+                    <div class="row" style="display: flex; justify-content: flex-end;">
+                        <p class="special" style="color: white; text-decoration: none;margin-top:auto">
+                            Welcome : <span>
+                                <asp:Label ID="lblHEmpName" runat="server"></asp:Label></span>
+                            <%--<span>(<asp:Label ID="lblHEmpCode" runat="server"></asp:Label>)</span>--%>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="One" class="wrapper style2">
+            <div class="inner">
+                <header class="align-center">
+                    <h2>Suzlon Timesheet Management System</h2>
+                    <%--<p class="special">
+						Welcome : <span>
+							<asp:Label ID="lblHEmpName" runat="server"></asp:Label></span>
+						<span>(<asp:Label ID="lblHEmpCode" runat="server"></asp:Label>)</span>
+					</p>--%>
+                </header>
+            </div>
+        </section>
+
+        <div id="main" class="container">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+        <footer id="footer">
+            <div class="copyright">
+                &copy; Suzlon Energy Limited
+                <asp:Label ID="lblFY" runat="server"></asp:Label>
+            </div>
+        </footer>
+    </form>
+
+    <script src="sescontent/Scripts/jquery-ui.js"></script>
+    <%--new working--%>
+    <script src="sescontent/Scripts/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/skel.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="sescontent/Scripts/moment.js"></script>
+    <script src="sescontent/Scripts/timepicker.js"></script>
+</body>
+</html>

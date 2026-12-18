@@ -1,0 +1,54 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls;
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                 <div class="img-holder">
+                    <a href="#" target="" _blank"><img alt="image description" src="~/BusinessImages/OMS/OMS.jpg"></a>
+                 </div>
+                <time><a href="#" target="" _blank">OMS DMS</a></time>
+                <h2><a href="#" class="ellipsis_2_line" target="" _blank">Work under progress! @*Application to maintain OMS document. javascript:OMSDMS()*@  </a></h2>
+            </div>
+        </div>
+
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:MISReport()" target="_blank" _blank"><img alt="image description" src="~/BusinessImages/OMS/MIS Reports 370X237.jpg"></a>
+                </div>
+                <time><a href="javascript:MISReport()" target="" _blank">MIS Reports</a></time>
+                <h2><a href="javascript:MISReport()" class="ellipsis_2_line" target="" _blank"> @*Work under progress!*@ OMS MIS Reports</a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function OMSDMS() {
+        window.open("@EnumCls.OMSUrl.OMSDMSUrl" + session.DomainID, '_blank').focus();
+    }
+
+	function MISReport() {
+           window.open("@EnumCls.OMSUrl.MISReportUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+</script>

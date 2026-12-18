@@ -1,0 +1,28 @@
+﻿
+@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="#" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/ICRMS Portal.jpg"></a>
+                </div>
+                <time><a href="#" target="_blank">Under Construction</a></time>
+                <h2><a href="#" target="_blank" class="ellipsis_2_line">Under Construction.</a></h2>
+            </div>
+        </div>*@
+
+        <img src="~/BusinessImages/OMS/work-in-progress-icon.png"  style="margin-left: 26%; margin-top: 60px;"/>
+
+    </section>
+</article>
+
+    

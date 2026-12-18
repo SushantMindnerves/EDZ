@@ -1,0 +1,71 @@
+﻿@model EmployeeProfile_New.Models.UserInfoModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/Content/login/Login.css" rel="stylesheet" />
+    <script src="~/Content/login/jquery.min.js"></script>
+    <script src="~/Content/login/bootstrap.min.js"></script>
+    <link href="~/Content/login/jquery-ui.css" rel="stylesheet" />
+    <link href="~/Content/login/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="response">
+
+    <div>
+        <div id="login">
+            @using (Html.BeginForm("ValidateUser", "Login", FormMethod.Post, new { @class = "login", @id = "form" }))
+                { 
+            @*<img src="~/images/suzlon-logo.png">*@
+            <div style="display:flex;justify-content:center;">
+                <img src="~/images/suzlon-logo.png" style="width:150px; height:40px;margin-top:30px;">
+            </div>
+            <h1 style="font-size: xx-large; color: #00827e;display:flex;justify-content:center;margin-top:10px;"><i class="fa fa-users"></i></h1>
+            <h1 style="margin-top: 15px; color: black; font-family: Calibri; font-size: 15px;display:flex;justify-content:center; text-decoration: none">Employee Zone</h1>
+            @Html.AntiForgeryToken()
+            <div class="input-group input-group-md" style="display:flex;justify-content:center;margin-top:20px;">
+                <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                @Html.TextBoxFor(m => m.DomainID, null, new { placeholder = "Enter username", autofocus = "autofocus", @autocomplete = "off" })
+            </div>
+            <div class="input-group input-group-md" style="display:flex;justify-content:center;margin-top:20px;">
+                <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                @Html.PasswordFor(m => m.Password, new { placeholder = "Enter password", autofocus = "autofocus" })
+            </div>
+            <div style="display:flex;justify-content:center;">
+                <button style="margin-top:20px;width: 105px;color:white; background-color: #00827e;" id="Login" class=" btn btn" type="submit">Login</button>
+            </div>
+            }
+        </div>
+    </div>
+    <style>
+        .fontpassword i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: gray;
+        }
+
+        .fontuser i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: gray;
+        }
+
+        lable {
+            display: table-caption;
+            white-space: nowrap;
+        }
+
+        .input-group {
+            padding-bottom: 10px;
+        }
+    </style>
+</body>
+
+</html>

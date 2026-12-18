@@ -1,0 +1,121 @@
+﻿
+@using System.Web.Optimization
+@using Mailer_Template.Models
+@model IEnumerable<TemplateModel>
+
+@{
+    ViewBag.Title = "Template";
+}
+
+<style>
+    a:hover {
+        color: white;
+    }
+
+    .col-2 {
+        /*max-width: 12% !important;*/
+    }
+
+    #sidebar-container .list-group .sidebar-submenu a {
+        padding-left: 2px !important;
+    }
+
+    th {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    td {
+        text-align: center;
+    }
+</style>
+
+<div style="margin-right:10px;margin-top:10px;">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">
+                <label id="header"></label>
+            </span>
+            <a id="btnaddnewpsn" href="@Url.Action("Create","Home",new {TemplateId=ViewBag.TemplateId})" class="btn btn-sm card-right-btn" style=" border-color: white;"><i class="fa fa-plus-circle" style="color:white; font-size:14px;"></i> Add New Template</a>
+        </div>
+        <div class="card-body">
+            <br />
+            <table id="tbltemplate" class="display" cellspacing="0" border="1">
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th style="width:70px;">Template ID</th>
+                        <th style="width:170px;">Template Name</th>
+                        <th style="width:400px;">Heading</th>
+                        <th>CreatedOn</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.TemplateId</td>
+                            <td>@item.TemplateName</td>
+                            <td>@item.Heading</td>
+                            <td>@item.CreatedOn</td>
+                            <td>@item.StatusName</td>
+                            <td>
+                                <div>
+                                    <a href="@Url.Action("Create", "Home", new { Id = item.Id,TemplateId=ViewBag.TemplateId })" class="btn btn-sm btn-info" data-toggle="tooltip" title="Edit" style="width:35px"><i class="fa fa-edit"></i></a>
+                                    &nbsp;&nbsp;&nbsp;
+
+                                    <a href="@Url.Action("DisplayTemplate", "Home", new { Id = item.Id, TemplateId = ViewBag.TemplateId })" class="btn btn-sm btn-info" id="btnview" data-toggle="tooltip" title="View" style="width:35px"><i class="fa fa-eye"></i></a>
+                                    &nbsp;&nbsp;&nbsp;
+                                    @if (item.Status == 3)
+                                    {
+                                        <a href="@Url.Action("DownlaodTemplate", "Home", new { Id = item.Id, TemplateId = ViewBag.TemplateId })" class="btn btn-sm btn-info" id="btndownload" data-toggle="tooltip" title="Edit" style="width:35px"><i class="fa fa-download"></i></a>
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-sm btn-info" id="btndownload" data-toggle="tooltip" title="Edit" style="width:35px"><i class="fa fa-download"></i></a>
+
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+
+
+    </div>
+</div>
+
+
+
+
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+    $(document).ready(function () {
+
+
+        var model = @Html.Raw(Json.Encode(Model));
+        for (var i = 0; i < model.length; i++) {
+            if (i == 0) {
+                $("#header").text(model[i].TemplateHeader + " " + model[i].TemplateName);
+            } else {
+                i = model.length;
+            }
+        }
+
+
+        $("#tbltemplate").DataTable({
+        });
+        var TemplateID = $("#TemplateId").val();
+        var Id = $("#Id").val();
+        $("#btn-back").attr("href", '@Url.Action("Index", "Home")');
+     
+    });
+
+
+</script>

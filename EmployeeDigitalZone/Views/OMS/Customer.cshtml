@@ -1,0 +1,79 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:cReach()"><img alt="image description" src="~/BusinessImages/OMS/REACH.jpg"></a>
+                </div>
+                <time><a href="javascript:cReach()">Reach</a></time>
+                <h2><a href="javascript:cReach()" class="ellipsis_2_line">It is a help desk interface for the customers to record their calls, view their data of daily performance and monthly performance.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:crmspost()"><img alt="image description" src="~/BusinessImages/OMS/CRMS Portal.jpg"></a>
+                </div>
+                <time><a href="javascript:crmspost()">CRMS HD</a></time>
+                <h2><a href="javascript:crmspost()" class="ellipsis_2_line">Used for getting the reports in excel format - installed based, generation data and downtime events.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:icrmspost()"><img alt="image description" src="~/BusinessImages/OMS/ICRMS Portal.jpg"></a>
+                </div>
+                <time><a href="javascript:icrmspost()">ICRMS Portal</a></time>
+                <h2><a href="javascript:icrmspost()" class="ellipsis_2_line">WTG PM Activities -India.</a></h2>
+            </div>
+        </div>
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+        function cReach() {
+            window.open("https://suzloncrmmobileapp.suzlon.com/", '_blank').focus();
+    }
+
+    function icrmspost() {
+        //window.open("https://apps.suzlon.com/icrms/", '_blank').focus();
+        window.open("https://uat-int.suzlon.com/icrms/iHome.aspx?userid=" + (session.DomainID), '_blank').focus();
+    }
+
+    function crmspost() {
+        //window.open(" https://crms.suzlon.com/", '_blank').focus();
+        window.open("https://uat-ext.suzlon.com/crms", '_blank').focus();
+    }
+
+
+    function DigitalBox() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/DigitalIdeaBox",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+</script>

@@ -1,0 +1,160 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .bottom-line {
+        color: #FFFFFF;
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;
+        height: 55px;
+       /* background: #00000063;*/
+        padding-left: 10px;
+        font-size: 12px;
+    }
+
+    a:hover {
+        color: #FFFFFF;
+    }
+
+    h2 {
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;       
+        padding-left: 10px;
+    }
+
+    .blocks-slider .slide.active .align {
+        padding: 10px 0 0px;
+    }
+    .blocks-slider h2 {
+        line-height:1.2;
+    }
+   
+</style>
+
+<section class="blocks-slider container-fluid">
+    <div class="row">
+        <div class="mask">
+
+            @{
+                String bgDMS = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../BusinessImages/OMS/LandingPage/Doc Management.jpg');" : "url('~/../BusinessImages/OMS/LandingPage/Doc Management.jpg');";
+                String bgOMS = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../BusinessImages/OMS/LandingPage/OMS Application.jpg');" : "url('~/../BusinessImages/OMS/LandingPage/OMS Application.jpg');";
+                String bgAnalyticsDashboard = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../BusinessImages/OMS/LandingPage/Decision Support Visualization.jpg');" : "url('~/../BusinessImages/OMS/LandingPage/Decision Support Visualization.jpg');";
+                String bgMobileAPK = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../BusinessImages/OMS/Mobile APK.jpg');" : "url('~/../BusinessImages/OMS/Mobile APK.jpg');";
+                String bgOMSBuzz = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../BusinessImages/OMS/LandingPage/OMS Buzz.jpg');" : "url('~/../BusinessImages/OMS/LandingPage/OMS Buzz.jpg');";
+                String bgWindchimes = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../All_EDZ_Images/Home Page-Windchimes.jpg');" : "url('../All_EDZ_Images/Home Page-Windchimes.jpg');";
+                String bgPreventMaintains = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../BusinessImages/OMS/PPL.jpg');" : "url('~/../BusinessImages/OMS/PPL.jpg');";
+            }
+
+
+            <div class="slide hidden-xs" style="background-image: @bgDMS">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("DMS", "OMS")">Document Management System</a></h2>
+                        <a class="bottom-line" href="@Url.Action("DMS", "OMS")">
+                            <span>DMS | MIS server; section for OMS document management & general folder storage</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: @bgOMS">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("Process", "OMS")">OMS Applications</a></h2>
+                        <a class="bottom-line" href="@Url.Action("Process", "OMS")">
+                            <span>All OMS Mobile & web application</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide active hidden-xs" style="background-image: @bgAnalyticsDashboard">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="javascript:OMSPowerBIDashboard()">Decision Support Visualization</a></h2>
+                        <a class="bottom-line" href="javascript:OMSPowerBIDashboard()">
+                            <span>Dynamic Business dashboard using power BI</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide  hidden-xs" style="background-image: @bgOMSBuzz">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("OMSBuzz","OMS")">OMS Buzz</a></h2>
+                        <a class="bottom-line" href="@Url.Action("OMSBuzz","OMS")">
+                            <span>OMS Notification & event announcement</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide hidden-xs" style="background-image: @bgWindchimes">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="javascript:windchimpsPost()">WindChimes</a></h2>
+                        <a class="bottom-line" href="javascript:windchimpsPost()">
+                            <span>Suzlon New letter</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            @*<div class="slide  hidden-xs" style="background-image: @bgPreventMaintains">
+            <div class="align-holder">
+                <div class="align">
+                    <h2 style="margin-right:10px;"><a href="http://10.101.160.42:8050/" target="_blank">Preventive Maintenance - BoP</a></h2>
+                    <a class="bottom-line" href="http://10.101.160.42:8050/" target="_blank">
+                        <span>Preventive Maintenance - BoP</span>
+                    </a>
+                </div>
+            </div>
+        </div>*@
+
+        </div>
+    </div>
+
+</section>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function windchimpsPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        window.open("https://ses.suzlon.com/SuzlonExp?DomainId=" + session.DomainID, 'blank').focus();
+    }
+
+    function OMSPowerBIDashboard() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));        
+        window.open("https://ses.suzlon.com/powerbi/login?DomainId=" + session.DomainID, 'blank').focus();
+        //window.open("https://uat-int.suzlon.com/OMSPowerBIDashboard?DomainId=" + session.DomainID, 'blank').focus();
+    }
+
+    function CEOConnect() {
+        window.open("~/CEODashboard.aspx", '_blank').focus();
+            }
+
+</script>

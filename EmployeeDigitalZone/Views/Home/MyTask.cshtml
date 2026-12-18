@@ -1,0 +1,171 @@
+﻿@using System.Web.Optimization
+
+<style>
+    td {
+        padding: 0;
+        border-color: #000 !important;
+        background-color: white;
+        color: black;
+    }
+    th {
+        padding: 0;
+        border-color: #000 !important;
+    }
+
+    .table-bordered {
+        border: 1px solid #000;
+    }
+
+     tr {
+        background-color: #627588 !important;
+        color: #fff !important;
+    }
+    .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        margin-bottom: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        -ms-touch-action: manipulation;
+        touch-action: manipulation;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+    }
+    .btn-shadow {
+        cursor: pointer;
+        box-shadow: rgb(0 0 0 / 35%) 0px 5px 15px;
+    }
+    .text-center {
+        text-align: center !important;
+    }
+    .rounded {
+        border-radius: 0.25rem !important;
+    }
+    .border {
+        border: 1px solid #dee2e6 !important;
+    }
+    .btn-sm {
+        padding: -0.75rem 0.5rem;
+        font-size: -0.125rem;
+        line-height: 1.5;
+        border-radius: 0.2rem;
+        background-color: #fdfeff !important;
+    }
+    .btn-shadow label {
+        cursor: pointer;
+    }
+
+    .lbl-mb-0 {
+        margin-bottom: 0;
+    }
+
+    .text-warning {
+        /*color: #ffc107 !important;*/
+        color: dimgrey !important;
+    }
+
+    label {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+    }  
+   /* .col-md-5 {
+        width: 12%;
+    }*/
+    .butmargin {
+        margin-left: 8px;
+    }
+    .butmarginright {
+        margin-right: 10px;
+        margin-top: 10px;
+        /*margin-bottom: 3px;*/
+    }
+    .posts-blocksMytask {
+        margin: 0 -15px;
+       /* font-family: empty;*/
+    }
+    .tableheader {
+        background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);     
+    }
+    .texAlign{
+        text-align:center;
+    }
+  
+
+</style>
+<article id="content" class="col-xs-12 col-md-12">
+    <section class="posts-blocksMytask extra wow fadeInUp" data-wow-delay="0.4s">
+                @foreach (var item in ViewBag.MYTASKLISTCountwise)
+                {                   
+                        <div class="text-center border border-dark rounded btn btn-sm btn-shadow butmarginright" onclick="getfilterDataTable('@item.ApplicationName')">
+                            <!-- In Progess -->
+                            <label class="text-warning lbl-mb-0">
+                                <i class="fa fa-tasks" aria-hidden="true"></i><label class="butmargin">@item.ApplicationName</label>
+                            </label>
+                            <label id="lblInProcess" class="font-weight-bold lbl-mb-0 mr-2 butmargin"> @item.Count</label>
+                        </div>     
+                 }
+
+    <div style="display: block;margin-top: 10px;">
+        <table id="tblMytask" cellspacing="0" boarder="1" class="display table table-bordered">
+            <thead>
+                <tr class="tableheader">
+                    <th class="texAlign">Sr.No</th>
+                    <th class="texAlign">Application Name</th>
+                    <th class="texAlign">Request ID</th>
+                    <th class="texAlign">Assigned Date</th>
+                    <th class="texAlign">Created By</th>
+                    <th class="texAlign">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{int i = 1;}
+                @foreach (var item in ViewBag.MYTASKLIST)
+                {
+                    <tr>
+                        <td class="texAlign">
+                            @(i++)
+
+                        </td>
+                        <td class="texAlign">@item.Application</td>
+                        <td class="texAlign"><a href=@item.Links target="_blank">@item.ID</a></td>
+                        <td class="texAlign">@Convert.ToDateTime(item.RequestDate).ToString("dd-MMM-yy")</td>
+                        <td class="texAlign">@item.Performer</td>
+                        <td class="texAlign">@item.Status</td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+        </section>
+</article>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+
+    $(function () {
+        $("#tblMytask").DataTable();
+    });
+
+    function getfilterDataTable(filterBy) {
+        window.location.href = "@Url.Action("MyTask", "Home")" + "?filterType=" + filterBy;
+    }
+
+</script>

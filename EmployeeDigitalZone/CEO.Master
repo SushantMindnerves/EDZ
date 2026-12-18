@@ -1,0 +1,71 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="CEO.master.cs" Inherits="EmployeeDigitalZone.CEO" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+     <title>CEO Connect</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9,IE=edge" />
+    <%--<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9,IE=edge" />--%>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap-theme.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/ceomain.css" />
+    <link href="assets/css/Site.css" rel="stylesheet" />
+	<link href="assets/css/main.css" rel="stylesheet" />
+
+    <%--<script src="assets/js/custom/jquery-1.11.0.min.js"></script>--%>
+      <script src="assets/js/custom/jquery-3.7.1.min.js"></script>
+    <link href="assets/css/custom/ssd.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body style="background: white !important;">
+     <form id="form1" runat="server">
+      <asp:ScriptManager ID="Scriptmanager1" runat="server" ScriptMode="Release">
+    </asp:ScriptManager>
+        <!-- Header -->
+        <header id="header">
+            <div class="logo">
+                <a href="#">
+                    <img src="images/Suzlon Logo-white.png" /></a>
+            </div>
+
+                   
+          
+          <% if (user != null && !string.IsNullOrEmpty(user.DomainID) && (user.DomainID == "43810" || user.DomainID == "33890" || user.DomainID == "41566" || user.DomainID == "imran.mindnerves" || user.DomainID == "46295"  || user.DomainID == "44314" ))
+              { %>
+                   <a id="A1" style="color: white; margin-left: 10px;" runat="server" href="/CEO/Index">
+                   <i class="icon fa-file" style="text-decoration: none !important"></i>&nbsp;Report
+                   </a>
+           <% } %>
+
+        </header>
+
+        <!-- Main -->
+        <div id="main" class="container">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="copyright">
+                &copy; Suzlon Energy Limited
+                <asp:Label ID="lblFY" runat="server"></asp:Label>
+            </div>
+        </footer>
+    </form>
+      <!-- Scripts -->
+
+    <script src="sescontent/Scripts/jquery-ui.js"></script>
+    <script src="sescontent/Scripts/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/skel.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

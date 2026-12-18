@@ -1,0 +1,270 @@
+﻿@using System.Web.Optimization
+@using EmployeeProfile_N.Models
+@model Timesheet
+@{
+    ViewBag.Title = "TimeSh";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style type="text/css">
+    .bootstrap-timepicker-widget.dropdown-menu.top {
+        display: inline-block;
+        z-Index: 99999 !important;
+    }
+</style>
+<script src="~/Scripts/jquery.min.js"></script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/timepicker.js"></script>
+<link href="~/Content/timepicker.css" rel="stylesheet" />
+
+
+<div class="header-without-menu">
+    <a href="@Url.Action("EPunch", "Timesheet")" class="btn btn-sm card-right-btn" style="background-color:#003b72 !important; color:white;"><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">Suzlon Timesheet Management System</span>
+    </div>
+
+</div>
+
+<div style="margin-right:10px;margin-left:10px">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">Timesheet Management System</span>
+            <a id="lnkMyInstance" class="@(ViewBag.lnkMyInstance == false ? "d-none" : "")" href="@Url.Action("MyInstance", "TimeSheet")" style="float:right;color:#fff;font-size:11pt;">
+                My Previous Timesheet
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="panel">
+                <div class="panel-body" style="margin-top:10px;margin-bottom:10px">
+                    @using (Html.BeginForm("Save", "TimeSheet", FormMethod.Post))
+                    {
+                        <div class="row">
+                            <div class="col-lg-1">
+                                <div class="form-group">
+                                    <label style="font-size:12pt"> Date</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.TaskDate, new { @Value = @Model.TaskDate.ToString("yyyy-MM-dd"), @class = "form-control", @readonly = true })
+                                        @Html.HiddenFor(m => m.TaskId)
+                                        <label class="input-group-addon" for="txtTaskDate">
+                                            <span class="fa fa-calendar"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 @(ViewBag.UsrDomain == false ? "d-none" : "")" id="UsrDomain">
+                                <div class="form-group" style="display:inline-flex">
+                                    <label style="font-size:12pt">Domain Id</label>
+                                    <label id="lblDomainId" style="padding-left:40px;font-size:large;">@Model.DomainId</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="form-group" style="display:inline-flex">
+                                    <label style="font-size:12pt"> In Time</label>
+                                    <label id="inTime" style="padding-left:40px;font-size:large">@ViewBag.inTime</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 @(ViewBag.outTimeDiv == false ? "d-none" : "")" id="outTimeDiv">
+                                <div class="form-group" style="display:inline-flex">
+                                    <label style="font-size:12pt"> Out Time</label>
+                                    <label id="outTime" style="padding-left:40px;font-size:large">@ViewBag.outTime</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-11 @(ViewBag.ValidCommets == false ? "d-none" : "")" id="ValidCommets" align="right">
+                                <table>
+                                    <tr style="font-size:16px"><span style="color:red;"> You've already availed the 3 WFH limit for this month.</span></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <table>
+                                    <tr style="font-size:16px">
+                                        <td width="22%" align="left"><b><span style="color:blue;">WFH is limited to three times per month</span></b></td>
+                                        <td width="14%" align="right"><b>No. of WFH availed : </b></td>
+                                        <td width="16%">
+                                            <label id="lbl_Noofwfh" style="padding-left:20px;font-size: medium;">@ViewBag.lbl_Noofwfh</label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <table id="tblQueAnsReport" class="col-lg-12">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Title</th>
+                                                            <th>Activity Type</th>
+                                                            <th>Description</th>
+                                                            <th>Start Time</th>
+                                                            <th>End Time</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @{int iCount = 0;}
+                                                        @foreach (var item in Model.lsttimesheet)
+                                                        {
+                                                            <tr>
+                                                                <td>
+                                                                    @Html.TextBoxFor(m => Model.lsttimesheet[iCount].Title, new { @class = "form-control" })
+                                                                    @Html.HiddenFor(m => Model.lsttimesheet[iCount].Id, Model.lsttimesheet[iCount].Id)
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBoxFor(m => Model.lsttimesheet[iCount].ActivityType, new { @class = "form-control" })
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextAreaFor(m => Model.lsttimesheet[iCount].Descriptions, new { @class = "form-control" })
+
+                                                                </td>
+                                                                <td>
+                                                                    <div class="input-group">
+                                                                        @Html.TextBoxFor(m => Model.lsttimesheet[iCount].StartTime, new { @class = "form-control timepicker" })
+                                                                        <label class="input-group-addon">
+                                                                            <span class="fa fa-clock-o"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="input-group">
+                                                                        @Html.TextBoxFor(m => Model.lsttimesheet[iCount].EndTime, new { @class = "form-control timepicker" })
+                                                                        <label class="input-group-addon">
+                                                                            <span class="fa fa-clock-o"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                            iCount++;
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div class="col-lg-6 @(ViewBag.divRemark == false ? "d-none" : "")" style="margin-top:10px;" id="divRemark">
+                                                <div class="form-group">
+                                                    <label>Approval Remark <span style="color:red;">*</span></label>
+                                                    <textarea id="txtRemark" class="form-control" rows="3"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 @(ViewBag.divAmendment == false ? "d-none" : "")" style="margin-top:10px;" id="divAmendment">
+                                                <div class="form-group">
+                                                    <label>Re-Submission Remark <span style="color:red;">*</span></label>
+                                                    <textarea id="txtInititorRemark" class="form-control" rows="3"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <input id="btnSubmitt" type="submit" value="Submit" formaction="@Url.Action("Submit","TimeSheet")" class="btn btn-Timesheet-Success @(ViewBag.btnSubmitt == false ? "d-none" : "")" style="float:right;margin:10px;" onclick="return SubmitValidate();" />
+                                                <button type="submit" name="btnAdd" id="btnAdd" class="btn btn-Timesheet-Success @(ViewBag.btnAdd == false ? "d-none" : "")" style="float:right;margin:10px;">Save</button>
+                                                <input id="btnApprove" type="submit" value="Approve" formaction="@Url.Action("Approve","TimeSheet")" class="btn btn-Timesheet-Success @(ViewBag.btnApprove == false ? "d-none" : "")" Style="color: #fff !important;" onclick="return ValidateRemark()" />
+                                                <input id="btnAmendment" type="submit" value="Need Amendment" formaction="@Url.Action("NeedAmendment","TimeSheet")" class="btn btn-Timesheet-Warning @(ViewBag.btnAmendment == false ? "d-none" : "")" style="float:right;margin:10px;" onclick="return ValidateRemark();" />
+                                                <input id="btnResubmit" type="submit" value="Re-Submit" formaction="@Url.Action("ReSubmit","TimeSheet")" class="btn btn-Timesheet-Success @(ViewBag.btnResubmit == false ? "d-none" : "")" Style="color: #fff !important;" onclick="return ValidateReSubmit();" />
+                                                <input id="lnkCancel" type="submit" value="Cancel" formaction="@Url.Action("MyInstance","TimeSheet")" class="btn btn-Timesheet-Success @(ViewBag.lnkCancel == false ? "d-none" : "")" Style="color: #fff !important;"/>                                                
+                                                </div>
+                                            </div>
+                       }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.timepicker').datetimepicker({
+            format: 'LT'
+        });
+        $("#tblQueAnsReport").DataTable({
+            searching: false,
+            paging: false,
+            ordering: false,
+            info: false,
+        });
+
+    });
+
+    function ValidateRemark() {
+        if ($('#txtRemark>').val() == '') {
+            alert("Remark is required");
+            return false;
+        }
+        return true;
+    }
+
+    function ValidateReSubmit() {
+        debugger;
+        var isValid = true;
+        var rcount = 0;
+        var table = document.getElementById("tblQueAnsReport");
+        for (Index = 0; Index < table.rows.length-1; Index++) {
+            var objTitle = document.getElementById("lsttimesheet_" + Index + "__Title");
+            var objActivity = document.getElementById("lsttimesheet_" + Index + "__ActivityType");
+            var objDesc = document.getElementById("lsttimesheet_" + Index + "__Descriptions");
+            var objInTime = document.getElementById("lsttimesheet_" + Index + "__StartTime");
+            var objOutTime = document.getElementById("lsttimesheet_" + Index + "__EndTime");
+            if (!(objTitle.value == "" || objActivity.value == "" || objDesc.value == "" || objInTime.value == "" || objOutTime.value == "")) {
+                rcount++;
+            }
+        }
+
+        if (rcount < 5) {
+            alert("At least 5 record with all fields are required!!!");
+            return false;
+        }
+        if ($('#txtInititorRemark').val() == '') {
+            alert("Re Submission Remark is required");
+            return false;
+        }
+        return true;
+    }
+
+    function SubmitValidate() {
+        debugger;
+        var TworkMin = 0;
+        var isValid = true;
+        var rcount = 0;
+        var table = document.getElementById("tblQueAnsReport");
+
+        for (Index = 0; Index < table.rows.length-1; Index++) {
+            debugger
+            var objTitle = document.getElementById("lsttimesheet_" + Index + "__Title");
+            var objActivity = document.getElementById("lsttimesheet_" + Index + "__ActivityType");
+            var objDesc = document.getElementById("lsttimesheet_" + Index + "__Descriptions");
+            var objInTime = document.getElementById("lsttimesheet_" + Index + "__StartTime");
+            var objOutTime = document.getElementById("lsttimesheet_" + Index + "__EndTime");
+            if (!(objTitle.value == "" || objActivity.value == "" || objDesc.value == "" || objInTime.value == "" || objOutTime.value == "")) {
+                rcount++;
+                var startTime = moment(objInTime.value, "hh:mm a");
+                var endTime = moment(objOutTime.value, "hh:mm:ss a");
+                var duration = moment.duration(endTime.diff(startTime));
+                TworkMin += parseInt(duration.asMinutes());
+            }
+        }
+
+        if (rcount < 5) {
+            alert("At least 5 record with all fields are required!!!");
+            return false;
+        }
+
+        //// start time and end time
+        //var startTime = moment(inTime.innerText, "hh:mm a");
+        //var endTime = moment(today, "hh:mm:ss a");
+        //var duration = moment.duration(endTime.diff(startTime));
+        var hours = parseInt(TworkMin / 60);
+        var minutes = TworkMin % 60;
+        if (TworkMin < 510) {
+            var r = confirm("Total hours you have worked " + hours + ":" + minutes + "\n Are you sure to submit the timesheet?");
+            isValid = r;
+        }
+
+        return isValid;
+    }
+</script>

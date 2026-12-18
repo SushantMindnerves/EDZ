@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewBag.Title = "EPunch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="header-without-menu">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-sm card-right-btn" style="background-color:#003b72 !important; color:white;"><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">Suzlon Timesheet Management System</span>
+    </div>
+
+</div>
+
+<div style="margin-right:10px;margin-left:10px">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">Time Sheet</span>
+        </div>
+        <div class="card-body">
+            <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+                <label style="font-size: 1.5rem;">Please click the "e-Punch" button to apply for Work From Home (WFH)</label>
+            </div>
+            <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+                <a href="@Url.Action("TimeSh", "TimeSheet")" class="btn btn-sm btn-success" style="font-size: 1.3rem;">E Punch</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

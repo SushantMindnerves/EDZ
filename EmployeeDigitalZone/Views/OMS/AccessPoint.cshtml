@@ -1,0 +1,47 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:NDCPost()"><img alt="image description" src="~/SelfServiceImage/No Dues Certificate.jpg"></a>
+                </div>
+                <time><a href="javascript:NDCPost()"> No Dues Certificate (NDC)</a></time>
+                <h2><a href="javascript:NDCPost()" class="ellipsis_2_line">Employee relieving workflow</a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function NDCPost() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+</script>
+

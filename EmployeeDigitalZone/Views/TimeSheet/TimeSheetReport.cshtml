@@ -1,0 +1,126 @@
+﻿
+@{
+    ViewBag.Title = "TimeSheetReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery.min.js"></script>
+<script src="~/Scripts/moment.js"></script>
+<script src="~/Scripts/timepicker.js"></script>
+<link href="~/Content/timepicker.css" rel="stylesheet" />
+<script type="text/javascript">
+        $(function () {
+            $('#txtFromDate').datepicker({ dateFormat: 'dd-MM-yy' });
+            $('#txtToDate').datepicker({ dateFormat: 'dd-MM-yy' });
+            $('#txtRptFromDate').datepicker({ dateFormat: 'dd-MM-yy' });
+            $('#txtRptToDate').datepicker({ dateFormat: 'dd-MM-yy' });
+        });
+
+        function ExportValidate() {
+            if ($('#txtFromDate').val() == '') {
+                alert("from date is required");
+                return false;
+            }
+            if ($('#txtToDate').val() == '') {
+                console.log('hi');
+                alert("to date is required");
+                return false;
+            }
+            return true;
+        }
+
+        function MgrRptExportValidate() {
+            if ($('#txtRptFromDate>').val() == '') {
+                alert("From date is required");
+                return false;
+            }
+            if ($('#txtRptToDate>').val() == '') {
+                console.log('hi');
+                alert("To date is required");
+                return false;
+            }
+            return true;
+        }
+</script>
+
+<div style="margin-right:10px;margin-left:10px">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">Timesheet Report</span>
+        </div>
+        <div class="card-body">
+            <div class="panel">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div id="TskRpt" style="margin-top: 10px!important; margin-left: 10px !important; margin-bottom: 20px!important" class="@(ViewBag.TskRpt == false ? "d-none" : "")">
+                                <label><b><u>Suzlon Timesheet Management Report</u></b></label>
+
+                                @using (@Html.BeginForm("ExportAllReport", "TimeSheet", FormMethod.Post))
+                            {
+                                <div class="row col-lg-12" style="padding-bottom: 40px !important;">
+                                <div class="col-lg-3" id="div2">
+                                    <i class="fa fa-calendar"></i>&nbsp; From Date:
+                                        <div class="input-group">
+                                        @Html.Editor("txtFromDate", new { htmlAttributes = new { @class = "form-control taskTimePicker", @id = "txtFromDate" } })
+                                        <label class="input-group-addon" for="txtFromDate">
+                                        <span class="fa fa-calendar"></span>
+                                        </label>
+                                        </div>
+                                </div>
+                                <div class="col-lg-3" id="div1">
+                                    <i class="fa fa-calendar"></i>&nbsp; To Date:
+                                    <div class="input-group">
+                                        @Html.Editor("txtToDate", new { htmlAttributes = new { @class = "form-control taskTimePicker", @id = "txtToDate" } })
+                                        <label class="input-group-addon" for="txtToDate">
+                                            <span class="fa fa-calendar"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <button type="submit" onclick="return ExportValidate();" style="background-color:#00a096 !important" class="btn btn-right" id="lnkExportTimesheetReports" data-toggle="tooltip" title="Generate Excel Report"><i style="color:white; font-size:14px" class="fa fa-download">   Download Excel</i></button>
+                                </div>
+                                </div>
+                             }
+                            </div>
+                            <div style="margin-top: 10px!important; margin-left: 10px !important; margin-bottom: 20px!important;">
+                                <label><b><u>Timesheet Report For Manager</u></b></label>
+                                @using (@Html.BeginForm("ExportEmployeeWiseReport", "TimeSheet", FormMethod.Post))
+{
+    <div class="row col-lg-12" style="padding-bottom: 40px !important;">
+        <div class="col-lg-3" id="div3">
+            <i class="fa fa-calendar"></i>&nbsp; From Date:
+            <div class="input-group">
+                @Html.Editor("txtRptFromDate", new { htmlAttributes = new { @class = "form-control taskTimePicker", @id = "txtRptFromDate" } })
+                <label class="input-group-addon" for="txtRptFromDate">
+                    <span class="fa fa-calendar"></span>
+                </label>
+            </div>
+        </div>
+        <div class="col-lg-3" id="div4">
+            <i class="fa fa-calendar"></i>&nbsp; To Date:
+            <div class="input-group">
+                @Html.Editor("txtRptToDate", new { htmlAttributes = new { @class = "form-control taskTimePicker", @id = "txtRptToDate" } })
+                <label class="input-group-addon" for="txtRptToDate">
+                    <span class="fa fa-calendar"></span>
+                </label>
+            </div>
+        </div>
+        <div class="col-lg-3" id="div5">
+            <i class="fa fa-user"></i>&nbsp; Select Employee
+            @Html.DropDownList("EmpName", (IEnumerable<SelectListItem>)ViewBag.employee, new { @required = "required", @class = "form-control", @id = "EmpName" })
+        </div>
+        <div class="col-lg-3">
+            <button type="submit" onclick="return MgrRptExportValidate();" style="background-color:#00a096 !important" class="btn btn-right" id="lnkMgrRpt" data-toggle="tooltip" title="Generate Excel Report"><i style="color:white; font-size:14px" class="fa fa-download">   Download Excel</i></button>
+        </div>
+    </div>
+}
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+

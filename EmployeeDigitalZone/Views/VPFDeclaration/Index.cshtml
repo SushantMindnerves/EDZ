@@ -1,0 +1,146 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@model ClsFincialYear
+@{
+    ViewBag.Title = "VPFDeclaration";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<style>
+    .lbl {
+        color: teal;
+        font-size: 15px;
+    }
+</style>
+<div class="header-without-menu">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-sm card-right-btn" style="background-color:#003b72 !important; color:white;"><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">VPF Declaration</span>
+    </div>
+
+</div>
+
+<div style="margin-right:10px;">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">VPF Declaration </span>
+            @*<a href="@Url.Action("Index","Home")" class="btn btn-sm card-right-btn " style="background:#003b72 !important ;border-color:white; color:white"><i class="fa fa-arrow-left"></i> Back</a>*@
+        </div>
+        <div class="card-body">
+
+            <div>
+                <p class="headerspan" style="text-align:center;">I am aware that my net take home salary will be reduced equivalent to the VPF.</p>
+                <br />
+                <p class="headerspan">
+                    I here by declare that, I am a member of Provident Fund Scheme maintained by the Regional Provident Fund Commissioner (RPFC).
+                    I submit the following information to enable you to increase my provident fund contribution under the Voluntary Provident Fund as per the provision under The Employees Provident Fund & Miscellaneous Provision Act 1952.
+                </p>
+            </div>
+            <br />
+            <h5 id="elements" style="text-decoration:none;font-size:18px;"><u><b style="color:#31708f;">Voluntary Provident Fund Declaration:</b></u><sup><code><a target="_blank" href="Documents/VPF FAQ -2018-2019.pdf">VPF FAQ</a></code></sup></h5>
+            <br />
+            @using (Html.BeginForm("Create", "VPFDeclaration", FormMethod.Post, new { role = "form", @id = "form" }))
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <label ID="lblPreviousYearVPF" style="color:#00827e;font-size:16px; font-family:Calibri">Voluntary Rate Of Contribution In Percentage For FY:@Model.PreviousYear</label>
+                        @Html.TextBoxFor(m => m.PreviousYearVPF, new { @class = "form-control", @id = "PreviousYearVPF", @readonly = "true" })
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-md-12">
+                        <label ID="lblCurrentYearVPF" style="color:#00827e;font-size:16px;font-family:Calibri">Voluntary Rate Of Contribution In Percentage For FY:@Model.CurrentYear</label>
+                        @Html.TextBoxFor(m => m.CurrentYearVPF, new { @class = "form-control", @id = "CurrentYearVPF", @onkeypress = "return isNumber(event)", @onblur = "return chkRange(this)" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <br />
+                        <div class="form-group text-right">
+                            <button id="btnSubmit" type="submit" style="background-color:#00827e;color:white" class="btn btn-right btn-default">
+                                <i class="fa fa-paper-plane" style="text-decoration:none !important"></i> Submit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var previousYearVPF = document.getElementById("PreviousYearVPF").value;
+        var currentYearVPF = document.getElementById("CurrentYearVPF").value;
+
+        if (currentYearVPF >= 0) {
+
+            document.getElementById("CurrentYearVPF").disabled = false;
+            document.getElementById("btnSubmit").disabled = false;
+        }
+        else {
+            document.getElementById("CurrentYearVPF").disabled = true;
+            document.getElementById("btnSubmit").disabled = true;
+        }
+        if (previousYearVPF >= 0) {
+
+            document.getElementById("PreviousYearVPF").disabled = false;
+            document.getElementById("btnSubmit").disabled = false;
+        }
+
+        $("#CurrentYearVPF").val("");
+
+        $("#form").submit(function (e) {
+            if ($("#CurrentYearVPF").val() > 88) {
+                toastr.warning("Voluntary Rate of Contribution should be between 0 and 88")
+
+                return false;
+            }
+        });
+
+    });
+
+
+    function isNumber(evt) {
+        evt = (evt) ? evt : window.event;
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+            return false;
+        }
+        return true;
+    }
+
+    function chkRange(id) {
+        var percent = id.value;
+        if ($("#CurrentYearVPF").val() == "") {
+            toastr.warning("Voluntary Rate of Contribution Declaration is Required:")
+            //alert("Voluntary Rate of Contribution Declaration is Required"); id.value = 0; return false;
+        }
+
+    }
+
+    function validate() {
+        var id = document.getElementById("#CurrentYearVPF");
+        var percent = id.value;
+        if (percent == '') { alert("Voluntary Rate of Contribution Declaration is Required"); id.value = 0; return false; }
+        //if (percent > 88 || percent <= 0 || percent == '') { alert("Voluntary Rate of Contribution should be between 1 and 88"); id.value = 0; return false; }
+        if (percent > 88) { alert("Voluntary Rate of Contribution should be between 0 and 88"); id.value = 0; return false; }
+
+        if (percent == 0) {
+
+            if (confirm("There will be no VPF declaration for this year ")) {
+                return true;
+            }
+            else { return false; }
+        }
+        else {
+            if (confirm("Are you sure you want to contribute under Voluntary Provident Fund and get the same amount deducted from your take home salary?")) {
+                return true;
+            }
+            else { return false; }
+        }
+    }
+</script>

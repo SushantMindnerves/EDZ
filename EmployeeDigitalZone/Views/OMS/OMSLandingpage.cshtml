@@ -1,0 +1,38 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));    
+
+    function windchimpsPost() {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        window.open("https://ses.suzlon.com/exp?DomainId=" + session.DomainID, 'blank').focus();
+
+        }
+     function CEOConnect() {
+        window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+    }
+
+    function CHROConnect() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://ses.suzlon.com/CHROConnect/",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+</script>

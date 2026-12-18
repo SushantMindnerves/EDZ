@@ -1,0 +1,50 @@
+﻿@using System.Web.Optimization
+@using EmployeeProfile_New.Models
+@{
+    ViewBag.Title = "UserManual";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<style type="text/css">
+
+   .backbtn_align {
+        border: 0px solid #000000;
+        padding: 10px !important;
+        margin-top: 15px;
+    }
+
+    @@media only screen and (max-width: 410px) {
+        body {
+            padding-top: 125px;
+        }
+    }
+
+</style>
+
+<div class="container backbtn_align">
+    <div style="display: flex; justify-content: flex-end; align-items: center;">
+        @*<nav aria-label="breadcrumb">
+            <a href="Documents/TC_eSignature%20Solution_User%20manual.pdf" target="_blank" style="font-size: small; text-decoration: underline">eSignature user manual</a>
+        </nav>*@
+        <div style="display:flex;justify-content:flex-end;margin-right:20px;">
+            <a href="@Url.Action("Index","Home")" class="btn " style="background:#003b72 !important ;border-color:white;color:white"><i class="fa fa-arrow-left"></i> Back</a>
+
+        </div>
+    </div>
+
+    <br />
+
+    <div class="row">
+        <div class="col-md-12" style="text-align:center !important;">
+            <video controls="controls" style="height:80%;width:70%;" >
+                <source src="~/video/truesigner_esignature_demo.mp4" type="video/mp4" />
+            </video>
+        </div>
+    </div>
+</div>
+
+
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+</script>
+

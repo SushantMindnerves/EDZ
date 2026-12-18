@@ -1,0 +1,99 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using System.Configuration;
+@using EmployeeDigitalZone.CommonCls
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:MMMPost()"><img alt="image description" src="~/SelfServiceImage/Ship IT.jpg"></a>
+                </div>
+                <time><a href="javascript:MMMPost()">MMM</a></time>
+                <h2><a href="javascript:MMMPost()" class="ellipsis_2_line">Material Master Management MDM portal </a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:BPMPost()"><img alt="image description" src="~/BusinessImages/Finance/Vendor Master Creation.jpg"></a>
+                </div>
+                <time><a href="javascript:BPMPost()">BPM</a></time>
+                <h2><a href="javascript:BPMPost()" class="ellipsis_2_line">Business Partner MDM portal</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:PCCPost()"><img alt="image description" src="~/BusinessImages/Finance/Cash & Bank.jpg"></a>
+                </div>
+                <time><a href="javascript:PCCPost()">PCC</a></time>
+                <h2><a href="javascript:PCCPost()" class="ellipsis_2_line">Profit Centre creation MDM portal </a></h2>
+            </div>
+        </div>
+      
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:CCCPost()"><img alt="image description" src="~/BusinessImages/Finance/Letter of Credit.jpg"></a>
+                </div>
+                <time><a href="javascript:CCCPost()">CCC </a></time>
+                <h2><a href="javascript:CCCPost()" class="ellipsis_2_line">Cost Centre Creation MDM portal </a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:GLMPost()"><img alt="image description" src="~/BusinessImages/TG/TSD.JPG"></a>
+                </div>
+                <time><a href="javascript:GLMPost()">GLM</a></time>
+                <h2><a href="javascript:GLMPost()" class="ellipsis_2_line">General Ledger Management MDM portal </a></h2>
+            </div>
+        </div>
+
+    </section>
+
+</article>
+
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+   function MMMPost() {
+        window.open("@ConfigurationManager.AppSettings["MMMPortal"].ToString()", '_blank').focus();
+    }
+
+   function BPMPost() {
+        window.open("@ConfigurationManager.AppSettings["BPMPortal"].ToString()", '_blank').focus();
+    }
+
+   function PCCPost() {
+        window.open("@ConfigurationManager.AppSettings["PCCPortal"].ToString()", '_blank').focus();
+    }
+
+   function CCCPost() {
+        window.open("@ConfigurationManager.AppSettings["CCCPortal"].ToString()", '_blank').focus();
+    }
+
+   function GLMPost() {
+        window.open("@ConfigurationManager.AppSettings["GLMPortal"].ToString()", '_blank').focus();
+    }
+
+
+</script>

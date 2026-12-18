@@ -1,0 +1,37 @@
+﻿<style type="text/css">
+
+    .backbtn_align {
+        border: 0px solid #000000;
+        padding: 10px !important;
+        margin-top: 15px;
+    }
+
+    @@media only screen and (max-width: 410px) {
+        body {
+            padding-top: 125px;
+        }
+    }
+</style>
+<br/>
+<div style="display:flex;justify-content:flex-end;margin-right:20px;">
+    <a href="@Url.Action("Index","CEOConnect")" class="btn " style="background:#003b72 !important ;color:white"><i class="fa fa-arrow-left"></i> Back</a>
+</div>
+<div class="container backbtn_align">
+    <br />
+
+    <div class="row">
+        <div class="col-md-12" style="text-align:center !important;">
+            @*<video height="350px" width="600px" controls="" controlslist="nodownload">
+                    <source src=@ViewBag.CeoConnectVideo type=video/mp4>
+                </video>*@
+            <video controls="controls" style="height:350px;width:600px;" controlslist="nodownload">
+                <source src="~/video/CEO-Connect-Jan-2021_1.mp4" type="video/mp4" />
+            </video>
+        </div>
+    </div>
+</div>
+
+
+
+
+

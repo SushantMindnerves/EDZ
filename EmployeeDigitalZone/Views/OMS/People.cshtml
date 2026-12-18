@@ -1,0 +1,86 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ibhsePost()"><img alt="image description" src="~/BusinessImages/OMS/India Bussiness Health Safety Environment (IBHSE).jpg"></a>
+                </div>
+                <time><a href="javascript:ibhsePost()">Global Health Safety Environment (GHSE) </a></time>
+                <h2><a href="javascript:ibhsePost()" class="ellipsis_2_line">Maintains the records for HSE department related to incidents - health and safety.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:PTWPost()"><img alt="image description" src="~/BusinessImages/OMS/PTW.jpg"></a>
+                </div>
+                <time><a href="javascript:PTWPost()"> Preventive Work <br/> (PTW)</a></time>
+                <h2><a href="javascript:PTWPost()" class="ellipsis_2_line">Used for getting the reports in excel format - installed based, generation data and downtime events.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:DezidePost()"><img alt="image description" src="~/BusinessImages/OMS/DEZIDE.jpg"></a>
+                </div>
+                <time><a href="javascript:DezidePost()">Dezide</a></time>
+                <h2><a href="javascript:DezidePost()" class="ellipsis_2_line">Online automated workflow for Management Assurance team.</a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function DezidePost() {
+        window.open("https://suzlon.dezide.com", '_blank').focus();
+    }
+
+    function PTWPost() {
+        window.open("https://www.smartapp.com/", '-blank').focus();
+    }
+
+    function ibhsePost() {
+        window.open("https://ibhse.suzlon.com/?" + btoa(session.DomainID), '_blank').focus();
+        //window.open("https://uat-ext.suzlon.com/ibhse/?" + btoa(session.DomainID), '_blank').focus();
+    }
+    function oasispost() {
+        window.open("https://oasis-webapp.azurewebsites.net/Account/Login", '_blank').focus();
+
+    }
+    function SctrinityPost() {
+        window.open("https://scadaind.suzlon.com/SC-SCADA-Trinity/", '_blank').focus();
+    }
+
+    function DigitalBox() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/DigitalIdeaBox",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+</script>

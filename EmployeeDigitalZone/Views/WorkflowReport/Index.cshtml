@@ -1,0 +1,125 @@
+﻿@using System.Web.Optimization
+@using EmployeeProfile_New.Models
+@model WorkflowReportModel
+@{
+                /**/
+
+                ViewBag.Title = "WorkflowReport";
+                UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+                //List<EMPRHDetail> lstEMPRHDetail = new List<EMPRHDetail>();
+}
+
+<div style="margin-right:10px;">
+    <div class="card page-card marginbottom">
+        <div class="card-header" style="background-color:#003b72 !important;">
+            <span class="heading">Report</span>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("DownloadReport", "WorkflowReport", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                <div class="container" style="border:solid 1px;">
+                    <h6><span style="font-size:14px;font-weight:bold">Salary Reimbursement Declaration Reports :-</span></h6>
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <div class="form-group">
+                                @Html.Label("ReportType")
+                                <div class="input-group">
+                                    @Html.DropDownList("ReportType", new SelectList(ViewBag.ReportTypeList, "ReportType", "ReportType"), "Select Report Type", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="form-group">
+                                @Html.Label("From Date ")
+                                <div class="input-group">
+                                    @Html.TextBox("ESRFromDate", "", new { @class = "form-control", @placeholder = "Select From Date", @readonly = "true" })
+                                    <label class="input-group-addon" for="FromDate">
+                                        <span class="fa fa-calendar"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="form-group">
+                                @Html.Label("To Date")
+                                <div class="input-group">
+                                    @Html.TextBox("ESRToDate", "", new { @class = "form-control", @placeholder = "Select To Date", @readonly = "true" })
+                                    <label class="input-group-addon" for="ToDate">
+                                        <span class="fa fa-calendar"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-1">
+                            <div class="form-group" style="margin-top:30px;">
+                                <button type="submit" style="background-color:#00a096 !important" class="btn btn-right" id="exportToExcel" data-toggle="tooltip" title="Generate Excel Report"><i style="color:white; font-size:14px" class="fa fa-download">   Download Excel</i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            <br />
+
+            <div class="container" style="border:solid 1px;">
+
+                <h6><span style="font-size:14px;font-weight:bold">Search Employee Salary Reimbursement Declaration:-</span></h6>
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            @Html.Label("Employee Code:")
+                            @Html.TextBox("EmpCode", "", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-lg-1">
+                        <div class="input-group" style="margin-top:20px;">
+                            <button type="submit" style="background-color:#00a096 !important"
+                                    class="btn btn-sm" id="btnsub"
+                                    data-toggle="tooltip" onclick="SearchEmpCodeReport()">
+                                <i style="color:white; font-size:14px;" class="fa fa-search"> Search</i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="lstEmployeeRptDetails">
+                    @Html.Partial("EmployeeRptDetails")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#ESRFromDate").datepicker({
+            dateFormat: 'dd-MM-yy',
+            changeYear: true,
+            changeMonth: true,
+            maxDate: 0
+        });
+        $("#ESRToDate").datepicker({
+            dateFormat: 'dd-MM-yy',
+            changeYear: true,
+            changeMonth: true,
+            maxDate: 0
+        });
+    });
+
+    function SearchEmpCodeReport() {
+        var empCode = empCode
+        $.ajax({
+            json: 'Get',
+            url: "@Url.Action("EmployeeRptDetails", "WorkflowReport")",
+            datatype: "json",
+            data: { empCode },
+            async: true,
+            success: function (data) {
+            debugger;
+            console.log("data", data)
+            $("#lstEmployeeRptDetails").html(data);
+            }
+            });
+            };
+</script>

@@ -1,0 +1,151 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@using System.Configuration;
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="https://support.suzlon.com/" target="_blank"><img alt="image description" src="~/SelfServiceImage/IT Help Desk.jpg"></a>
+                </div>
+                <time><a href="https://support.suzlon.com/" target="_blank">User Helpdesk</a></time>
+                <h2><a href="https://support.suzlon.com/" target="_blank" class="ellipsis_2_line">User Helpdesk</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:CamsPost()"><img alt="image description" src="~/SelfServiceImage/CAMs.jpg"></a>
+                </div>
+                <time><a href="javascript:CamsPost()">CAMS </a></time>
+                <h2><a href="javascript:CamsPost()" class="ellipsis_2_line">Used to mange Contractor Attendence </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ShipItPost()"><img alt="image description" src="~/SelfServiceImage/Ship IT.jpg"></a>
+                </div>
+                <time><a href="javascript:ShipItPost()">Ship IT</a></time>
+                <h2><a href="javascript:ShipItPost()" class="ellipsis_2_line">Tracking the ship transportation related records of importing materials from abroad.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:FacilityIndentPost()"><img alt="image description" src="~/SelfServiceImage/Employ Self Service.jpg"></a>
+                </div>
+                <time><a href="javascript:FacilityIndentPost()">Employee Self Service</a></time>
+                <h2><a href="javascript:FacilityIndentPost()" class="ellipsis_2_line">All employee related application.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:NDCPost()"><img alt="image description" src="~/SelfServiceImage/No Dues Certificate.jpg"></a>
+                </div>
+                <time><a href="javascript:NDCPost()"> No Dues Certificate (NDC)</a></time>
+                <h2><a href="javascript:NDCPost()" class="ellipsis_2_line">Employee relieving workflow</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.SelfServiceUrl.IT_Support_Url" target="_blank"><img alt="image description" src="~/SelfServiceImage/IT Support.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.SelfServiceUrl.IT_Support_Url" target="_blank">IT Infra Support</a></time>
+                <h2><a href="@EnumCls.SelfServiceUrl.IT_Support_Url" target="_blank" class="ellipsis_2_line">Desktop Support, Software Installation etc.</a></h2>
+            </div>
+        </div>
+
+        
+
+        @if (_userInfo.IsSuznitiAccessToVendor)
+        {
+            <div class="post-block single-post-block">
+                <div class="post-holder">
+                    <div class="img-holder">
+                        <a href="javascript:SuzNiti()"><img alt="image description" src="~/SelfServiceImage/SuzNiti.jpg"></a>
+                    </div>
+                    <time><a href="javascript:SuzNiti()">Suz Niti</a></time>
+                    <h2><a href="javascript:SuzNiti()" class="ellipsis_2_line">Suzlon SuzNiti Policy Document</a></h2>
+                </div>
+            </div>
+        }
+
+    </section>
+</article>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+
+
+
+       function ShipItPost() {
+           // window.open("https://uat-ext.suzlon.com/SEZ_External/Dashboard/Index?param=" + (session.DomainID), '_blank').focus();
+           //window.open("https://uat-ext.suzlon.com/Sez_External/dashboard/index?param=" + btoa(session.DomainID) + "&Type=External", '_blank').focus();
+          // window.open("https://shipit.suzlon.com/ShipIT_External/dashboard/index?param=" + btoa(session.DomainID)+ "&Type=External", '_blank').focus();
+         window.open("https://shipit.suzlon.com/ShipIT_External/Dashboard/Index?param=" + btoa(session.DomainID)+ "&Type=External", '_blank').focus();
+   }
+
+
+    function ITHelpdeskPost() {
+
+		window.open("https://apps.suzlon.com/ITHelpdesk/Login/ValidateUserSOS?DomainID="+ btoa(session.DomainID));
+    }
+	function MAAuditpost() {
+        //  window.open("https://apps.suzlon.com/maaudit", '_blank').focus();
+		window.open("https://apps.suzlon.com/maaudit/Default.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+        //window.open("https://uat-int.suzlon.com/maaudit/Default.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function CamsPost() {
+        window.open("https://apps.suzlon.com/CAMS/", '_blank').focus();
+    }
+
+    function FacilityIndentPost() {
+       // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+        window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+
+    }
+
+    function NDCPost() {
+        $.ajax({
+            url: "https://ses.suzlon.com/NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+   function SuzNiti()
+   {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+       window.open("@EnumCls.ExplorPortalUrl.SuzNiti_Url", '_blank').focus();
+   }
+
+
+</script>

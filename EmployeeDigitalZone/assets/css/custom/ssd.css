@@ -1,0 +1,139 @@
+﻿
+/*link button*/
+.linkForus, a:link, a:visited, a:hover, a:active {
+    text-decoration: none;
+}
+
+.ClsLnkBtnLoginAs {
+    margin-left: 10px !important;
+    /*font-weight:bolder !important;*/
+    cursor: pointer !important;
+}
+
+.lnk_LogoutClass {
+    color: #ad0000 !important;
+    text-decoration: underline;
+    font-size: 12pt;
+}
+
+
+/*selectCorner*/
+.container-fluid {
+    padding: 10px !important;
+}
+
+
+/* table setting */
+.table > thead > tr > t {
+    font-size: small !important;
+}
+
+.table thead {
+    background-color: rgba(144, 144, 144, 0.075) !important;
+}
+
+table thead {
+    border-bottom-color: rgba(144, 144, 144, 0.25) !important;
+    border-top-color: rgba(144, 144, 144, 0.25) !important;  
+}
+
+.table > thead:first-child > tr:first-child > th {
+    /*color:white !important;*/
+}
+
+/*table tbody tr:nth-child(2n + 1) {
+    background-color: rgba(144, 144, 144, 0.075) !important;
+}*/
+
+table.dataTable.no-footer {
+    border-color:rgba(144, 144, 144, 0.25)
+}
+
+table.dataTable.thead{
+    border-color:rgba(144, 144, 144, 0.25) !important;
+    border-bottom: 1px solid #111;
+}
+
+/*Tree View Css*/
+div.tvCategory table {
+    border-width: 0 !important;
+    border-spacing: 0 !important;
+    width: inherit !important;
+    margin: 0 0 0 0 !important;
+}
+
+    div.tvCategory table td {
+        padding: 0px 0 !important;
+    }
+
+div.tvCategory div table tbody tr:nth-child(2n + 1) {
+    background-color: rgba(144, 144, 144, 0.075) !important;
+}
+
+div.tvCategory div table tbody tr {
+    border-color: rgba(144, 144, 144, 0.25) !important;
+}
+
+div.tvCategory div table tbody tr {
+    border: 0px !important;
+}
+
+
+/*Main Tab Panel border*/
+.panel-default {
+    border-color: #9E9E9E !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 0.1em 0.1em !important;
+}
+
+input[type="text"], input[type="password"], input[type="email"], select, textarea {
+    border-color: #9E9E9E !important;
+}
+
+input[type="submit"].alt, input[type="reset"].alt, input[type="button"].alt, button.alt, .button.alt {
+    background-color: transparent;
+    border: 1px solid;
+    border-color: #9E9E9E !important;
+    box-shadow: none;
+    color: #555 !important;
+}
+
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+    color: #ffffff !important;
+    cursor: default;
+    /*background-color: #00827e;*/
+    background: linear-gradient(286deg, rgba(8,132,184,1) 8%, rgba(21,142,163,1) 51%);
+    border: 1px solid #ddd;
+    border-bottom-color: transparent;
+    font-weight: bold !important;
+}
+
+
+.table > caption + thead > tr:first-child > td, .table > caption + thead > tr:first-child > th, .table > colgroup + thead > tr:first-child > td, .table > colgroup + thead > tr:first-child > th, .table > thead:first-child > tr:first-child > td, .table > thead:first-child > tr:first-child > th {
+    border-top: 1px solid !important;
+    border-top-color: rgba(144, 144, 144, 0.25) !important;
+    border-bottom: 0px !important;
+}
+
+
+
+
+a.ClsLnkBtnLoginAs:hover,
+a.ClsLnkBtnLoginAs:active {
+    /*color: #ffffff !important;*/
+    cursor: pointer;
+    /*background-color: #8a4680 !important;*/
+    /*border: 1px solid #ddd;*/
+    /*border-bottom-color: transparent;*/
+    /*font-weight: bolder !important;*/
+}
+
+ .ddlReportStatus {
+            padding-left: 7px !important;
+            padding-right: 0px !important;
+            /*max-width: 285px !important;*/
+        }
+
+

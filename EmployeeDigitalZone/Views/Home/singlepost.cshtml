@@ -1,0 +1,481 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+  
+    <div id="wrapper">
+       
+        <div class="w1">
+           
+            <main id="main" role="main">
+               
+                <div class="container" style="margin-top:20px;">
+                    <div class="row">
+                        <!-- Content of the page -->
+                        <article id="content" class="col-xs-12 col-md-9">
+                            <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+            
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="#"> Internal Job Posting </a></time>
+                                        <h2><a href="#" class="ellipsis_2_line">Job Opening made available to the employee,who boost their carrier aspiration within the organization.</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:TmsPost()">Travel Management System</a></time>
+                                        <h2><a href="javascript:TmsPost()" class="ellipsis_2_line">Travel booking and claim of the travel expense.</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:EpmsPost()"> ePMS</a></time>
+                                        <h2><a href="javascript:EpmsPost()" class="ellipsis_2_line">Employee performance management system for Suzlon employees. </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg'); align-content:center;">
+                                        ">
+                                        <time><a href="javascript:NDCPost()"> No Dues Certificate (NDC)</a></time>
+                                        <h2><a href="javascript:NDCPost()" class="ellipsis_2_line">Candidate Relieving Formalities </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="@Url.Action("Index", "SuzlonHelpDesk")">Suzlon Helpdesk</a></time>
+                                        <h2><a href="@Url.Action("Index", "SuzlonHelpDesk")" class="ellipsis_2_line">Helpdesk for IT related applications</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="@Url.Action("Index", "VPFDeclaration")">VPF</a></time>
+                                        <h2><a href="@Url.Action("Index", "VPFDeclaration")" class="ellipsis_2_line">Voluntary Provident Fund Declaration</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="@Url.Action("Index", "EmpSalaryReimbursementDeclaration")">Salary Reimbursement</a></time>
+                                        <h2><a href="@Url.Action("Index", "EmpSalaryReimbursementDeclaration")" class="ellipsis_2_line">Employee claim the reimbursement like fuel/maintentance Driver and Telephone or LTA. </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:ddPost()">Donation Drive</a></time>
+                                        <h2><a href="javascript:ddPost()" class="ellipsis_2_line">Collecting donation from Suzlon employees for CSR activities.</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="@Url.Action("Index", "Form16Request")">Form-16</a></time>
+                                        <h2><a href="@Url.Action("Index", "Form16Request")" class="ellipsis_2_line">Employee download the form 16. </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:ITDPost()">Income Tax Declaration (ITD)</a></time>
+                                        <h2><a href="javascript:ITDPost()" class="ellipsis_2_line">Employee income tax declaration portal. </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:TimesheetPost()">Timesheet Management System</a></time>
+                                        <h2><a href="javascript:TimesheetPost()" class="ellipsis_2_line">Employee working from home facility.</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:ShipItPost()">Ship IT</a></time>
+                                        <h2><a href="javascript:ShipItPost()" class="ellipsis_2_line">Tracking the ship transportation related records of importing materials from abroad.</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:StationaryPost()">Stationery</a></time>
+                                        <h2><a href="javascript:StationaryPost()" class="ellipsis_2_line">Employees used this application to raise request for any stationary item</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:ITHelpdeskPost()">IT-HelpDesk</a></time>
+                                        <h2><a href="javascript:ITHelpdeskPost()" class="ellipsis_2_line">Employee can raise ticket against IT Applications and SAP</a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:CamsPost()">CAMS </a></time>
+                                        <h2><a href="javascript:CamsPost()" class="ellipsis_2_line">Used to mange Contractor Attendence </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:FacilityIndentPost()">Facility Indent Form </a></time>
+                                        <h2><a href="javascript:FacilityIndentPost()" class="ellipsis_2_line">This application is used to apply for Basic (Email ID,Internet,etc.) and optional Facilities(Lync,VPN,etc.) Provided by Company  </a></h2>
+                                    </div>
+                                </div>
+                                <div class="post-block single-post-block">
+                                    <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                                        <time><a href="javascript:FacilityIndentPost()">Price Change Processs</a></time>
+                                        <h2><a href="javascript:FacilityIndentPost()" class="ellipsis_2_line">This application is used to apply for Material price change. User have access on vetical wise </a></h2>
+                                    </div>
+                                </div>
+                            </section>
+                            <!-- Post Block of the page end -->
+                            <!-- Comment of the page -->
+                            <section class="section comments wow fadeInUp" data-wow-delay="0.4s">
+                                <header class="header">
+                                    <h2>Comments on this post</h2>
+                                    <p>3 comments</p>
+                                </header>
+                                <!-- Comment list of the page -->
+                                <div class="commentlist">
+                                    <!-- Comment list item of the page -->
+                                    <div class="commentlist-item">
+                                        <div class="comment even thread-even depth-1" id="comment-1">
+                                            <div class="avatar-holder">
+                                                <img alt="image description" src="http://placehold.it/50x50" class="avatar avatar-48 photo avatar-default">
+                                            </div>
+                                            <div class="commentlist-holder">
+                                                <p class="meta">
+                                                    <strong class="name"><a href="#">John Doe</a></strong>
+                                                    <a href="#"><time datetime="2011-01-12">2 hours ago</time></a>
+                                                </p>
+                                                <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt laoreet dolore magna aliquam erat volutpat.</p>
+                                                <p><a class="comment-reply-link" href="https://flow-attachments.s3.amazonaws.com/?p=1&amp;replytocom=1#respond" onclick="return addComment.moveForm(&quot;comment-1&quot;, &quot;1&quot;, &quot;respond&quot;, &quot;1&quot;)">REPLY</a></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                  
+                                    <div class="commentlist-item">
+                                        <div class="comment even thread-even depth-1" id="comment-2">
+                                            <div class="avatar-holder">
+                                                <img alt="image description" src="http://placehold.it/50x50" class="avatar avatar-48 photo avatar-default">
+                                            </div>
+                                            <div class="commentlist-holder">
+                                                <p class="meta">
+                                                    <strong class="name"><a href="#">John Doe</a></strong>
+                                                    <a href="#"><time datetime="2011-01-12">2 hours ago</time></a>
+                                                </p>
+                                                <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt laoreet dolore magna aliquam erat volutpat.</p>
+                                                <p><a class="comment-reply-link" href="https://flow-attachments.s3.amazonaws.com/?p=1&amp;replytocom=1#respond" onclick="return addComment.moveForm(&quot;comment-2&quot;, &quot;1&quot;, &quot;respond&quot;, &quot;1&quot;)">REPLY</a></p>
+                                            </div>
+                                        </div>
+                                        <!-- Comment list item of the page -->
+                                        <div class="commentlist-item">
+                                            <div class="comment even thread-even depth-1" id="comment-3">
+                                                <div class="avatar-holder">
+                                                    <img alt="image description" src="http://placehold.it/50x50" class="avatar avatar-48 photo avatar-default">
+                                                </div>
+                                                <div class="commentlist-holder">
+                                                    <p class="meta">
+                                                        <strong class="name"><a href="#">John Doe</a></strong>
+                                                        <a href="#"><time datetime="2011-01-12">2 hours ago</time></a>
+                                                    </p>
+                                                    <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt laoreet dolore magna aliquam erat volutpat.</p>
+                                                    <p><a class="comment-reply-link" href="https://flow-attachments.s3.amazonaws.com/?p=1&amp;replytocom=1#respond" onclick="return addComment.moveForm(&quot;comment-3&quot;, &quot;1&quot;, &quot;respond&quot;, &quot;1&quot;)">REPLY</a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Comment list item of the page end -->
+                                    </div>
+                                  
+                                </div>
+                                <!-- Comment list of the page end -->
+                            </section>
+                          
+                            <section class="comment-respond wow fadeInUp" data-wow-delay="0.4s">
+                                <header class="header">
+                                    <h3 id="reply-title" class="comment-reply-title">Leave a comment</h3>
+                                    <p>it’s easy to post a comment</p>
+                                </header>
+                                <form action="http://twitter.staging.com/wp-comments-post.php" method="post" id="commentform" class="comment-form">
+                                    <div class="wrap">
+                                        <div class="comment-form-author">
+                                            <label for="author">Your name <span class="required">*</span></label>
+                                            <input type="text" id="author" name="author" size="30" aria-required="true" placeholder="enter your name here">
+                                        </div>
+                                        <div class="comment-form-email">
+                                            <label for="email">Email address <span class="required">*</span></label>
+                                            <input type="text" id="email" name="email" size="30" aria-required="true" placeholder="enter your email address">
+                                        </div>
+                                    </div>
+                                    <div class="comment-form-url hidden"><label for="url">Website</label> <input type="text" id="url" name="url" size="30"></div>
+                                    <div class="comment-form-comment">
+                                        <label for="comment">Comment <span class="required">*</span></label>
+                                        <textarea id="comment" name="comment" rows="3" cols="72" aria-required="true" placeholder="your comment here"></textarea>
+                                    </div>
+                                    <p class="form-allowed-tags hidden">
+                                        You may use these <abbr title="HyperText Markup Language">HTML</abbr> tags and attributes:  <code>
+                                            &lt;a
+                                            href="" title=""&gt; &lt;abbr title=""&gt; &lt;acronym title=""&gt;
+                                            &lt;b&gt; &lt;blockquote cite=""&gt; &lt;cite&gt; &lt;code&gt; &lt;del
+                                            datetime=""&gt; &lt;em&gt; &lt;i&gt; &lt;q cite=""&gt; &lt;strike&gt;
+                                            &lt;strong&gt;
+                                        </code>
+                                    </p>
+                                    <div class="form-submit">
+                                        <input type="submit" name="submit" id="submit" value="Leave a comment">
+                                        <input type="hidden" name="comment_post_ID" value="1" id="comment_post_ID">
+                                        <input type="hidden" name="comment_parent" id="comment_parent" value="0">
+                                    </div>
+                                </form>
+                            </section>
+                          
+                        </article>
+                        
+                        <!-- Sidebar of the page -->
+                        <aside id="sidebar" class="col-xs-12 col-md-3">
+                            <!-- Widget of the page -->
+                            <section class="widget profile-widget version-ii hidden-sm hidden-xs wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="profile-pic">
+                                    <a href="@Url.Action("Index","CEOConnect")">
+                                        <img src="~/All_EDZ_Images/connect-ceo.png" alt="John Aston">
+                                    </a>
+                                </div>
+                                <h3>CEO Connect</h3>
+                                <ul class="social-networks">
+                                    <li><a href="#"><span class="icon ico-facebook"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-twitter"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-google-plus"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-linkedin"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-pinterest"></span></a></li>
+                                </ul>
+                                <!-- Social Network of the page -->
+                            </section>
+                            <br />
+                            <section class="widget profile-widget version-ii hidden-sm hidden-xs wow fadeInUp" data-wow-delay="0.4s">
+                                <div class="profile-pic">
+                                    <a href="javascript:CHROConnect()">
+                                        <img src="~/All_EDZ_Images/connectchro.png" alt="John Aston">
+                                    </a>
+                                </div>
+                                <h3>CHRO Connect</h3>
+                                <ul class="social-networks">
+                                    <li><a href="#"><span class="icon ico-facebook"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-twitter"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-google-plus"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-linkedin"></span></a></li>
+                                    <li><a href="#"><span class="icon ico-pinterest"></span></a></li>
+                                </ul>
+                                <!-- Social Network of the page -->
+                            </section>
+                           
+                           
+                            <!-- Widget of the page end -->
+                            <!-- Widget of the page -->
+                            @*<div class="widget promo-widget wow fadeInUp" data-wow-delay="0.4s">
+                                    <a href="#"><img src="~/Content/images/370_415.png" alt="“Place your Advertisement here”"></a>
+                                </div>*@
+                            <!-- Widget of the page end -->
+                            <!-- Widget of the page -->
+                            <div class="widget widget_categories version-ii wow fadeInUp" data-wow-delay="0.4s">
+                                <header class="widget-head">
+                                    <h3>Quick Links</h3>
+                                </header>
+                                <ul>
+                                    <li><a href="javascript:TmsPost()">Travel Management System</a></li>
+                                    <li class="cat-item cat-item-1"><span><a href="#">Movie</a></span><span><a href="#">- Movie</a></span></li>
+                                    <li class="cat-item cat-item-1"><span><a href="#">Travel</a></span><span><a href="#">- Travel</a></span></li>
+                                    <li class="cat-item cat-item-1"><span><a href="#">Sports</a></span><span><a href="#">- Sports</a></span></li>
+                                    <li class="cat-item cat-item-1"><span><a href="#">Music</a></span><span><a href="#">- Music</a></span></li>
+                                </ul>
+                            </div>
+                            <!-- Widget of the page end -->
+                        </aside>
+                        <!-- Sidebar of the page end -->
+                    </div>
+                </div>
+               
+                <div class="instagram-slider version-ii container-fluid">
+                    <div class="row">
+                        <div class="mask">
+                            <div class="slideset">
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                                <div class="slide">
+                                    <a href="#"><img src="~/Content/images/275_240.png" alt="image description"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+            </main>
+         
+            <aside class="aside version-ii container wow fadeInUp" data-wow-delay="0.4s">
+                <div class="row">
+                    <div class="col-xs-12 holder">
+                        <div class="col">
+                            <div class="logo"><a href="#"><img src="~/Content/images/logo2.png" alt="dot"></a></div>
+                            <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud.</p>
+                            <!-- Social Network of the page -->
+                            <ul class="social-networks">
+                                <li><a href="#"><span class="ico-facebook"></span></a></li>
+                                <li><a href="#"><span class="ico-twitter"></span></a></li>
+                                <li><a href="#"><span class="ico-google-plus"></span></a></li>
+                                <li><a href="#"><span class="ico-linkedin"></span></a></li>
+                                <li><a href="#"><span class="ico-pinterest"></span></a></li>
+                            </ul>
+                            <!-- Social Network of the page end -->
+                        </div>
+                        <!-- Footer Nav of the page -->
+                        <nav class="col footer-nav">
+                            <h3>Important Links</h3>
+                            <ul>
+                                <li><a href="#">About us</a></li>
+                                <li><a href="#">Terms &amp; Conditions</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Sitemap</a></li>
+                                <li><a href="#">Support</a></li>
+                            </ul>
+                        </nav>
+                        <!-- Footer Nav of the page end -->
+                        <!-- Footer Nav of the page -->
+                        <nav class="col footer-nav">
+                            <h3>Popular Links</h3>
+                            <ul>
+                                <li><a href="#">About us</a></li>
+                                <li><a href="#">Terms &amp; Conditions</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Sitemap</a></li>
+                                <li><a href="#">Support</a></li>
+                            </ul>
+                        </nav>
+                        <!-- Footer Nav of the page end -->
+                        <div class="col">
+                            <h3>Subscribe to Newsletter</h3>
+                            <p>Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie.</p>
+                            <form action="#" class="subscribe-form">
+                                <div class="form-group">
+                                    <input type="email" class="form-control" placeholder="Enter your email here">
+                                    <button type="button" class="ico-send"></button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Footer Nav of the page end -->
+                    </div>
+                </div>
+            </aside>
+    
+            <span id="back-top" class="fa fa-angle-up"></span>
+        </div>
+    </div>
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+    function CHROConnect() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/CHRO",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    //function TmsPost() {
+    //    window.open("https://globaltms.suzlon.com", '_blank').focus();
+    //}
+
+     function IjpPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/IJP",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function ShipItPost() {
+        window.open("https://uat-ext.suzlon.com/SEZ_External/Home/Index?param=" + (session.DomainID), '_blank').focus();
+    }
+
+    function EpmsPost() {
+        //window.open("https://uat-ext.suzlon.com/EPMSINDIA/ePMSLogin.aspx?MzM4OTA=", '_blank').focus();
+        window.open("https://pms.suzlon.com", '_blank').focus
+    }
+
+     function NDCPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function FacilityIndentPost() {
+        window.open("https://uat-int.suzlon.com/Sez/Home/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+    }
+    function ITDPost() {
+        //window.open("https://uat-int.suzlon.com/ITD/Login.aspx?usr=" + CurUsr, '_blank').focus();
+        window.open("https://itd.suzlon.com/", '_blank').focus();
+    }
+
+    function ITHelpdeskPost() {
+        window.open("https://apps.suzlon.com/ITHelpDesk/Login", '_blank').focus();
+    } 
+    function CamsPost() {
+        window.open("https://apps.suzlon.com/CAMS/", '_blank').focus();
+    } 
+    function StationaryPost() {
+        window.open("https://uat-int.suzlon.com/STATIONARY/login.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+    }
+    
+     function ddPost() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/DonationDrive",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function TimesheetPost() {
+        //window.open("https://ses.suzlon.com/TimesheetEPunch.aspx" , '_blank').focus();
+        window.open("https://uat-int.suzlon.com/ses/TimesheetEPunch.aspx", '_blank').focus();
+    }
+
+</script>

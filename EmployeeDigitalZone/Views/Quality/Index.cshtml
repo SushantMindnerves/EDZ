@@ -1,0 +1,116 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:NCRPost()"><img alt="image description" src="~/BusinessImages/Quality/NCR Portal.jpg"></a>
+                </div>
+                <time><a href="javascript:NCRPost()">NCR Portal</a></time>
+                <h2><a href="javascript:NCRPost()" class="ellipsis_2_line"> Used for reporting the defect related information to the top level management and also states the solution and costing for the same</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:TQSPost()"><img alt="image description" src="~/BusinessImages/Quality/Tower Quality System (TQS).jpg"></a>
+                </div>
+                <time><a href="javascript:TQSPost()">Tower Quality System (TQS)</a></time>
+                <h2><a href="javascript:TQSPost()" class="ellipsis_2_line">TQS  is a platform Tower Business  which provide a Single window access, Standardization, Authentication, Data storage, and many more advantage to inspection process and our suppliers, that will surely increase efficiency and effectiveness in document and record management.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SCQDPost()"><img alt="image description" src="~/BusinessImages/Quality/Supply Chain Quality Desk (SCQD).jpg"></a>
+                </div>
+                <time><a href="javascript:SCQDPost()">SCQD </a></time>
+                <h2><a href="javascript:SCQDPost()" class="ellipsis_2_line">It is used to raise QINFO rerquests against material.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SCQDRFCPost()"><img alt="image description" src="~/BusinessImages/Quality/SCQD-REF.jpg"></a>
+                </div>
+                <time><a href="javascript:SCQDRFCPost()">SCQD-RFC</a></time>
+                <h2><a href="javascript:SCQDRFCPost()" class="ellipsis_2_line">  To have a management matrix for the deviation observed during the manufacturing process at supplier end as well as in plant.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:cqmPost()"><img alt="image description" src="~/BusinessImages/Quality/CQM-DMS.jpg"></a>
+                </div>
+                <time><a href="javascript:cqmPost()">CQM-DMS </a></time>
+                <h2><a href="javascript:cqmPost()" class="ellipsis_2_line">Used to mange Quality departments Document with dynamic structure </a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+		var CurUsr1 = btoa(session.DomainID);
+   // var Curubhushanser =@_userInfo.DomainID
+
+        function NCRPost() {
+			
+			window.open("https://ncrport.suzlon.com/Login.aspx?usr=" + CurUsr1, '_blank').focus();
+           // window.open("https://ncrport.suzlon.com/Login.aspx" , '_blank').focus();
+        }
+
+    function TQSPost() {
+		window.open("https://tqs.suzlon.com/Login.aspx?usr=" + CurUsr1, '_blank').focus();
+       // window.open("https://tqs.suzlon.com", '_blank').focus();
+    }
+
+
+    function SCQDPost() {
+			window.open("https://scqd.suzlon.com/Default.aspx?usr=" + CurUsr1, '_blank').focus();
+     //   window.open("https://scqd.suzlon.com/Default.aspx", '_blank').focus();
+    }
+
+    function SCQDRFCPost() {
+		  window.open("https://scqdrfc.suzlon.com/Login?usr=" + CurUsr1, '_blank').focus();
+      //  window.open("https://scqdrfc.suzlon.com/Login", '_blank').focus();
+    }
+    function cqmPost() {
+  
+        window.open("https://cqm.suzlon.com/Login/ExistingSession?usr=" +CurUsr1, '_blank').focus();
+      
+    }
+
+    function CEOConnect() {
+        window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+    }
+     function CHROConnect() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://ses.suzlon.com/CHROConnect/",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+</script>

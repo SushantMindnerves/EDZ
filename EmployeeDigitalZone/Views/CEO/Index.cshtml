@@ -1,0 +1,270 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+<!DOCTYPE html>
+<head>
+    <style>
+        /*  table.dataTable tbody th, table.dataTable tbody td
+        {
+             padding: 8px 10px;
+             border: 1px solid gray;
+             color:#000;
+         }*/
+
+        .styled-table {
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 16px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            width: 100%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff !important;
+            color: #000 !important;
+        }
+
+            .styled-table thead tr {
+                color: #000;
+                text-align: left;
+            }
+
+            .styled-table th,
+            .styled-table td {
+                padding: 0px 15px;
+                border: 1px solid #ddd;
+            }
+
+            .styled-table tbody tr {
+                border-bottom: 1px solid #dddddd;
+            }
+
+        .form-group {
+            color: #000;
+            font-size: 13px;
+        }
+
+        .form-control {
+            color: #000;
+            font-size: 12px !important;
+        }
+    </style>
+</head>
+
+<div style="margin-right:10px;margin-left:10px">
+
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="card page-card marginbottom">
+                <div class="card-header">
+                    <span><b>G-CEO</b></span>
+                    <button id="btnCEOReport" class="btn btn-sm btn-warning card-right-btn ">
+                        <i class="fa fa-file-excel-o fa-1x "></i> 
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="panel">
+                        <div class="panel-body">
+                            <div class="row" style="margin:0px;">
+                                <div class="row" style="margin:0px;">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.Label("Month")<label class="MandatoryAsterick">&nbsp;*</label>
+                                            @Html.DropDownList("CEOMonth", (List<SelectListItem>)ViewBag.Month, "Select Month", new { @class = "form-control", onchange = "CEOChange()" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.Label("Year")<label class="MandatoryAsterick">&nbsp;*</label>
+                                            @Html.DropDownList("CEOYear", (List<SelectListItem>)ViewBag.Year, new { @class = "form-control", onchange = "CEOChange()" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12" style="padding:0px;margin-top:-20px;">
+                                    <table id="CEOData" class="col-sm-12 styled-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Month</th>
+                                                <th>Count</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (ViewBag.CEOCount != null)
+                                            {
+
+                                                foreach (CEO_Count ceo in ViewBag.CEOCount)
+                                                {
+                                                    string month = ceo.month + "-" + ceo.year;
+                                                    <tr>
+                                                        <td style="text-align: left;">@month</td>
+                                                        <td style="text-align: left;">@ceo.count</td>
+                                                    </tr>
+
+                                                }
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6">
+            <div class="card page-card marginbottom">
+                <div class="card-header">
+                    <span><b>G-CHRO</b></span>
+                    <button id="btnCHROReport" class="btn btn-sm btn-warning card-right-btn ">
+                        <i class="fa fa-file-excel-o fa-1x "></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="panel">
+                        <div class="panel-body">
+                            <div class="row" style="margin:0px;">
+                                <div class="row" style="margin:0px;">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.Label("Month")<label class="MandatoryAsterick">&nbsp;*</label>
+                                            @Html.DropDownList("CHROMonth", (List<SelectListItem>)ViewBag.Month, "Select Month", new { @class = "form-control",onchange = "CHROChange()" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.Label("Year")<label class="MandatoryAsterick">&nbsp;*</label>
+                                            @Html.DropDownList("CHROYear", (List<SelectListItem>)ViewBag.Year, new { @class = "form-control", onchange = "CHROChange()" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 " style="padding: 0px; margin-top: -20px;">
+                                    <table id="CHROData" class="col-sm-12 styled-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Month</th>
+                                                <th>Count</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (ViewBag.CHROCount != null)
+                                            {
+
+                                                foreach (CEO_Count ceo in ViewBag.CHROCount)
+                                                {
+                                                    string month = ceo.month + "-" + ceo.year;
+                                                    <tr>
+                                                        <td style="text-align: left;">@month</td>
+                                                        <td style="text-align: left;">@ceo.count</td>
+                                                    </tr>
+
+                                                }
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#btnCEOReport').click(function () {
+            var _CHROMonth = $("#CEOMonth").val();
+            var _CHROYear = $("#CEOYear").val();
+            // Construct the URL with query parameters
+            var downloadUrl = '@Url.Action("DownloadCEOExcel", "CEO")' +
+                '?month=' + _CHROMonth +
+                '&year=' + encodeURIComponent(_CHROYear);
+
+            // Open the URL in a new window/tab
+            window.open(downloadUrl, '_blank');
+            clearClicked();
+        });
+
+        $('#btnCHROReport').click(function () {
+            var _CHROMonth = $("#CHROMonth").val();
+            var _CHROYear = $("#CHROYear").val();
+            // Construct the URL with query parameters
+            var downloadUrl = '@Url.Action("DownloadCHROExcel", "CEO")' +
+                '?month=' + _CHROMonth +
+                '&year=' + encodeURIComponent(_CHROYear);
+
+            // Open the URL in a new window/tab
+            window.open(downloadUrl, '_blank');
+            clearClicked();
+        });
+    });
+
+    function CHROChange() {
+        //Form post
+        var _CHROMonth = $("#CHROMonth").val();
+        var _CHROYear = $("#CHROYear").val();
+
+        $.ajax({
+            json: 'POST',
+            url: "@Url.Action("GetCHRO_COUNTJSON", "CEO")",
+            datatype: "json",
+            data: {
+                month: _CHROMonth,
+                year: _CHROYear
+            },
+            async: false,
+            success: function (data) {
+                $('#CHROData tbody').empty();
+                $.each(data, function (index, item) {
+                    var row = '<tr>' +
+                        '<td> ' + item.month+'-'+item.year + '</td>' +
+                        '<td>' + item.count + '</td>' +
+                        '</tr>';
+                    $('#CHROData tbody').append(row);
+                });
+            }
+        });
+    }
+
+     function CEOChange() {
+     //Form post
+     var _CHROMonth = $("#CEOMonth").val();
+     var _CHROYear = $("#CEOYear").val();
+
+     $.ajax({
+         json: 'POST',
+         url: "@Url.Action("GetCEO_COUNTJSON", "CEO")",
+         datatype: "json",
+         data: {
+             month: _CHROMonth,
+             year: _CHROYear
+         },
+         async: false,
+         success: function (data) {
+             $('#CEOData tbody').empty();
+             $.each(data, function (index, item) {
+                 var row = '<tr>' +
+                     '<td> ' + item.month+'-'+item.year + '</td>' +
+                     '<td>' + item.count + '</td>' +
+                     '</tr>';
+                 $('#CEOData tbody').append(row);
+             });
+         }
+     });
+ }
+
+
+
+</script>

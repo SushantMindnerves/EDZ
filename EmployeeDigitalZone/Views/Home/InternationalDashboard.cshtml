@@ -1,0 +1,101 @@
+﻿
+@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:csDoPost()"><img alt="image description" src="~/Content/images/Suzlon_Facts&Statistics_5.jpg"></a>
+                </div>
+                <time><a href="javascript:csDoPost()">Suzlon Fact & Statistics</a></time>
+                <h2><a href="javascript:csDoPost()" class="ellipsis_2_line">Organizational information updates</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:windchimps()"><img alt="image description" src="~/SelfServiceImage/WindChimes.jpg"></a>
+                </div>
+                <time><a href="javascript:windchimps()">Windchimpes</a></time>
+                <h2><a href="javascript:windchimps()" class="ellipsis_2_line">New letter</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/CallList.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Suzlon Help Desk.jpg"></a>
+                </div>
+                <time><a href="~/CallList.aspx" target="_blank"> Suzlon Helpdesk </a></time>
+                <h2><a href="~/CallList.aspx" target="_blank" class="ellipsis_2_line">Raise tickets for HR, Admin & corporate communication</a></h2>
+            </div>
+        </div>
+		
+		 <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:TSDPost()"><img alt="image description" src="~/BusinessImages/TG/TSD.JPG"></a>
+                </div>
+                <time><a href="javascript:TSDPost()">TSD Portal</a></time>
+                <h2><a href="javascript:TSDPost()" class="ellipsis_2_line">Technical Service Desk: Log, Resolve, Support and Monitor Technical Request</a></h2>
+            </div>
+        </div>
+		
+		  <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:NDCPost()"><img alt="image description" src="~/SelfServiceImage/No Dues Certificate.jpg"></a>
+                </div>
+                <time><a href="javascript:NDCPost()"> No Dues Certificate (NDC)</a></time>
+                <h2><a href="javascript:NDCPost()" class="ellipsis_2_line">Employee relieving workflow</a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+
+        function csDoPost() {
+            // window.open("https://uat-int.suzlon.com/ses/cheatsheet?DomainId=" + session.DomainID);
+            window.open("https://ses.suzlon.com/CheatSheet?DomainId=" + session.DomainID);
+        }
+    function windchimps() {
+        // window.open("https://uat-int.suzlon.com/ses/cheatsheet?DomainId=" + session.DomainID);
+        window.open("https://ses.suzlon.com/SuzlonExp/?DomainId=" + session.DomainID);
+    }
+	
+	 function TSDPost() {
+        //window.open("https://uat-int.suzlon.com/TSD?DomainId=" + (session.DomainID), '_blank').focus();
+         window.open("https://ses.suzlon.com/TSD?DomainId=" + (session.DomainID), '_blank').focus();
+    }
+	
+	function NDCPost() {
+        $.ajax({
+            url: "https://ses.suzlon.com/NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    
+</script>

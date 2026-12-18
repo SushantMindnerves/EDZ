@@ -1,0 +1,103 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@model IEnumerable<SuzlonHelpDesk_TicketInfoModel>
+@{
+    ViewBag.Title = "Home";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+<div class="header-without-menu">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-sm card-right-btn" style="background-color:#003b72 !important; color:white;"><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">Suzlon Helpdesk</span>
+    </div>
+
+</div>
+
+
+<div style="margin-right:10px;">
+
+    <div class="card page-card marginbottom">
+        <div class="card-header card-arrow" data-toggle="collapse" data-target="#AssignedToMe " aria-expanded="true" aria-controls="AssignedToMe">
+            <span><b>My Task</b></span>
+        </div>
+        <div id="AssignedToMe" class="collapsed show">
+            <div class="card-body">
+                <table id="tblAssignedTicket" class="display" cellspacing="0" border="1">
+                    <thead>
+                        <tr>
+                            <th>Sr.No</th>
+                            <th>Ticket Id#</th>
+                            <th>Status</th>
+                            <th>Open Date</th>
+                            <th>Assignee Group</th>
+                            <th>Initiator Contact Details</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.AssineeTickets)
+                        {
+                            <tr>
+                                <td>@item.SrNo</td>
+                                <td>@item.TicketId</td>
+                                <td>@item.Status</td>
+                                <td>@Convert.ToDateTime(item.RequestedDate).ToString("dd-MMM-yy") </td>
+                                <td>@item.AssigneeGroup</td>
+                                <td>@item.AssigneeContact</td>
+                                <td>
+                                    <a href="@Url.Action("Create","SuzlonHelpDesk", new { TicketId = item.TicketId , ShowAssigneeRemarks=true})" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="View"><i class="fa fa-eye"></i> </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card page-card marginbottom">
+        <div class="card-header" data-toggle="collapse" data-target="#RaisedByMe" aria-expanded="true" aria-controls="RaisedByMe">
+            <span><b>My Instances</b></span> <a href="@Url.Action("Create","SuzlonHelpDesk")" class="btn btn-sm btn-warning card-right-btn "><i class="fa fa-plus-circle fa-1x "></i> Create New Request</a>
+        </div>
+        <div id="RaisedByMe" class="collapsed show">
+            <div class="card-body">
+                <table id="tblRaiseTicket" class="display" cellspacing="0" border="1">
+                    <thead>
+                        <tr>
+                            <th>Sr.No</th>
+                            <th>Ticket Id#</th>
+                            <th>Status</th>
+                            <th>Open Date</th>
+                            <th>Assignee Group</th>
+                            <th>Assignee Contact Details</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.SrNo</td>
+                                <td>@item.TicketId</td>
+                                <td>@item.Status</td>
+                                <td>@Convert.ToDateTime(item.RequestedDate).ToString("dd-MMM-yy") </td>
+                                <td>@item.AssigneeGroup</td>
+                                <td>@item.AssigneeContact</td>
+                                <td>
+                                    <a href="@Url.Action("Create","SuzlonHelpDesk", new { TicketId = item.TicketId,ShowAssigneeRemarks=false })" class="btn btn-sm btn-info grid-btn btn-view" data-toggle="tooltip" title="View"><i class="fa fa-eye"></i> </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    @Scripts.Render("~/bundles/jquery")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#tblRaiseTicket, #tblAssignedTicket").DataTable();
+        });
+    </script>
+</div>

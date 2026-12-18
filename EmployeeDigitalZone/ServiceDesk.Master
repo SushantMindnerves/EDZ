@@ -1,0 +1,129 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="ServiceDesk.master.cs" Inherits="EmployeeDigitalZone.ServiceDesk" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Suzlon Helpdesk</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <%--<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9,IE=edge" />--%>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap-theme.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link href="assets/css/Site.css" rel="stylesheet" />
+
+    <%--<script src="assets/js/custom/jquery-1.11.0.min.js"></script>--%>
+    <script src="assets/js/custom/jquery-3.7.1.min.js"></script>
+    <script src="assets/DataTables/DataTables-1.10.16/js/jquery.dataTables.js"></script>
+    <link href="assets/DataTables/DataTables-1.10.16/css/jquery.dataTables.css" rel="stylesheet" />
+    <link type="text/css" rel="Stylesheet" href="assets/datetimePicker/jquery-ui.css" />
+    <link href="assets/css/custom/ssd.css" rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('#bdnc').attr('hidden', true);
+        });
+
+
+    </script>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header -->
+        <header id="header" class="container-fluid">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <a href="#">
+                        <img style="margin-top: 5px;" src="images/Suzlon Logo-white.png" />
+                    </a>
+                </div>
+                <div class="conatiner-fluid" style="margin-right: 20px;">
+                    <div class="row">
+                        <div style="margin-left:100px;">
+
+                            <%--<a id="lnkDashboard" runat="server" style="color:white" href="HelpDeskDashboard.aspx">
+									<i class="icon fa-arrow-left" style="text-decoration: none !important"></i>&nbsp BACK
+								</a>&nbsp;&nbsp;--%>
+
+                           <%-- <asp:LinkButton ID="lnkLogout" runat="server" Style="color: white" OnClick="lnkLogout_Click">
+                                  <i class="icon fa-sign-out" style="text-decoration:none !important"></i>&nbsp 
+									LOGOUT
+                            </asp:LinkButton>--%>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <span class="special" style="color: white">Welcome : <span>
+                            <asp:Label ID="lblHEmpCode" runat="server"></asp:Label></span>
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- One -->
+        <section id="One" class="wrapper style2">
+            <div class="inner">
+                <header class="align-center">
+                    <h2>Suzlon Helpdesk</h2>
+                    <%--<p class="special">
+						Welcome : <span>
+							<asp:Label ID="lblHEmpCode" runat="server"></asp:Label></span>
+					</p>--%>
+                </header>
+            </div>
+        </section>
+        <!-- Main -->
+
+        <div id="main" class="container">
+            <div style="text-align: left !important;">
+                <asp:LinkButton ID="lnkAssignee" runat="server" Text="" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkAssignee_Click"> 
+                    <i class="icon fa-th-list" style="text-decoration:none !important"></i> Assigned To Me
+                </asp:LinkButton>
+
+                <%--	<asp:LinkButton ID="lnkMyRequest" runat="server" Text="My Requests Report" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkMyRequest_Click">
+                    <i class="icon fa-th-large" style="text-decoration:none !important"></i> Raised By Me
+				</asp:LinkButton>
+
+				<asp:LinkButton ID="lnkCreateNewRequest" runat="server" Text="" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkCreateNewRequest_Click"> 
+                    <i class="icon fa-plus " style="text-decoration:none !important"></i> Create New Request
+				</asp:LinkButton>--%>
+
+                <asp:LinkButton ID="lnkRequestReport" runat="server" Text="Request Report" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkRequestReport_Click">
+                    <i class="icon fa-bar-chart " style="text-decoration:none !important"></i> Reports
+                </asp:LinkButton>
+            </div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="copyright">
+                &copy; Suzlon Energy Limited
+                <asp:Label ID="lblFY" runat="server"></asp:Label>
+            </div>
+        </footer>
+    </form>
+    <!-- Scripts -->
+
+    <script src="sescontent/Scripts/jquery-ui.js"></script>
+    <script src="sescontent/Scripts/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/skel.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>
+

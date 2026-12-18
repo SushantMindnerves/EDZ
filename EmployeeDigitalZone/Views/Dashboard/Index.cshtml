@@ -1,0 +1,597 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{ UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"]; }
+<style type="text/css">
+    .col-md-3 {
+        /*margin-bottom: -30px !important;
+        max-width: 20% !important;*/
+        margin-left: -7px;
+        margin-right: -7px;
+    }
+
+
+    .image.fit {
+        margin: 0px !important;
+    }
+
+    .color-white {
+        color: white !important;
+    }
+
+
+    th {
+        text-align: center;
+        white-space: nowrap;
+        font-size: 15px;
+        font-family: Calibri;
+        background-color: #003b72 !important;
+    }
+
+
+    .text-block {
+        position: absolute;
+        bottom: 0px;
+        right: 20px;
+        padding-left: 20px;
+        padding-right: 20px;
+        color: black;
+        font-size: 10px;
+    }
+
+
+    #windlogo:hover {
+        /*content: url('../../Icons/WindChimes-tab-blue.jpg');*/
+        content: url('../../EDZ/Icons/WindChimes-tab-blue.jpg');
+    }
+</style>
+
+
+
+
+<div style="margin-top:95px !important;">
+    @*<div>
+            <img style="width:100%" src="~/Images_New/top-banner.png" />
+        </div>*@
+
+
+    <div class="container ">
+
+
+        <div class="row ">
+            <div class="col-md-10">
+                <div id="tabs" style="border:hidden !important;" class="bgcolor-smoky">
+                    <ul style="font-size: 13px;">
+                        <li id="tab1" style="margin-right: 5px;"><a href="#tabs-1" id="a_tab1"> EMPLOYEE SELF SERVICE</a></li>
+                        <li id="tab2" style="margin-right: 5px;"><a href="#tabs-2" id="a_tab2">BUSINESS APPLICATIONS</a></li>
+                        <li id="tab3" style="margin-right: 5px;"><a href="#tabs-3" id="a_tab3">EXPLORE PORTAL</a></li>
+                        <a href="https://uat-int.suzlon.com/exp/?DomainId=@_userInfo.DomainID" target="_blank" style="padding:0px !important;">
+                            <li>
+                                <img id="windlogo" src="~/Icons/WindChimes-tab-color.jpg" style="height: 30px;border-radius: 5px 5px 0px 0px;" />
+
+                            </li>
+                        </a>
+                        @*<li id="tab4" style="margin-right: 5px;"><a href="#tabs-4" id="a_tab4">MY TASK</a></li>*@
+                    </ul>
+
+                    <div id="tabs-1">
+
+                        <div class="row">
+                            <div id="JobPosting" class="col-md-3 dashboard-img">
+                                <a href="javascript:IjpPost()">
+                                    <img class="image fit" src="~/Icons_New/01-Propel.png" />
+                                </a>
+                            </div>
+
+
+                            <div class="col-md-3 dashboard-img">
+                                <a href="javascript:TmsPost()">
+                                    <img class="image fit" src="~/Icons_New/18-TMS.PNG" />
+                                </a>
+                            </div>
+                            <div id="epms" class="col-md-3 dashboard-img">
+                                <a href="javascript:EpmsPost()">
+                                    <img class="image fit" src="~/Icons_New/07-e-PMS.PNG" />
+                                </a>
+                            </div>
+
+                            <div id="nodues" class="col-md-3 dashboard-img">
+                                <a href="javascript:NDCPost()">
+                                    <img class="image fit" src="~/Icons_New/03-No-due-certificate.png" />
+
+                                </a>
+                            </div>
+
+                        </div><br />
+                        <div class="row">
+                            <div id="suzlonhelpdesk" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","SuzlonHelpDesk")">
+                                    <img class="image fit" src="~/Icons_New/09-Suzlon-helpdesk.png" />
+                                </a>
+                            </div>
+
+                            <div id="VPFDec" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","VPFDeclaration")">
+                                    <img class="image fit" src="~/Icons_New/05-VPF.PNG" />
+                                </a>
+
+                            </div>
+                            <div id="SalaryDec" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","EmpSalaryReimbursementDeclaration")">
+                                    <img class="image fit" src="~/Icons_New/06-Salary-reimbursement.png" />
+                                </a>
+                            </div>
+                            <div id="donationdrive" class="col-md-3 dashboard-img">
+                                <a href="javascript:ddPost()">
+                                    <img class="image fit" src="~/Icons_New/04-Donation-drive.png" />
+                                </a>
+                            </div>
+                            @*<div id="epms" class="col-md-3 dashboard-img">
+                <a href="javascript:EpmsPost()">
+                    <img class="image fit" src="~/Icons_New/07-e-PMS.PNG" />
+                </a>
+            </div>*@
+
+                        </div><br />
+
+                        <div class="row">
+
+                            <div id="form16" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","Form16Request")">
+                                    <img class="image fit" src="~/Icons_New/02-Form-16.png" />
+                                </a>
+                            </div>
+                            <div id="incometax" class="col-md-3 dashboard-img">
+                                <a href="javascript:ITDPost()">
+                                    <img class="image fit" src="~/Icons_New/08-Income-tax.png" />
+                                </a>
+                            </div>
+                            <div id="stms" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("EPunch","TimeSheet")">
+                                    <img class="image fit" src="~/Icons_New/11-time-sheet-management.png" />
+                                </a>
+                            </div>
+                            <div id="shipit" class="col-sm-3 dashboard-img">
+                                <a href="javascript:ShipItPost()">
+                                    <img src="~/NewIcons/Project/SCM/ShipId.jpg" />
+                                </a>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+
+                            <div id="hrinflux" class="col-sm-3 dashboard-img">
+                                <a href="javascript:HrinfluxPost()">
+                                    <img src="~/NewIcons/Project/HR/Influx.jpg" />
+                                </a>
+                            </div>
+                            <div id="wrd" class="col-sm-3 dashboard-img">
+                                <a href="javascript:WRDPost()">
+                                    <img src="~/Icons/WRD.png" />
+                                </a>
+                            </div>
+
+                            <div id="ITHelpdesk" class="col-sm-3 dashboard-img">
+                                <a href="javascript:ITHelpdesk()">
+                                    <img src="~/Icons/IT-Helpdesk.png" />
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="tabs-2">
+                        <div class="row">
+                            <div id="digitalsignature" class="col-md-3 dashboard-img">
+                                <a href="javascript:digitalsignature()">
+                                    <img class="image fit" src="~/Icons_New/19-Digital-signature.png" />
+                                </a>
+                            </div>
+
+                            <div id="CORP" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","CorporateHelpdek")">
+                                    <img class="image fit" src="~/Icons_New/10-CorpCom-helpdesk.png" />
+                                </a>
+                            </div>
+
+
+                            <div id="SSAMS" class="col-md-3 dashboard-img">
+                                <a href="javascript:SSAMS()">
+                                    <img class="image fit" src="~/Icons_New/SSAMSDashIcon.png">
+                                </a>
+                            </div>
+                            <div id="MailerTemplate" class="col-md-3 dashboard-img">
+                                <a href="javascript:MailerTemplate()">
+                                    <img class="image fit" src="~/Icons/MailerTemplate.png">
+                                </a>
+                            </div>
+
+                        </div>
+                        <br />
+
+                        <div class="row">
+                            <div id="omsapplication" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","OMS")">
+                                    <img class="image fit" src="~/Icons/OMSapplication.png" />
+                                </a>
+                            </div>
+
+                            <div id="c2capplication" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","C2C")">
+                                    <img class="image fit" src="~/Icons/C2CApplication.png" />
+                                </a>
+                            </div>
+                            <div id="Qualityapplication" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","Quality")">
+                                    <img class="image fit" src="~/Icons/Qualityapp.png" />
+                                </a>
+                            </div>
+                            <div id="Financeapplication" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","Finance")">
+                                    <img class="image fit" src="~/Icons/Finance.png" />
+                                </a>
+                            </div>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div id="TGGroup" class="col-md-3 dashboard-img">
+                                <a href="@Url.Action("Index","TGGroup")">
+                                    <img class="image fit" src="~/Icons/TGGroup.png" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tabs-3">
+                        <div class="row">
+                            <div id="application" class="col-md-3 dashboard-img">
+                                <a href="http://explore.suzlon.com/Application/SitePages/Application.aspx" target="_blank">
+                                    <img class="image fit" src="~/Icons_New/14-Application.png" />
+                                </a>
+                            </div>
+
+                            <div class="col-md-3 dashboard-img" id="Peoplepolicy">
+                                @*<a href="http://explore.suzlon.com/Policy/SitePages/Policy.aspx" target="_blank">*@
+                                <a href="javascript:PeoplePolicies()">
+                                    <img class="image fit" src="~/Icons_New/12-People-Pollicies.png" />
+                                </a>
+                            </div>
+                            <div id="corporteservices" class="col-md-3 dashboard-img">
+                                <a href="http://explore.suzlon.com/cs/SitePages/Corporate%20Services.aspx" target="_blank">
+                                    <img class="image fit" src="~/Icons_New/13-Corporate-services.png" />
+                                </a>
+                            </div>
+                            <div class="col-md-3 dashboard-img" id="CEOConnect">
+                                @*<a href="http://explore.suzlon.com/Documents/Suzlon%20Brand%20Identity_24-5-11_Low.pdf" target="_blank">*@
+                                <a href="@Url.Action("Index","Brand")" target="_blank">
+                                    <img class="image fit" src="~/Icons_New/15-Brand-documents.png" />
+                                </a>
+                            </div>
+                        </div><br />
+                        <div class="row">
+                            <div id="factsheet" class="col-md-3 dashboard-img">
+                                <a href="javascript:Factsheet()">
+                                    <img class="image fit" src="~/Icons_New/16-Suzlon-Facts.png" />
+                                </a>
+                            </div>
+
+                            @*<div id="windchimps" class="col-md-3 dashboard-img">
+                                    <a href="javascript:windchimpsPost()">
+                                        <img class="image fit" src="~/Icons_New/17-Windchimes.png" />
+                                    </a>
+                                </div>*@
+                        </div>
+                    </div>
+
+                    @*<div id="tabs-4">
+                            <div>
+                                <table id="tblMytask" cellspacing="0" boarder="1" class="display table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr.No</th>
+                                            <th>Application Name</th>
+                                            <th>Request ID</th>
+                                            <th>Assigned Date</th>
+                                            <th>Created By</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>*@
+                </div>
+            </div>
+
+
+
+            <div class="col-lg-2 dashboard-img">
+
+                @*<a href="mailto:?cc=" target="_blank">
+                        <img class="image fit" style="width:102px;height:20px" src="~/Images_New/outlook.png" />
+                    </a>*@
+                @*<a href="@Url.Action("outlookprocess","Dashboard")">
+                        <img class="image fit" style="width:102px;height:20px" src="~/Images_New/outlook.png" />
+                    </a>*@
+                @*<a href="javascript:webmail()">
+                        <img class="image fit" style="width:102px;height:20px" src="~/Images_New/outlook.png" />
+                    </a>*@
+                @*<input type="button" value="Create" onclick="location.href='@Url.Action("outlookprocess", "Dashboard")'" />*@
+
+                <a href="@Url.Action("Index","CEOConnect")">
+                    <img src="~/Images_New/connect-ceo.png" style="margin-top:30px;" />
+                </a>
+                <br />
+                <br />
+                <a href="javascript:CHROConnect()">
+                    <img class="image fit" style="width:190px;" src="~/Images_New/connectchro.png" />
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+
+    $(function () {
+        $("#tabs").tabs();
+        $("#tblMytask").DataTable();
+    });
+
+    $(document).ready(function () {
+        TabChange();
+
+        console.log(`Ip address : ${@Html.Raw(Json.Encode(ViewBag.IPAddress))}`);
+
+
+    });
+
+    $('#tabs').click('tabsselect', function (event, ui) {
+        TabChange();
+    });
+
+    function TabChange() {
+        if ($('#tab1').hasClass('ui-tabs-active')) {
+            $("#a_tab1").addClass("ui-tabs-active");
+            $("#a_tab2").removeClass("ui-tabs-active");
+            $("#a_tab3").removeClass("ui-tabs-active");
+            $("#a_tab4").removeClass("ui-tabs-active");
+        }
+        else if ($('#tab2').hasClass('ui-tabs-active')) {
+            $("#a_tab1").removeClass("ui-tabs-active");
+            $("#a_tab2").addClass("ui-tabs-active");
+            $("#a_tab3").removeClass("ui-tabs-active");
+            $("#a_tab4").removeClass("ui-tabs-active");
+        }
+        else if ($('#tab3').hasClass('ui-tabs-active')) {
+            $("#a_tab1").removeClass("ui-tabs-active");
+            $("#a_tab2").removeClass("ui-tabs-active");
+            $("#a_tab3").addClass("ui-tabs-active");
+            $("#a_tab4").removeClass("ui-tabs-active");
+        }
+        else if ($('#tab4').hasClass('ui-tabs-active'))
+        {
+            $("#a_tab1").removeClass("ui-tabs-active");
+            $("#a_tab2").removeClass("ui-tabs-active");
+            $("#a_tab3").removeClass("ui-tabs-active");
+            $("#a_tab4").addClass("ui-tabs-active");
+        }
+    }
+
+
+     var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+    function TmsPost() {
+        window.open("https://uat-ext.suzlon.com/GLOBALTMS/Login.aspx?isOut=" + btoa(session.DomainID) , '_blank').focus();
+
+        }
+
+     function PeoplePolicies() {
+        window.open("https://uat-int.suzlon.com/SES/PeoplePolicy?DomainID=" + session.DomainID, '_blank').focus();
+    }
+
+    function ITHelpdesk() {
+        window.open("https://uat-int.suzlon.com/ITHelpdesk/" , '_blank').focus();
+    }
+
+    function ViPortalDoPost() {
+            window.open("http://selpunbpm:50002/Account/Login?returnUrl=" + btoa(session.DomainID), '_blank').focus();
+        }
+
+    function IDRVPost() {
+        window.open("https://uat-int.suzlon.com/IDRV/Auth/Index?DomainId=" + btoa(session.DomainID), '_blank').focus();
+    }
+    function PMPost() {
+        window.open("https://uat-int.suzlon.com/pmrevised/Auth/Index?DomainId=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function SalaryReimb() {
+        window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function foreignpayment() {
+        window.open("https://uat-ext.suzlon.com/FOREIGNPMT/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+
+
+    function digitalsignature() {
+        //window.open("https://DCM.suzlon.com/CharterPortal", '_blank').focus();
+        window.open("https://suzlon.truecopy.in/", '_blank').focus();
+    }
+
+
+    function PSIRPost() {
+        window.open("https://uat-int.suzlon.com/PSIR?" + btoa(session.DomainID), '_blank').focus();
+        //window.open("https://apps.suzlon.com/PSIR/", '_blank').focus();
+    }
+
+
+    function EpmsPost() {
+        //window.open("https://uat-ext.suzlon.com/epmsindia/", '_blank').focus();
+        window.open("https://uat-ext.suzlon.com/EPMSINDIA/ePMSLogin.aspx?MzM4OTA=", '_blank').focus();
+        //window.open("https://pms.suzlon.com", '_blank').focus
+    }
+
+    function ITDPost() {
+        window.open("https://uat-int.suzlon.com/ITD/Login.aspx?usr=" + CurUsr, '_blank').focus();
+        //window.open("https://itd.suzlon.com/", '_blank').focus();
+    }
+
+    function GHSEPost() {
+        //window.open("https://ibhse.suzlon.com/", '_blank').focus();
+        window.open("https://uat-ext.suzlon.com/ibhse/?" + btoa(session.DomainID) , '_blank').focus();
+    }
+     function NDCPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function MailerTemplate() {
+
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/MailerTemplate",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+       
+
+    function Factsheet() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/cheatsheet",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function ShipItPost() {
+        window.open("https://uat-ext.suzlon.com/SEZ_External/Dashboard/Index?param=" + (session.DomainID), '_blank').focus();
+    }
+    function HrinfluxPost() {
+        window.open("https://uat-ext.suzlon.com/HRINFLUX/login", '_blank').focus();
+    }
+
+
+
+    function CHROConnect() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/CHRO",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+     function IjpPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/IJP",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+
+    function pedmsPost() {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/PEDMS",
+            //url: "./PEDMS",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+
+    function cqmPost() {
+        window.open("https://uat-ext.suzlon.com/CQMDMS/Login/ExistingSession?usr=" + btoa(session.DomainID), '_blank').focus();
+    }
+    function windchimpsPost() {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        window.open("https://uat-int.suzlon.com/exp?DomainId=" + session.DomainID, 'blank').focus();
+
+    }
+
+    function digitalIB() {
+        $.ajax({
+            //url: "http://localhost:58900/Auth/Index?DomainId=" + session.DomainID,
+            url: "https://uat-int.suzlon.com/DigitalIdeaBox",
+            data: { DomainId: btoa(session.DomainID)},
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+
+    function ddPost() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/DonationDrive",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    //function openOutlook() {
+    //   new ActiveXObject('Shell.Application').ShellExecute('outlook.exe', '/select outlook:<entryid>');
+    //}
+
+    function ISMSChecklist() {
+
+        $.ajax({
+            //url: "http://localhost:58900/Auth/Index?DomainId=" + session.DomainID,
+            url: "https://uat-int.suzlon.com/ses/ISMSChecklist",
+            data: { DomainId: btoa(session.DomainID)},
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function SSAMS() {
+        $.ajax({
+            //url: "http://localhost:58900/Auth/Index?DomainId=" + session.DomainID,
+            url: "https://uat-int.suzlon.com/SSAMS",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+
+</script>

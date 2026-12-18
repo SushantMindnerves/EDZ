@@ -1,0 +1,1264 @@
+﻿@using System.Web.Optimization;
+@using EmployeeDigitalZone.Models;
+@using EmployeeDigitalZone.CommonCls;
+@model IEnumerable<MOBILE_APK_Model>
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link href="~/ContentOMS/css/animate.css" rel="stylesheet" />
+    <link href="~/ContentOMS/css/bootstrap.css" rel="stylesheet" />
+    <link href="~/ContentOMS/css/colors.css" rel="stylesheet" />
+    <link href="~/ContentOMS/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/ContentOMS/css/responsive.css" rel="stylesheet" />
+    <link href="~/ContentOMS/css/slick.css" rel="stylesheet" />
+    <link href="~/ContentOMS/css/style.css" rel="stylesheet" />
+</head>
+
+
+<body>
+
+    <style type="text/css">
+        .card-bg {
+            box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+        }
+
+        a {
+            color: white;
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+        }
+
+            a:hover {
+                color: black;
+            }
+
+        h2 a:hover {
+        }
+
+
+        #header .holder {
+            padding-top: 9px;
+        }
+
+        #main {
+        }
+
+        body {
+            padding: 0;
+            line-height: 1.5;
+            background-color: #d2d2d2;
+        }
+
+        .posts-blocks .post-block {
+            width: 100% !important;
+        }
+
+        .shareApklink {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .dropbtn {
+        }
+
+        .image.fit {
+            margin: 0 0 0 0;
+        }
+
+        .postmargin {
+            margin-top: 15px;
+        }
+
+        .share_apk_align {
+            margin-top: 10px;
+        }
+
+        .dropdown {
+            width: 20%;
+            position: relative;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .dropdown-content {
+            display: none;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-Index: 1;
+        }
+
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                .dropdown-content a:hover {
+                    background-color: #ddd;
+                }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+
+        .ui-autocomplete {
+            z-Index: 1051 !important;
+        }
+
+
+        .modal-dialog {
+            max-width: 40%;
+            margin: 1.75rem auto;
+        }
+
+        body {
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+            line-height: 1;
+        }
+
+        h2 {
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+            line-height: 1;
+        }
+
+            h2 a {
+                font-size: 14px;
+            }
+
+        .flip-box {
+            background-color: transparent;
+            width: 170px;
+            height: 110px;
+            border: 1px solid #f1f1f1;
+            perspective: 1000px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .flip-box-inner {
+            position: relative;
+            width: 170px;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 10px;
+        }
+
+        .flip-box:hover .flip-box-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-box-front, .flip-box-back {
+            position: absolute;
+            width: 170px;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            color: #000;
+            border-radius: 10px;
+            background: #ffff;
+            background-image: linear-gradient(to right bottom, #ffffff, #fcfcfc, #f8f8f8, #f5f5f5, #f2f2f2, #eeeeee, #ebebeb, #e7e7e7, #e1e1e1, #dcdcdc, #d6d6d6, #d1d1d1);
+            box-shadow: rgb(60 64 67 / 30%) 0px 1px 2px 0px, rgb(60 64 67 / 15%) 0px 1px 3px 1px;
+            padding-top: 10px;
+        }
+
+        .flip-box-back {
+            background-color: white;
+            color: white;
+            border-radius: 10px;
+            background: rgb(2,0,36);
+            background: linear-gradient(132deg, rgba(2,0,36,1) 0%, rgba(12,56,159,1) 0%, rgba(30,123,171,1) 0%, rgba(33,86,107,1) 1%, rgba(29,120,170,1) 34%, rgba(50,199,185,1) 98%, rgba(127,159,213,1) 99%, rgba(118,159,213,1) 100%, rgba(20,162,212,1) 100%);
+            transform: rotateY(180deg);
+            box-shadow: rgb(60 64 67 / 30%) 0px 1px 2px 0px, rgb(60 64 67 / 15%) 0px 1px 3px 1px;
+        }
+
+
+        .flip-box-front-mobile, .flip-box-back-mobile {
+            position: absolute;
+            width: 170px;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            color: #000;
+            border-radius: 10px;
+            background: #ffff;
+            background: linear-gradient(132deg, rgba(2,0,36,1) 0%, rgba(12,56,159,1) 0%, rgba(30,123,171,1) 0%, rgba(33,86,107,1) 1%, rgba(29,120,170,1) 34%, rgba(50,199,185,1) 98%, rgba(127,159,213,1) 99%, rgba(118,159,213,1) 100%, rgba(20,162,212,1) 100%);
+            box-shadow: rgb(60 64 67 / 30%) 0px 1px 2px 0px, rgb(60 64 67 / 15%) 0px 1px 3px 1px;
+            padding-top: 10px;
+        }
+
+        .flip-box-back-mobile {
+            background-color: white;
+            color: white;
+            border-radius: 10px;
+            background: rgb(2,0,36);
+            background-image: linear-gradient(to right bottom, #ffffff, #fcfcfc, #f8f8f8, #f5f5f5, #f2f2f2, #eeeeee, #ebebeb, #e7e7e7, #e1e1e1, #dcdcdc, #d6d6d6, #d1d1d1);
+            transform: rotateY(180deg);
+            box-shadow: rgb(60 64 67 / 30%) 0px 1px 2px 0px, rgb(60 64 67 / 15%) 0px 1px 3px 1px;
+            padding-top: 10px;
+        }
+
+
+        .text-shadows {
+            text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary), 9px 9px var(--color-quaternary), 12px 12px 0 var(--color-quinary);
+            font-family: bungee, sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: calc(2rem + 5vw);
+            text-align: center;
+            margin: 0;
+            color: var(--color-primary);
+            animation: shadows 1.2s ease-in infinite;
+            letter-spacing: 0.4rem;
+        }
+
+        .labelimage {
+            background: rgb(2,0,36);
+            background: linear-gradient(132deg, rgba(2,0,36,1) 0%, rgba(12,56,159,1) 0%, rgba(30,123,171,1) 0%, rgba(33,86,107,1) 1%, rgba(29,120,170,1) 34%, rgba(50,199,185,1) 98%, rgba(127,159,213,1) 99%, rgba(118,159,213,1) 100%, rgba(20,162,212,1) 100%);
+            color: white;
+            width: 170px;
+            font-family: Calibri;
+            font-size: 17px;
+        }
+
+        .frontSideHeader {
+            font-size: 18px;
+            color: black;
+            font-weight: 700;
+            text-align: center;
+            margin: auto;
+            margin-top: 10px;
+        }
+
+        .BackSideHeader {
+            font-size: 18px;
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            margin: auto;
+            margin-top: 10px;
+        }
+
+        .frontSideHeaderOneLiner {
+            font-size: 11px;
+            color: black;
+            text-align: center;
+            margin: auto;
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+            font-weight: 600;
+        }
+
+        .BackSideHeaderOneLiner {
+            font-size: 11px;
+            color: white;
+            text-align: center;
+            margin: auto;
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+            font-weight: 600;
+        }
+
+
+        @@keyframes shadows {
+            0% {
+                text-shadow: none;
+            }
+
+            10% {
+                transform: translate(-3px, -3px);
+                text-shadow: 3px 3px 0 var(--color-secondary);
+            }
+
+            20% {
+                transform: translate(-6px, -6px);
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary);
+            }
+
+            30% {
+                transform: translate(-9px, -9px);
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary), 9px 9px var(--color-quaternary);
+            }
+
+            40% {
+                transform: translate(-12px, -12px);
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary), 9px 9px var(--color-quaternary), 12px 12px 0 var(--color-quinary);
+            }
+
+            50% {
+                transform: translate(-12px, -12px);
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary), 9px 9px var(--color-quaternary), 12px 12px 0 var(--color-quinary);
+            }
+
+            60% {
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary), 9px 9px var(--color-quaternary), 12px 12px 0 var(--color-quinary);
+            }
+
+            70% {
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary), 9px 9px var(--color-quaternary);
+            }
+
+            80% {
+                text-shadow: 3px 3px 0 var(--color-secondary), 6px 6px 0 var(--color-tertiary);
+            }
+
+            90% {
+                text-shadow: 3px 3px 0 var(--color-secondary);
+            }
+
+            100% {
+                text-shadow: none;
+            }
+        }
+
+        .content_backgroud {
+            background: linear-gradient(to right, #FFFFFF, #ffffff) !important;
+            background: #FFFFFF;
+            padding: 0px 0px 40px 0px;
+            /*color: black;
+            font-size: 14px;*/
+            border-radius: 10px;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .author-name-front {
+            display: flex;
+            /* float: right; */
+            margin-right: 5px;
+            margin-top: 9px;
+            color: #ffffff;
+            font-size: 10px;
+            right: 0px;
+            position: absolute;
+            bottom: 5px;
+            font-weight: 600;
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+        }
+
+        .author-name-back {
+            display: flex;
+            /* float: right; */
+            margin-right: 5px;
+            margin-top: 10px;
+            color: #000;
+            font-size: 10px;
+            right: 0px;
+            position: absolute;
+            bottom: 5px;
+            font-weight: 600;
+            font-family: "Poppins", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+        }
+    </style>
+
+    <div class="center">
+        <article id="content" class="col-xs-11">
+            <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row content_backgroud" style="margin-right:5px;">
+
+                            <div class="row" style="text-align:center;">
+                                <h2 style="color:black;">
+                                    Mobile - Web Applications
+                                </h2>
+                            </div>
+
+                            <div>
+                                @foreach (var item in Model)
+                                {
+                                    if (@item.MobilityProject == "GHSE")
+                                    {
+                                        <div class=" col-sm-4 postmargin" id="ghse">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <time><a style="color:white;font-weight:bold;" href="javascript:ibhsePost()">GHSE</a></time>
+                                                        <div id="ghseDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Ashok Sankpal</a>
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <time><a style="color:#000;font-weight:bold;" href="javascript:ibhsePost()">GHSE</a></time>
+                                                        <div id="ghseDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Ashok Sankpal</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    if (@item.MobilityProject == "PMINDIA")
+                                    {
+                                        <div class=" col-sm-4 postmargin">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <time><a style="color:white;font-weight:bold;" href="javascript:PMIndia()">PM India</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Sunil Bandal</a>
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <time><a style="color:#000;font-weight:bold;" href="javascript:PMIndia()">PM India</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Sunil Bandal</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    if (@item.MobilityProject == "IDRV")
+                                    {
+                                        <div class=" col-sm-4 postmargin">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <time><a style="color:white;font-weight:bold;" href="javascript:IDRVPost()">IDRV</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Palaneswaran Udayathebar</a>
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <time><a style="color:#000;font-weight:bold;" href="javascript:IDRVPost()">IDRV</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Palaneswaran Udayathebar</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+
+                                    if (@item.MobilityProject == "REACH")
+                                    {
+                                        <div class=" col-sm-4 postmargin" id="reach">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <time><a style="color:white;font-weight:bold;" href="javascript:cReach()">REACH</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Mailraja Kasimani</a>
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <time><a style="color:#000;font-weight:bold;" href="javascript:cReach()">REACH</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Mailraja Kasimani</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+
+                                    if (@item.MobilityProject == "HOTO")
+                                    {
+                                        <div class=" col-sm-4 postmargin">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <time><a style="color:white;font-weight:bold;" href="javascript:HotoPost()">HOTO</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Gurudatta Kudapane</a>
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <time><a style="color:#000;font-weight:bold;" href="javascript:HotoPost()">HOTO</a></time>
+                                                        <div id="reachDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Gurudatta Kudapane</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+
+                                    if (@item.MobilityProject == "PSIR")
+                                    {
+                                        <div class=" col-sm-4 postmargin" id="psir">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <a style="color:white;font-weight:bold;" href="javascript:PSIRPost()">PSIR</a>
+                                                        <div id="psirDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Pavan Kumar Sharma</a>
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <a style="color:#000;font-weight:bold;" href="javascript:PSIRPost()">PSIR</a>
+                                                        <div id="psirDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Pavan Kumar Sharma</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+
+                                    if (@item.MobilityProject == "PMBoP")
+                                    {
+                                        <div class=" col-sm-4 postmargin" id="psir">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <a style="color:white;font-weight:bold;" href="javascript:PMBoPPost()">PM - BoP</a>
+                                                        <div id="psirDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Pavan Kumar Sharma</a>
+
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <a style="color:#000;font-weight:bold;" href="javascript:PMBoPPost()">PM - BoP</a>
+                                                        <div id="psirDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Pavan Kumar Sharma</a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    if (@item.MobilityProject == "PMSEA")
+                                    {
+                                        <div class=" col-sm-4 postmargin">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <a class="BackSideHeader" href="javascript:PMSeaPost()">
+                                                            PM Sea
+                                                        </a>
+                                                        <br />
+                                                        <div class="share_apk_align">
+                                                            <a href="javascript:PMSeaPost()" class="BackSideHeaderOneLiner">Preventive Maintanance Sea</a>
+                                                        </div>
+                                                        <br />
+                                                        <a class="author-name-front">~Sunil Bandal</a>
+
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <a class="frontSideHeader" href="javascript:PMSeaPost()">
+                                                            PM Sea
+                                                        </a>
+                                                        <br />
+                                                        <div class="share_apk_align">
+                                                            <a href="javascript:PMSeaPost()" class="frontSideHeaderOneLiner">Preventive Maintanance Sea</a>
+                                                        </div>
+                                                        <br />
+                                                        <a class="author-name-back">~Sunil Bandal</a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    if (@item.MobilityProject == "PTW")
+                                    {
+                                        <div class=" col-sm-4 postmargin">
+                                            <div class="flip-box">
+                                                <div class="flip-box-inner">
+                                                    <div class="flip-box-front-mobile">
+                                                        <a style="color:white;font-weight:bold;" href="javascript:PTWPost()">ePTW</a>
+                                                        <div id="psirDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:white;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-front">~Ashok Sankpal</a>
+
+                                                    </div>
+                                                    <div class="flip-box-back-mobile">
+                                                        <a style="color:#000;font-weight:bold;" href="javascript:PTWPost()">ePTW</a>
+                                                        <div id="psirDiv" class="share_apk_align">
+                                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id }, new { @style = "color:black;", @class = "shareApklink" })<br />
+                                                            <a data-toggle="modal" class="shareApklink" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer; color:#000;margin-top:-20px;">Share to others</a>
+                                                        </div>
+                                                        <a class="author-name-back">~Ashok Sankpal</a>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row content_backgroud" style="margin-left:5px;">
+                            <div class="row" style="text-align:center;">
+                                <h2 style="color:black;">
+                                    Web Applications
+                                </h2>
+                            </div>
+
+                            <div>
+                                <div class=" col-md-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:icrmspost()">
+                                                    ICRMS Portal
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:icrmspost()" class="frontSideHeaderOneLiner">Customer Relationship management system </a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Ravindra Chalke</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:icrmspost()">
+                                                    ICRMS Portal
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:icrmspost()" class="BackSideHeaderOneLiner">Customer Relationship management system </a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Ravindra Chalke</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-md-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:crmspost()">
+                                                    CRMS HD
+                                                </a>
+                                                <br />
+                                                <a href="javascript:crmspost()" class="frontSideHeaderOneLiner">Customer Relationship management system Helpdesk</a>
+                                                <br />
+                                                <a class="author-name-back">~Mailraja Kasimani</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:crmspost()">
+                                                    CRMS HD
+                                                </a>
+                                                <br />
+                                                <a href="javascript:crmspost()" class="BackSideHeaderOneLiner">Customer Relationship management system Helpdesk</a>
+                                                <br />
+                                                <a class="author-name-front">~Mailraja Kasimani</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-md-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:dynamicquery()">
+                                                    Dynamic Query
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:dynamicquery()" class="frontSideHeaderOneLiner">Dynamic Query</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Ravindra Chalke</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:dynamicquery()">
+                                                    Dynamic Query
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:dynamicquery()" class="BackSideHeaderOneLiner">Dynamic Query</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Ravindra Chalke</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-md-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:oasispost()">
+                                                    OASIS
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:oasispost()" class="frontSideHeaderOneLiner">OASIS</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Mayur Newase</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:oasispost()">
+                                                    OASIS
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:oasispost()" class="BackSideHeaderOneLiner">OASIS</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Mayur Newase</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-sm-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:ebbilling()">
+                                                    EB Billing
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:ebbilling()" class="frontSideHeaderOneLiner">Electricity board Billing</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Nilesh Pabalkar</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:ebbilling()">
+                                                    EB Billing
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:ebbilling()" class="BackSideHeaderOneLiner">Electricity board Billing</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Nilesh Pabalkar</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class=" col-sm-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:OilFC()">
+                                                    Oil Analysis
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:OilFC()" class="frontSideHeaderOneLiner"> FLUID COUPLING</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Manish Jaiswal</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:OilFC()">
+                                                    Oil Analysis
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:OilFC()" class="BackSideHeaderOneLiner"> FLUID COUPLING</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Manish Jaiswal</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-sm-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:Oilanlysis()">
+                                                    Oil Analysis
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:Oilanlysis()" class="frontSideHeaderOneLiner"> Gear Box </a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Manish Jaiswal</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:Oilanlysis()">
+                                                    Oil Analysis
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:Oilanlysis()" class="BackSideHeaderOneLiner">  Gear Box </a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Manish Jaiswal</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-sm-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:SctrinityPost()">
+                                                    SC-Trinity
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:SctrinityPost()" class="frontSideHeaderOneLiner"> Suzlon Controller- Trinity </a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Hiralal Kanojia</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:SctrinityPost()">
+                                                    SC-Trinity
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:SctrinityPost()" class="BackSideHeaderOneLiner"> Suzlon Controller- Trinity </a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Hiralal Kanojia</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class=" col-sm-4 postmargin">
+                                    <div class="flip-box">
+                                        <div class="flip-box-inner">
+                                            <div class="flip-box-front">
+                                                <a class="frontSideHeader" href="javascript:DezidePost()">
+                                                    Dezide
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:DezidePost()" class="frontSideHeaderOneLiner">Dezide</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-back">~Mangal Pandya</a>
+                                            </div>
+                                            <div class="flip-box-back">
+                                                <a class="BackSideHeader" href="javascript:DezidePost()">
+                                                    Dezide
+                                                </a>
+                                                <br />
+                                                <div class="share_apk_align">
+                                                    <a href="javascript:DezidePost()" class="BackSideHeaderOneLiner">Dezide</a>
+                                                </div>
+                                                <br />
+                                                <a class="author-name-front">~Mangal Pandya</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <br />
+
+                <div class="">
+                    <div class="modal fade" id="exampleModal"
+                         tabindex="-1"
+                         aria-labelledby="exampleModalLabel"
+                         aria-hidden="true" style="border:none !important">
+                        <div class="modal-dialog" style="font-size: 10px;line-height: 1.42857143; color: #333; background-color: #fff;">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title"
+                                        id="exampleModalLabel">
+                                        Share APK
+                                    </h5>
+                                    <button style="    float: right; font-size: 10px;font-weight: 700; line-height: 1; color: #000;text-shadow: 0 1px 0 #fff;filter: alpha(opacity=20);opacity: .2;" type="button" class="btn-close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">
+                                            x
+                                        </span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class=" divStory">
+                                        <div class="form-group">
+                                            @Html.Label("Send To:") <label class="MandatoryAsterick">*</label>
+                                            <ul id="lang123"></ul>
+                                            @Html.TextBox("SendTo", "", new { @class = "form-control ", autocomplete = "off" })
+                                            @Html.Hidden("hdnReportingManager")
+                                            @Html.Hidden("hdnID")
+                                        </div>
+                                    </div>
+                                    <button type="button"
+                                            class="btn btn-success btn-sm"
+                                            data-toggle="modal"
+                                            data-target="#exampleModal"
+                                            id="submit">
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </div>
+
+</body>
+</html>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function extractLast(term) {
+        return split(term).pop();
+    }
+
+    function split(val) {
+        return val.split(/,\s*/);
+    }
+
+    //PSIR
+    $("#psir").on("mouseenter", function () {
+        $("#psirDiv").removeAttr("style");
+    });
+
+    $("#psir").on("mouseleave", function () {
+        //$("#psirDiv").css("display", "none");
+    });
+
+    //GHSE
+    $("#ghse").on("mouseenter", function () {
+        $("#ghseDiv").removeAttr("style");
+    });
+
+    $("#ghse").on("mouseleave", function () {
+        //$("#ghseDiv").css("display", "none");
+    });
+
+    //PMNC
+    $("#pmnc").on("mouseenter", function () {
+        $("#pmncDiv").removeAttr("style");
+    });
+
+    $("#pmnc").on("mouseleave", function () {
+        //$("#pmncDiv").css("display", "none");
+    });
+
+    //REACH
+    $("#reach").on("mouseenter", function () {
+        $("#reachDiv").removeAttr("style");
+    });
+
+    $("#reach").on("mouseleave", function () {
+        //$("#reachDiv").css("display", "none");
+    });
+
+    //QUALITY
+    $("#quality").on("mouseenter", function () {
+        $("#qualityDiv").removeAttr("style");
+    });
+
+    $("#quality").on("mouseleave", function () {
+        //$("#qualityDiv").css("display", "none");
+    });
+
+    //HOTO
+    $("#hoto").on("mouseenter", function () {
+        $("#hotoDiv").removeAttr("style");
+    });
+
+    $("#hoto").on("mouseleave", function () {
+        $("#hotoDiv").css("display", "none");
+    });
+
+
+    $("#submit").click(function () {
+        var allSubjectName = document.querySelectorAll(".subjectName");
+        const mySet1 = new Set()
+        for (let x in allSubjectName) {
+            try {
+                mySet1.add(allSubjectName[x].innerHTML.replace("<button>X</button> ", ""));
+            } catch { }
+        }
+             $.ajax({
+                    url: '@Url.Action("SendAPK", "OMS")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        ToId: Array.from(mySet1).join(','),
+                        APKID: $("#hdnID").val(),
+
+                    },
+                    success: function (data) {
+                    }
+                })
+        });
+
+    function openModal(id) {
+
+        $("#hdnID").val(id);
+            $("#hdnReportingManager").val('');
+        $("#SendTo").val('');
+        $("#lang123").empty()
+        }
+
+    $(document).ready(function () {
+
+        $("#div_container").removeClass("container");
+
+	// Change target id according to yout local id.
+	// Autocomplete for searching of reporting manager
+            $("#SendTo")
+                // don't navigate away from the field on tab when selecting an item
+                .on("keydown", function (event) {
+                    if (event.keyCode === $.ui.keyCode.TAB &&
+                        $(this).autocomplete("instance").menu.active) {
+                        event.preventDefault();
+                    }
+                })
+
+    $("#SendTo").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails" , "OMS")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName: extractLast(request.term)
+                    },
+                    success: function (data) {
+                        if(data){
+                            if (data.IsSuccess) {
+
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+        },
+        focus: function () {
+            // prevent value inserted on focus
+            return false;
+        },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+        select: function (event, ui) {
+            $("#SendTo").val('');
+            var temp = $("#hdnReportingManager").val();
+            $("#hdnReportingManager").val(temp + ',' + ui.item.email); // Hidden field setting value
+
+            $("#lang123").append('<li class="subjectName">' + ui.item.email + '  <button>X</button> </li>');
+            var allSubjectName = document.querySelectorAll(".subjectName");
+            for (var Index = 0; Index < allSubjectName.length; Index++) {
+                allSubjectName[Index].addEventListener("click", function () {
+                    this.classList.toggle("active");
+                });
+                allSubjectName[Index].querySelector("button").addEventListener("click",
+                    function () {
+                        this.closest(".subjectName").remove();
+                    });
+            }
+                return false;
+            },
+        });
+    });
+
+
+
+    function NDCPost() {
+        $.ajax({
+            url: "@EnumCls.OMSUrl.NDCUrl",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function DezidePost() {
+        window.open("@EnumCls.OMSUrl.DezideUrl", '_blank').focus();
+    }
+
+    function PTWPost() {
+        window.open("@EnumCls.OMSUrl.PTWUrl", '-blank').focus();
+    }
+
+    function oasispost() {
+        window.open("@EnumCls.OMSUrl.OasisUrl", '_blank').focus();
+
+    }
+
+    function SctrinityPost() {
+        window.open("@EnumCls.OMSUrl.SctrinityUrl", '_blank').focus();
+    }
+
+    function cReach() {
+        window.open("@EnumCls.OMSUrl.cReachUrl", '_blank').focus();
+    }
+
+    function DigitalBox() {
+        $.ajax({
+            url: "@EnumCls.OMSUrl.DigitalIdeaBoxUrl",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function OilFC() {
+        window.open("@EnumCls.OMSUrl.OilFCUrl", '_blank').focus();
+    }
+
+    function Oilanlysis() {
+        window.open("@EnumCls.OMSUrl.OilAnalysisUrl", '_blank').focus();
+    }
+
+    function HotoPost() {
+        window.open("@EnumCls.OMSUrl.HOTOUrl", '_blank').focus();
+    }
+
+    function PMBoPPost() {
+        window.open("@EnumCls.OMSUrl.PMBoPUrl", '_blank').focus();
+    }
+
+    function ISMSChecklist() {
+        $.ajax({
+            url: "@EnumCls.OMSUrl.ISMSChecklistUrl",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function PMIndia() {
+        window.open("@EnumCls.OMSUrl.PMIndiaUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function SCQDPost() {
+        window.open("@EnumCls.OMSUrl.SCQDUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+
+     function PSIRPost() {
+        window.open("@EnumCls.OMSUrl.PSIRUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function MBDPost() {
+        window.open("@EnumCls.OMSUrl.MBDUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function crmspost() {
+        window.open("@EnumCls.OMSUrl.crmsUrl", '_blank').focus();
+    }
+
+    function dynamicquery() {
+        window.open("@EnumCls.OMSUrl.DynamicqueryUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function ibhsePost() {
+        window.open("@EnumCls.OMSUrl.IBHSEUrl" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function icrmspost() {
+        window.open("https://apps.suzlon.com/icrms/", '_blank').focus();
+       // window.open("https://uat-int.suzlon.com/icrms/iHome.aspx?userid=" + (session.DomainID), '_blank').focus();
+    }
+
+    function ebbilling() {
+        window.open(" https://apps.suzlon.com/ebbilling", '_blank').focus();
+        //window.open("https://uat-int.suzlon.com/EBBILLING/Login.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function PMSeaPost() {
+        window.open("https://apps.suzlon.com/omsreports_sea/", '_blank').focus();
+        //window.open("https://uat-int.suzlon.com/omsreport_sea/Login.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function IDRVPost() {
+         window.open("https://apps.suzlon.com/idrv", '_blank').focus();
+        //window.open("https://uat-int.suzlon.com/IDRV/Auth/Index?DomainId=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+
+</script>
+

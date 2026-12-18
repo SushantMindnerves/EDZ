@@ -1,0 +1,46 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models;
+@using System.Configuration;
+@using EmployeeDigitalZone.CommonCls
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:VehicleCartPost()"><img alt="image description" src="~/BusinessImages/Admin/SVC.jpg"></a>
+                </div>
+                <time><a href="javascript:VehicleCartPost()">Suzlon Vehicle Cart </a></time>
+                <h2>
+                    <a  href="javascript:VehicleCartPost()" class="ellipsis_2_line">
+                        Comprehensive fleet management and streamlined operational insights.
+                    </a>
+                </h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function VehicleCartPost() {
+       var URL ="@ConfigurationManager.AppSettings["VehicleCartUrl"].ToString()"+"/?DomainId=" + session.DomainID;
+        window.open(URL , '_blank').focus();
+    }
+
+</script>

@@ -1,0 +1,147 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="EmployeeProfile.master.cs" Inherits="EmployeeDigitalZone.EmployeeProfile" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Suzlon Employee Zone</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap-theme.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link href="assets/css/Site.css" rel="stylesheet" />
+
+    <%--new files--%>
+    <%--<script src="assets/js/custom/jquery-1.11.0.min.js"></script>--%>
+    <script src="assets/js/custom/jquery-3.7.1.min.js"></script>
+    <script src="assets/DataTables/DataTables-1.10.16/js/jquery.dataTables.js"></script>
+    <link href="assets/DataTables/DataTables-1.10.16/css/jquery.dataTables.css" rel="stylesheet" />
+    <%--new files--%>
+    <link href="assets/css/custom/ssd.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <!-- Header -->
+        <header id="header" class="container-fluid">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <a href="#">
+                        <img style="margin-top: 5px;" src="images/Suzlon Logo-white.png" />
+                    </a>
+                </div>
+                <div class="conatiner-fluid" style="margin-right: 80px;">
+                    <div class="row">
+                        <div>
+                            <%--<a href="#menu">Menu</a>--%>
+                            <%-- <a id="lnkDashboard" style="color: white" runat="server" href="Dashboard.aspx">
+                                <i class="icon fa-home" style="text-decoration: none !important"></i>&nbsp;HOME
+                            </a>--%>
+                            <a id="lnkMyProfile" style="color: white" runat="server" href="Profile.aspx">
+                                <i class="icon fa-user" style="text-decoration: none !important"></i>&nbsp;MY PROFILE
+                            </a>
+                            <a id="lnkAdmin" style="color: white" runat="server" href="Admin.aspx">
+                                <i class="icon fa-users" style="text-decoration: none !important"></i>&nbsp;ADMIN
+                            </a>
+                            <a id="lnkWorkFlowReports" style="color: white" runat="server" href="WorkFlowReports.aspx">
+                                <i class="icon fa-table" style="text-decoration: none !important"></i>&nbsp;REPORTS
+                            </a>
+
+                           <% if (user != null && !string.IsNullOrEmpty(user.DomainID) && (user.DomainID == "43810" || user.DomainID == "33890" || user.DomainID == "41566" || user.DomainID == "imran.mindnerves" || user.DomainID == "46295"  || user.DomainID == "44314" ))
+                               { %>
+                                    <a id="A1" style="color: white; margin-left: 10px;" runat="server" href="/CEO/Index">
+                                    <i class="icon fa-file" style="text-decoration: none !important"></i>&nbsp;Report
+                                    </a>
+                            <% } %>
+
+                            <%--<asp:LinkButton ID="lnkLogout" Style="color: white" runat="server" OnClick="lnkLogout_Click">
+								    <i class="icon fa-sign-out" style="text-decoration:none !important"></i>&nbsp;LOGOUT
+                            </asp:LinkButton>--%>
+                        </div>
+                    </div>
+                    <div class="row" style="display: flex; justify-content: flex-end; align-items: center;">
+                        <a class="special" style="color: white; text-decoration: none;">Welcome : <span>
+                            <asp:Label ID="lblHEmpName" runat="server"></asp:Label></span>
+                            <%--<span>(<asp:Label ID="lblHEmpCode" runat="server"></asp:Label>)</span>--%>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Nav -->
+        <nav id="menu">
+            <ul class="links">
+                <li class="Clsdarkborder"><a href="Dashboard.aspx" class="Clsdarkborder">Dashboard</a></li>
+                <li><a href="Profile.aspx">My Profile</a></li>
+                <%--<li><a href="RHDetail.aspx">Reimbursement Declaration</a></li>--%>
+                <li><a href="VPFDeclaration.aspx">VPF Declaration<sup><code>(new)</code></sup></a></li>
+                <li><a href="Form16Request.aspx">Form 16 Request<sup><code>(new)</code></sup></a></li>
+            </ul>
+        </nav>
+        <!-- One -->
+        <section id="One" class="wrapper style2">
+            <div class="inner">
+                <div id="backbutton" class="hiddenClass">
+                    <img style="width: 32px; margin-top: 8px; float: right;" onclick="onClickCard('back')" src="NewIcons/back.png" />
+                </div>
+                <header class="align-center">
+                    <h2>Employee Digital Zone</h2>
+                    <%-- <p class="special">
+                        Welcome : <span>
+                            <asp:Label ID="lblHEmpName" runat="server"></asp:Label></span>
+                             <span>
+                            (<asp:Label ID="lblHEmpCode" runat="server"></asp:Label>)</span>
+                    </p>
+                    --%>
+                </header>
+
+            </div>
+        </section>
+
+
+
+        <!-- Main -->
+        <div id="main" class="container">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+
+        <!-- Footer -->
+        <footer id="footer">
+            <%--       <div class="container">
+                <ul class="icons">
+                    <li><a href="#" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
+                    <li><a href="#" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
+                    <li><a href="#" class="icon fa-instagram"><span class="label">Instagram</span></a></li>
+                    <li><a href="#" class="icon fa-envelope-o"><span class="label">Email</span></a></li>
+                </ul>
+            </div>--%>
+            <div class="copyright">
+                &copy; Suzlon Energy Limited
+                <asp:Label ID="lblFY" runat="server"></asp:Label>
+            </div>
+        </footer>
+    </form>
+    <!-- Scripts -->
+
+
+
+    <%--<script src="assets/js/jquery.min.js"></script>--%> <%--old--%>
+    <script src="sescontent/Scripts/jquery-ui.js"></script>
+    <%--new working--%>
+    <script src="sescontent/Scripts/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/skel.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <%--<script src="Scripts/Site.js"></script>--%>
+</body>
+</html>

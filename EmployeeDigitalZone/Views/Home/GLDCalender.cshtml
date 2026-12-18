@@ -1,0 +1,95 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@using System.Configuration;
+
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+<style>
+    .footer-card {
+        font-size: 11px;
+        color: black;
+        background: white;
+        padding-top: 5px;
+        border-radius: 0px 0px 13px 13px;
+        font-weight: 600;
+        padding: 10px 3px;
+        height: 65px;
+    }
+
+    hr{
+        margin-top:0px;
+        margin-bottom:0px;
+    }
+
+</style>
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <div class="col-sm-6 col-md-6 TemplatecLS">
+        <div class="center Template">
+            
+            <a  style="width:100%"  href="@Url.Action("GLDCalenderFull","Home")" target="_blank">
+                <img style="height: 242px; width: 277px; margin-bottom: 10px;margin-top: 10px;" src="~/SelfServiceImage/GLD Training Calendar FY 24-25 Q1_Cover.jpg" />
+            </a>
+            <hr/>
+            <p class="footer-card">For nomination/registration link, please contact your BU HR partner.</p>
+        </div>
+    </div>
+    @*<div class="col-sm-6 col-md-6 TemplatecLS">
+
+        <div class="center Template">
+
+            <a href="~/SelfServiceImage/Spectrum-Suzlon DEIB Initiative.jpg" target="_blank">
+                <img style="height: 242px; width: 277px; margin-bottom: 10px;margin-top: 10px;" src="~/SelfServiceImage/GLD Training Calendar FY 24-25 Q1.png" />
+            </a>
+            <hr />
+            <p class="footer-card">SPECTRUM : A Commitment to a more Inclusive Workplace</p>
+        </div>
+
+    </div>*@
+
+</article>
+
+<style>
+
+
+    .center {
+        /*margin: auto;
+        padding: 10px;*/
+        text-align: center;
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+        margin: 10px;
+        border-radius: 14px;
+        background: white !important;
+    }
+
+    .size {
+        font-size: medium;
+        font-weight: 600;
+    }
+
+    .ellipsis_2_line {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        line-height: 25px;
+        height: 50px;
+    }
+
+    .ellipsis_1_line {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        -webkit-box-orient: vertical;
+        line-height: 25px;
+        height: 50px;
+    }
+</style>

@@ -1,0 +1,532 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@model IEnumerable<MOBILE_APK_Model>
+@{
+                /**/
+
+                ViewBag.Title = "Mobile APK";
+}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>*@
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+@*<script src="YourJquery source path"></script>*@
+@*<script src="~/ContentNew/login/jquery.min.js"></script>*@
+
+
+
+
+<style type="text/css">
+    .card-bg {
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+
+    #header .holder {
+        padding-bottom: 28px !important;
+        padding-top: 9px;
+    }
+
+    #main {
+        background: #dee1e6;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    .posts-blocks .post-block {
+        width: 100% !important;
+    }
+
+    .dropbtn {
+        /* background-color: #04AA6D;*/
+        /*color: white;
+        /* padding: 16px;*/
+        /*font-size: 16px;*/
+        /*border: none;
+        height: 200px;
+        width: 200px;
+        background-color: white;*/
+    }
+
+    .image.fit {
+        margin: 0 0 0 0;
+    }
+
+    .dropdown {
+        width: 20%;
+        position: relative;
+        display: inline-block;
+        margin: 10px;
+    }
+
+    .dropdown-content {
+        display: none;
+        background-color: #f1f1f1;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-Index: 1;
+    }
+
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+            .dropdown-content a:hover {
+                background-color: #ddd;
+            }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .dropdown:hover .dropbtn {
+        /*background-color: #3e8e41;*/
+    }
+
+    .ui-autocomplete {
+        z-Index: 1051 !important;
+    }
+
+
+    .modal-dialog {
+        max-width: 40%;
+        /* max-height: 500px; */
+        margin: 1.75rem auto;
+    }
+</style>
+
+
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+
+        <div class="row">
+            <br />
+            @foreach (var item in Model)
+            {
+                <div class="dropdown">
+                    <div class=" dropbtn">
+
+                        @if (@item.MobilityProject == "PSIR")
+                        {
+                            <div class="post-block single-post-block" style="width: 100% !important; padding: 0 5px 0px 0px;" id="psir">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="#"><img alt="image description" src="~/BusinessImages/OMS/Power Systeam Interruption Record.jpg"></a>
+                                    </div>
+                                    <time><a href="#">Power System interruption Record </a></time>
+                                    <h2><a href="#" class="ellipsis_2_line">To capture Grid related outages</a></h2>
+                                    <div style="display : none;" id="psirDiv">
+                                        @Html.ActionLink("Send to me", "Download", new { APKID = item.Id })
+                                        <br />
+                                        <a data-toggle="modal" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer;">Share To Others</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (@item.MobilityProject == "GHSE")
+                        {
+                            <div class="post-block single-post-block" style="width:100% !important; padding: 0 5px 0px 0px;" id="ghse">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="#"><img alt="image description" src="~/BusinessImages/OMS/India Bussiness Health Safety Environment (IBHSE).jpg"></a>
+                                    </div>
+                                    <time><a href="#">Global Health Safety Environment (GHSE) </a></time>
+                                    <h2><a href="#" class="ellipsis_2_line">Maintains the records for HSE department related to incidents - health and safety.</a></h2>
+                                    <div style="display : none;" id="ghseDiv">
+                                        @Html.ActionLink("Send to me", "Download", new { APKID = item.Id })
+                                        <br />
+                                        <a data-toggle="modal" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer;">Share To Others</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        @if (@item.MobilityProject == "PMNC")
+                        {
+                            <div class="post-block single-post-block" style="width: 100% !important; padding: 0 5px 0px 0px;" id="pmnc">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="#"><img alt="image description" src="~/BusinessImages/OMS/PNMC.JPG"></a>
+                                    </div>
+                                    <time><a href="#">Preventive Maintence Non Comfirmative</a></time>
+                                    <h2><a href="#" class="ellipsis_2_line">Preventive Maintence Non Comfirmative</a></h2>
+                                    <div style="display : none;" id="pmncDiv">
+                                        @Html.ActionLink("Send to me", "Download", new { APKID = item.Id })
+                                        <br />
+                                        <a data-toggle="modal" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer;">Share To Others</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (@item.MobilityProject == "REACH")
+                        {
+                            <div class="post-block single-post-block" style="width: 100% !important; padding:0 5px 0px 0px;" id="reach">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="#"><img alt="image description" src="~/BusinessImages/OMS/REACH.jpg"></a>
+                                    </div>
+                                    <time><a href="#">Renewable Energy Asset Current & Historical </a></time>
+                                    <h2><a href="#" class="ellipsis_2_line">Renewable Energy Asset Current & Historical Status</a></h2>
+                                    <div style="display : none;" id="reachDiv">
+                                        @Html.ActionLink("Send to me", "Download", new { APKID = item.Id })
+                                        <br />
+                                        <a data-toggle="modal" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer;">Share To Others </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        @if (@item.MobilityProject == "Quality")
+                        {
+                            <div class="post-block single-post-block" style="width: 100% !important; padding: 0 5px 0px 0px;" id="quality">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="#"><img alt="image description" src="~/BusinessImages/Quality Application.jpg"></a>
+                                    </div>
+                                    <time><a href="#">Quality </a></time>
+                                    <h2><a href="#" class="ellipsis_2_line">Quality</a></h2>
+                                    <div style="display : none;" id="qualityDiv">
+                                        @Html.ActionLink("Send to me", "Download", new { APKID = item.Id })
+                                        <br />
+                                        <a data-toggle="modal" onclick="openModal(@item.Id)" data-target="#exampleModal" style="cursor:pointer;">Share To Others</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @*@if (@item.MobilityProject == "HOTO")
+                            {
+                                <div class="post-block single-post-block" style="width: 100% !important; padding: 0 5px 0px 0px;" id=" hoto">
+                                    <div class="post-holder">
+                                        <div class="img-holder">
+                                            <a href="#"><img alt="image description" src="~/BusinessImages/OMS/Power Systeam Interruption Record.jpg"></a>
+                                        </div>
+                                        <time><a href="#">Hand Over Take Over  </a></time>
+                                        <h2><a href="#" class="ellipsis_2_line">Hand over Take over since DOC to COD</a></h2>
+                                        <div style="display : none;" id="hotoDiv">
+                                            @Html.ActionLink("Send to me", "Download", new { APKID = item.Id })
+                                            <br />
+                                            <a data-toggle="modal" onclick="openModal(@item.Id)" data-target="#exampleModal">Share To Others </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }*@
+
+                        @*@if (@item.MobilityProject == "PSIR")
+                            {
+                                <span>
+                                    <img alt="image description" src="~/BusinessImages/OMS/Power Systeam Interruption Record.jpg">
+                                    <time style="    display: block;color: black;"><a>PSIR</a></time>
+                                </span>
+                            }*@
+                        @*@if (@item.MobilityProject == "GHSE")
+                            {
+                                <span>
+                                    <img alt="image description" src="~/BusinessImages/OMS/India Bussiness Health Safety Environment (IBHSE).jpg">
+                                    <time style="    display: block;color: black;">GHSE</time>
+                                </span>
+                            }*@
+                        @*@if (@item.MobilityProject == "PMNC")
+                            {
+                                <span>
+                                    <img alt="image description" src="~/BusinessImages/OMS/Power Systeam Interruption Record.jpg">
+                                    <time style="    display: block;color: black;">PMNC</time>
+                                </span>
+                            }*@
+                        @*@if (@item.MobilityProject == "REACH")
+                            {
+                                <span>
+                                    <img alt="image description" src="~/BusinessImages/Quality Application.jpg">
+                                    <time style="    display: block;color: black;">REACH</time>
+                                </span>
+                            }
+                            @if (@item.MobilityProject == "Quality")
+                            {
+                                <span>
+                                    <img alt="image description" src="~/BusinessImages/Quality Application.jpg">
+                                    <time style="    display: block;color: black;">Quality</time>
+                                </span>
+                            }
+                            @if (@item.MobilityProject == "HOTO")
+                            {
+                                <span>
+                                    <img alt="image description" src="~/BusinessImages/C2C/Hand Over Take Over (HOTO).jpg">
+                                    <time style="    display: block;color: black;">HOTO</time>
+                                </span>
+                            }*@
+
+
+
+                    </div>
+
+                    <div class="dropdown-content">
+
+
+                    </div>
+                </div>
+            }
+
+
+
+
+
+
+
+
+
+            @*<div class="dropdown">
+                    <img class="image fit dropbtn" src="~/Icons_New/20-ISMS-activity.png" />
+
+                    <div class="dropdown-content">
+                        @Html.ActionLink("Download", "Download", new { ImageName = "20-ISMS-activity.png" })
+
+                        <a data-toggle="modal" onclick="openModal()" data-target="#exampleModal">Share</a>
+
+                    </div>
+                </div>*@
+
+
+
+            <div class="">
+                <div class="modal fade" id="exampleModal"
+                     tabindex="-1"
+                     aria-labelledby="exampleModalLabel"
+                     aria-hidden="true" style="border:none !important">
+
+                    <div class="modal-dialog" style="
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #333;
+    background-color: #fff;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title"
+                                    id="exampleModalLabel">
+                                    Share APK
+                                </h5>
+
+                                <button style="    float: right;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    filter: alpha(opacity=20);
+    opacity: .2;" type="button"
+                                        class="btn-close"
+                                        data-dismiss="modal"
+                                        aria-label="Close">
+                                    <span aria-hidden="true">
+                                        x
+                                    </span>
+                                </button>
+                            </div>
+
+                            <div class="modal-body">
+
+                                <div class=" divStory">
+                                    <div class="form-group">
+                                        @Html.Label("Send To:") <label class="MandatoryAsterick">*</label>
+                                        <ul id="lang123" ></ul>
+                                        @Html.TextBox("SendTo", "", new { @class = "form-control ", autocomplete = "off" })
+                                        @Html.Hidden("hdnReportingManager")
+                                        @Html.Hidden("hdnID")
+                                    </div>
+                                </div>
+                                <button type="button"
+                                        class="btn btn-success btn-sm"
+                                        data-toggle="modal"
+                                        data-target="#exampleModal"
+                                        id="submit">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+</article>
+
+@Scripts.Render("~/bundles/jquery")
+
+
+<script type="text/javascript">
+
+
+
+    function extractLast(term) {
+        return split(term).pop();
+    }
+    function split(val) {
+        return val.split(/,\s*/);
+    }
+    //PSIR
+    $("#psir").on("mouseenter", function () {
+        $("#psirDiv").removeAttr("style");
+    });
+
+    $("#psir").on("mouseleave", function () {
+        $("#psirDiv").css("display" , "none");
+    });
+
+    //GHSE
+    $("#ghse").on("mouseenter", function () {
+        $("#ghseDiv").removeAttr("style");
+    });
+
+    $("#ghse").on("mouseleave", function () {
+        $("#ghseDiv").css("display", "none");
+    });
+
+    //PMNC
+    $("#pmnc").on("mouseenter", function () {
+        $("#pmncDiv").removeAttr("style");
+    });
+
+    $("#pmnc").on("mouseleave", function () {
+        $("#pmncDiv").css("display", "none");
+    });
+
+    //REACH
+    $("#reach").on("mouseenter", function () {
+        $("#reachDiv").removeAttr("style");
+    });
+
+    $("#reach").on("mouseleave", function () {
+        $("#reachDiv").css("display", "none");
+    });
+
+    //QUALITY
+    $("#quality").on("mouseenter", function () {
+        $("#qualityDiv").removeAttr("style");
+    });
+
+    $("#quality").on("mouseleave", function () {
+        $("#qualityDiv").css("display", "none");
+    });
+
+    //HOTO
+    $("#hoto").on("mouseenter", function () {
+        $("#hotoDiv").removeAttr("style");
+    });
+
+    $("#hoto").on("mouseleave", function () {
+        $("#hotoDiv").css("display", "none");
+    });
+
+
+
+    $("#submit").click(function () {
+        var allSubjectName = document.querySelectorAll(".subjectName");
+        const mySet1 = new Set()
+        for (let x in allSubjectName) {
+            try {
+                mySet1.add(allSubjectName[x].innerHTML.replace("<button>X</button> ", ""));
+            } catch { }
+        }
+             $.ajax({
+                    url: '@Url.Action("SendAPK", "OMS")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        ToId: Array.from(mySet1).join(','),
+                        APKID: $("#hdnID").val(),
+
+                    },
+                    success: function (data) {
+                    }
+                })
+        });
+
+    function openModal(id) {
+
+        $("#hdnID").val(id);
+            $("#hdnReportingManager").val('');
+        $("#SendTo").val('');
+        $("#lang123").empty()
+        }
+
+        $(document).ready(function () {
+	// Change target id according to yout local id.
+	// Autocomplete for searching of reporting manager
+            $("#SendTo")
+                // don't navigate away from the field on tab when selecting an item
+                .on("keydown", function (event) {
+                    if (event.keyCode === $.ui.keyCode.TAB &&
+                        $(this).autocomplete("instance").menu.active) {
+                        event.preventDefault();
+                    }
+                })
+
+    $("#SendTo").autocomplete({
+            minLength: 4,
+            source: function (request, response) {
+                $(this).removeClass("ui-autocomplete-loading");
+                $.ajax({
+                    url: '@Url.Action("GetReportingManagerDetails" , "OMS")',
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        EmployeeName: extractLast(request.term)
+                    },
+                    success: function (data) {
+                        if(data){
+                            if (data.IsSuccess) {
+
+                                const obj = JSON.parse(data.sData);
+                                response($.map(obj, function (item) {
+                                    return { label: item.EmpName, value: item.DomainId, email: item.EmailId };
+                                }))
+                            }
+                        }
+                    }
+                })
+            },
+            open: function () {
+                $(this).removeClass("ui-corner-all").addClass("ui-corner-top");
+        },
+        focus: function () {
+            // prevent value inserted on focus
+            return false;
+        },
+            close: function () {
+                $(this).removeClass("ui-corner-top").addClass("ui-corner-all");
+            },
+        select: function (event, ui) {
+            $("#SendTo").val('');
+            var temp = $("#hdnReportingManager").val();
+            $("#hdnReportingManager").val(temp + ',' + ui.item.email); // Hidden field setting value
+
+            $("#lang123").append('<li class="subjectName">' + ui.item.email + '  <button>X</button> </li>');
+            var allSubjectName = document.querySelectorAll(".subjectName");
+            for (var Index = 0; Index < allSubjectName.length; Index++) {
+                allSubjectName[Index].addEventListener("click", function () {
+                    this.classList.toggle("active");
+                });
+                allSubjectName[Index].querySelector("button").addEventListener("click",
+                    function () {
+                        this.closest(".subjectName").remove();
+                    });
+            }
+                return false;
+            },
+        });
+});
+
+
+
+</script>
+
+
+

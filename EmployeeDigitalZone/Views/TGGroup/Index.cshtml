@@ -1,0 +1,178 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using System.Configuration;
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+             
+                    <article id="content" class="col-xs-12 col-md-9">
+                        <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:newDCIPost()"><img alt="image description" src="~/BusinessImages/C2C Application.jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:newDCIPost()">New Design Change Initiation (DCI)</a></time>
+                                    <h2><a href="javascript:newDCIPost()" class="ellipsis_2_line">New Design Change Initiation used handling the workflow related to initiation, flow and approval of any changes in the design of machines.</a></h2>
+                                </div>
+                            </div>
+                            @*
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:DCIPost()"><img alt="image description" src="~/BusinessImages/TG/Design Change Initiation.jpg"></a>
+                </div>
+                <time><a href="javascript:DCIPost()">Design Change Initiation (DCI)</a></time>
+                <h2><a href="javascript:DCIPost()" class="ellipsis_2_line">Design Change Initiation used handling the workflow related to initiation, flow and approval of any changes in the design of machines.</a></h2>
+            </div>
+        </div>
+
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:CharterPortal()"><img alt="image description" src="~/BusinessImages/TG/DCI Chartaring.jpg"></a>
+                </div>
+                <time><a href="javascript:CharterPortal()">DCI Chartering</a></time>
+                <h2><a href="javascript:CharterPortal()" class="ellipsis_2_line">Used for project planning and costing related to DCI activities.</a></h2>
+            </div>
+        </div>
+                            *@
+
+
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:TBSPost()"><img alt="image description" src="~/BusinessImages/TG/Time Booking Systeam (TBS).jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:TBSPost()">Time Booking System (TBS) </a></time>
+                                    <h2><a href="javascript:TBSPost()" class="ellipsis_2_line">Time booking portal for recording the time by the employees against an internal order</a></h2>
+                                </div>
+                            </div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:CNPost()">
+                                            <img alt="image description" src="~/BusinessImages/TG/SAMS.jpg">
+                                        </a>
+                                    </div>
+                                    <time><a href="javascript:CNPost()">Change Note</a></time>
+                                    <h2><a href="javascript:CNPost()" class="ellipsis_2_line">The Change Note Process (CN-Process) is the centralized and controlled way of Handling any product related changes required as part of New Product Development Phase.</a></h2>
+                                </div>
+                            </div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:ChangeNotePost()"><img alt="image description" src="~/BusinessImages/TG/Change Note Charter.jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:ChangeNotePost()">Change Note Charter</a></time>
+                                    <h2><a href="javascript:ChangeNotePost()" class="ellipsis_2_line">The Change Note Charter application is the part of initiation phase of change note process, which gives overview of higher level project plan</a></h2>
+                                </div>
+                            </div>
+
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:TSDPost()">
+                                            <img alt="image description" src="~/BusinessImages/TG/TSD.JPG">
+                                        </a>
+                                    </div>
+                                    <time><a href="javascript:TSDPost()">TSD Portal</a></time>
+                                    <h2><a href="javascript:TSDPost()" class="ellipsis_2_line">Technical Service Desk: Log, Resolve, Support and Monitor Technical Request</a></h2>
+                                </div>
+                            </div>
+
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:TGSharePoint()"><img alt="image description" src="~/BusinessImages/TG/Change Note.jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:TGSharePoint()">TG-Share Point</a></time>
+                                    <h2><a href="javascript:TGSharePoint()" class="ellipsis_2_line">Provides Quick Access to TG-Documents</a></h2>
+                                </div>
+                            </div>
+
+
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:TGRCA()">
+                                            <img  alt="image description" src="~/BusinessImages/TG/RCANewImage.jpg" />
+                                        </a>
+                                    </div>
+                                    <time><a href="javascript:TGRCA()">TG RCA</a></time>
+                                    <h2><a href="javascript:TGRCA()" class="ellipsis_2_line">RCA identifies the root cause of problems and enables effective corrective actions to prevent recurrence</a></h2>
+                                </div>
+                            </div>
+                        </section>
+
+                    </article>
+                   
+          
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curubhushanser =@_userInfo.DomainID
+
+        function DCIPost() {
+            window.open("https://DCM.suzlon.com" , '_blank').focus();
+        }
+
+    function CharterPortal() {
+        window.open("https://DCM.suzlon.com/CharterPortal", '_blank').focus();
+    }
+	
+	@*function newDCIPost() {
+		window.open("@ConfigurationManager.AppSettings["newDCI_Url"].ToString()" + (session.DomainID), '_blank').focus();
+    }
+
+    function TBSPost() {
+		window.open("@ConfigurationManager.AppSettings["TBS_Url"].ToString()" + (session.DomainID), '_blank').focus();
+    }*@
+
+    function CNPost() {
+        window.open("https://cn.suzlon.com/", '_blank').focus();
+    }
+    function TGRCA() {
+        window.open("https://suzlon.outsystems.app/RCA/Login", '_blank').focus();
+    }
+    function ChangeNotePost() {
+        window.open("https://cn.suzlon.com/ChangeNoteCharter/", '_blank').focus();
+    }
+    function CEOConnect() {
+        window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+    }
+	
+	 
+	 function TSDPost() {
+     //  window.open("https://uat-int.suzlon.com/TSD?DomainId=" + (session.DomainID), '_blank').focus();
+        window.open("https://ses.suzlon.com/TSD?DomainId=" + (session.DomainID), '_blank').focus();
+    }
+
+    function TGSharePoint ()
+    {
+        window.open( "https://suzlonenergy365.sharepoint.com/_layouts/15/sharepoint.aspx", '_blank' ).focus();
+    }
+
+      function CHROConnect() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/CHRO",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+</script>

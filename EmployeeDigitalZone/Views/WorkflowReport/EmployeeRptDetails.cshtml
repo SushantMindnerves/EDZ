@@ -1,0 +1,72 @@
+﻿@using System.Web.Optimization
+@using EmployeeProfile_New.Models
+@model IEnumerable<SRD_EMPRHDetail>
+@{
+    ViewBag.Title = "WorkflowReport";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+    //List<EMPRHDetail> lstEMPRHDetail = new List<EMPRHDetail>();
+    string fyrYear = (DateTime.Now.Month >= 4 ? DateTime.Now.AddYears(1).ToString("yy") : DateTime.Now.ToString("yy"));
+}
+
+
+@if (Model != null)
+{
+    //string fyrYear = (DateTime.Now.Month >= 4 ? DateTime.Now.AddYears(1).ToString("yy") : DateTime.Now.ToString("yy"));
+
+    @*<div id="tblITD">
+            ITD Plan :- lstEMPRHDetail[0].selectedITDPlanInString
+
+        </div>*@
+    <table class="display table-striped table-bordered" id="DeclarationTableView" cellspacing="0" border="1" style="width:100%">
+        <thead>
+            <tr>
+                <th style="text-align:center">Reimbursement Head</th>
+                <th style="text-align:center">Max Eligibility Per Month</th>
+                <th style="text-align:center">Tax Exempt Amount @((Convert.ToString(Convert.ToInt16(fyrYear) - 1) + "-" + fyrYear))</th>
+                <th style="text-align:center">Taxable Amount @((Convert.ToString(Convert.ToInt16(fyrYear) - 1) + "-" + fyrYear))</th>
+            </tr>
+        </thead>
+        <tbody>
+
+
+            @foreach (var item in Model)
+            {
+
+                <tr>
+                    <td>@item.RHDesc</td>
+                    <td>@item.Amount</td>
+                    <td>@item.OptedAmount</td>
+                    <td>@item.RemainingAmount</td>
+                </tr>
+
+
+            }
+
+
+
+        </tbody>
+    </table>
+}
+else
+{
+    <div id="noData" style="margin-top: 29px;">No Record Found</div>
+}
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#noData").hide();
+    });
+
+    function SearchEmpCodeReport()
+    var Model = $(this).val();
+    if (Model != null) {
+
+        $("#noData").hide();
+        $("#DeclarationTableView").show();
+    }
+    else {
+        $("#noData").show();
+        $("#DeclarationTableView").hide();
+    }
+
+</script>

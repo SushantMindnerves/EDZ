@@ -1,0 +1,37 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    // string FilePath = System.Web.Configuration.WebConfigurationManager.AppSettings["DownloadingPath"].ToString();
+}
+<table id="upload-files" class="display" cellspacing="0" border="0" style="margin-top:10px;">
+    <thead><tr><th>FileName</th><th>Download</th></tr></thead>
+    <tbody>
+        @if (ViewBag.Attachments != null)
+        {
+            foreach (var item in ViewBag.Attachments)
+            {
+        <tr>
+            <td>@item.FileName</td>
+            <td style="text-align:center;"><a href="@Url.Action("downloadFile","SuzlonHelpDesk", new { UUID = item.UUID })" target="_blank" class="btn btn-sm btn-info" data-toggle="tooltip" title="@item.FileName"><i class="fa fa-paperclip"></i></a></td>
+
+        </tr>
+            }
+        }
+    </tbody>
+</table>
+@Scripts.Render("~/bundles/jquery")
+<script>
+    $(document).ready(function () {
+        $("#upload-files").DataTable({
+            bFilter: false,
+            bLengthChange: false,
+            bInfo: false,
+            paging: false
+        });
+
+        //if ($("#hdRole").val() == 2 || $("#Status").val() == '2') {
+        //    $('#upload-files th:nth-child(2)').hide();
+        //    $('#upload-files td:nth-child(2)').hide();
+        //}
+    });
+</script>

@@ -1,0 +1,59 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "Form16Request";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<div class="header-without-menu">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-sm card-right-btn" style="background-color:#003b72 !important; color:white;"><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">Form 16 Request</span>
+    </div>
+
+</div>
+<div style="margin-right:10px;">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">Form-16 Request </span>
+            @*<a href="@Url.Action("Index","Home")" class="btn btn-sm card-right-btn " style="background:#003b72 !important ;border-color:white; color:white"><i class="fa fa-arrow-left"></i> Back</a>*@
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("Create", "Form16Request", FormMethod.Post))
+            {
+                <div class="row">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-3">
+                        <label>Financial Year</label>
+                        <div class="input-group">
+                            @Html.DropDownList("FincialYear", new SelectList(ViewBag.FincialYear, "Value", "Text"), "Select Finacial Year", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <br /><br /><br />
+                        <div class="form-group text-right">
+                            <button id="btnSubmit" type="submit" style="background-color:#003b72 ;color:white" class="btn btn-right btn-default">
+                                <i class="fa fa-paper-plane" style="text-decoration:none !important"></i> Click here to Submit Form-16 Request
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@Scripts.Render("~/bundles/jquery")
+<script>
+    $(document).ready(function () {
+
+    });
+
+    $("#form").submit(function (e) {
+        if ($("#JoiningDate").val() == "") {
+            toastr.warning("Joining Date is Required", "IJP");
+            return false;
+        }
+    });
+</script>

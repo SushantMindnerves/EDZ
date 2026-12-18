@@ -1,0 +1,371 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@model SuzlonHelpDesk_RequestTicketModel
+@{
+    /**/
+
+    ViewBag.Title = "Create";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<div class="header-without-menu">
+    <a href="@Url.Action("Index","SuzlonHelpDesk",null)" class="btn btn-sm card-right-btn " style="background:#003b72 !important ;color:white; "><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">Suzlon Helpdesk</span>
+    </div>
+
+</div>
+
+<div style="margin-right:10px;">
+    <div class="card page-card">
+        <div class="card-header text-left-right" >
+                <span class="left-text"><b>New Request Details</b></span>
+                <span class="right-text">Please fill mandatory fields ( <label class="MandatoryAsterick">*</label> )</span>
+        </div>
+        <div class="card-body">
+            <input type="hidden" id="hdRole" value="@_userInfo.Roles" />
+            @using (Html.BeginForm("Create", "SuzlonHelpDesk", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                if (ViewBag.ResultMessage != null)
+                {
+                    <script type="text/javascript">toastr.success("@ViewBag.ResultMessage");</script>
+                }
+
+                <div class="card marginbottom">
+                    <div class="card-header">
+                        <p class="text-left-right">
+                            <span class="left-text"><b>Request Details</b></span>
+
+                            <span style="display:none;margin-right: 28px;font-size: 13px;" id="TicketHeading" class="right-text"> <b>Ticket Id</b> </span> <span style="display:none; margin-top: -19px;font-size: 13px;" id="TicketHeading1" title="TicketId"><b> (@Model.TiketId) </b></span>
+
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-user"></i> @Html.Label(" Request For/On Behalf Of: ") <label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.AffectedEndUserName, string.Empty, new { @class = "form-control" })
+                                    @Html.HiddenFor(m => m.AffectedEndUserId)
+                                    @Html.HiddenFor(m => m.TiketId)
+                                </div>
+                            </div>
+                            @Html.Hidden("CurrentUser", _userInfo.DomainID)
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-area-chart"></i> @Html.Label(" Request Area: ") <label class="MandatoryAsterick">*</label>
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.RequestArea, string.Empty, new { @class = "form-control", @placeholder = "Select", @readonly = "true" })
+                                        <label class="input-group-addon">
+                                            <span class="fa fa-search"></span>
+                                        </label>
+                                    </div>
+                                    @Html.HiddenFor(m => m.VerMapId)
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-user"></i> @Html.Label(" Assignee: ") <label class="MandatoryAsterick">*</label>
+                                    @*@if (ViewBag.AssigneeList == null)
+                                        {
+                                            @Html.DropDownListFor(m => m.AssigneeName, new SelectList(string.Empty, "MenuId", "MenuName"), new { @class = "form-control", @readonly = "true", @disabled = "false" })
+                                        }
+                                        else
+                                        {
+                                            @Html.DropDownListFor(m => m.AssigneeName, new SelectList(ViewBag.AssigneeList, "MenuId", "MenuName"), new { @class = "form-control", @readonly = "true", @disabled = "false" })
+                                        }*@
+                                    @Html.TextBoxFor(m => m.AssigneeName, string.Empty, new { @class = "form-control", })
+                                    @Html.HiddenFor(m => m.AssigneeId)
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-group"></i> @Html.Label(" Assignee Group: ")
+                                    @Html.TextBoxFor(m => m.AssigneeGroup, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-phone"></i> @Html.Label(" Assignee Contact No: ")
+                                    @Html.TextBoxFor(m => m.AssigneeContactNo, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-times-circle-o"></i> @Html.Label(" Expected Closing Time: ")
+                                    @Html.TextBoxFor(m => m.ClosingTime, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-user"></i> @Html.Label(" Requester: ")
+                                    @Html.TextBoxFor(m => m.RequesterName, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                    @Html.HiddenFor(m => m.RequesterId)
+                                    @Html.HiddenFor(m => m.RequesterEmail)
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-phone"></i> @Html.Label(" Requester Contact No: ") <label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.EmployeeExtension, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-building-o"></i> @Html.Label(" Requester Department: ")
+                                    @Html.TextBoxFor(m => m.RequesterDeptName, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-location-arrow"></i> @Html.Label(" Requester Location: ")
+                                    @Html.TextBoxFor(m => m.Location, string.Empty, new { @class = "form-control", @readonly = "true" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <div class="form-group">
+                                    <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                    @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "MenuId", "MenuName"), new { @class = "form-control", @readonly = "readonly" })
+                                    @*@Html.TextBoxFor(m => m.Status, string.Empty, new { @class = "form-control", @readonly = "true" })*@
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <i class="fa fa-file-archive-o"></i> @Html.Label(" Attachment: ")
+                                    <input type="file" id="file1" class="form-control-file" name="attachment" />
+                                    @if (ViewBag.Attachments != null)
+                                    {
+                                        <div id="UploadDocs">
+                                            @Html.Partial("UploadedDocs")
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <i class="fa fa-info-circle"></i> @Html.Label(" Description: ") <label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = 5, maxlength = 500, @style = "resize:none;" })
+                                </div>
+                            </div>
+
+                            @if (ViewBag.ShowAssigneeRemarks == true)
+                            {
+                                <div class="col-sm-6" style="display:@((Model.TiketId > 0) || Model.Status == 2)?" block":"none")">
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label("Assignee Remarks: ") <label class="MandatoryAsterick">*</label>
+                                        @Html.TextAreaFor(m => m.AssigneeRemarks, new { @class = "form-control", @rows = 5, @style = "resize:none;" })
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-md-1" style="text-align:center">
+                        <div class="form-group">
+                            <button id="btnSubmit" style="width: 90px; text-align:center" class="btn btn-block btn-success"><i class="fa fa-paper-plane"></i> Submit</button>
+                        </div>
+                    </div>
+                    <div class="col-md-1" align="center">
+                        <div class="form-group">
+                            <a href="javascript:void(0)" id="btnReset" style="width: 90px; text-align:center" class="btn btn-block btn-info"><i class="fa fa-recycle"></i>  Reset</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap modal popup -->
+<div class="modal fade" id="RequestAreaModal" tabindex="-1" role="dialog" aria-labelledby="RequestAreaModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h4 class="modal-title" id="RequestAreaModalLabel">Request Area</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body dyn-height">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-12 collapse d-md-flex" id="sidebar">
+                            <ul class="nav flex-column flex-nowrap" style="width:100%">
+                                @foreach (var vertical in ViewBag.Verticals)
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link collapsed" id="MainMenu_@vertical.MenuId" href="#Submenu_@vertical.MenuId" onclick="GetSubMenu('@vertical.MenuId')" data-toggle="collapse" data-target="#Submenu_@vertical.MenuId"><i class="fa fa-fw fa-plus-circle"></i> @vertical.MenuName</a>
+                                        <div class="collapse" id="Submenu_@vertical.MenuId" aria-expanded="false" style="margin-left:4%">
+                                            <ul class="flex-column pl-2 nav">
+                                                <li id="Submenu_@vertical.MenuId"></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End of the boostrap modal popup -->
+
+
+@Scripts.Render("~/bundles/jquery")
+<script>
+    $(document).ready(function () {
+
+        $(".fa-search").click(function () {
+            //if ($("#TiketId").val().length == 0 || $("#Status").val() == '5') {
+            //    $("#RequestAreaModal").modal('show');
+            //}
+            //else {
+            //    $('#AssigneeName').attr('disabled', 'disabled');
+            //}
+            $("#RequestAreaModal").modal('show');
+        });
+    });
+
+    $("#form").submit(function (e) {
+        if ($("#RequestArea").val() == "") {
+            toastr.warning("The Request Area is Required.", "Warning");
+            return false;
+        }
+
+        if ($("#AssigneeName").val() == "") {
+            toastr.warning("The Assignee is required.", "Warning");
+            return false;
+        }
+
+        if ($("#Description").val() == "") {
+            toastr.warning("The Description is required.", "Warning");
+            return false;
+        }
+
+        //if ($("#hdRole").val() == 2 && $("#TiketId").val().length > 0 && $("#AssigneeRemarks").val() == "" && $("#Status").val() != '5') {
+        //    toastr.warning("The assignee remark is required.", "Warning");
+        //    return false;
+        //}
+    });
+
+    function GetSubMenu(menuId)
+    {
+        if ($('#MainMenu_' + menuId).hasClass("collapsed")) {
+            $('#Submenu_' + menuId).empty();
+            $('#MainMenu_' + menuId + ' i').removeClass("fa-plus-circle").addClass("fa-minus-circle");
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("GetCategory", "SuzlonHelpDesk")",
+                datatype: "json",
+                data: { VerticalId: menuId },
+                async: false,
+                success: function (data) {
+                    console.log("111222", data)
+                    $.each(data, function (Index, value) {
+                        var rows = "<li class='nav-item'>" +
+                                        "<a class='nav-link collapsed py-1' id='SubMainMenu_" + value.MenuId + "' href='#SubCatmenu_" + value.MenuId + "' onclick='GetSubCategoryMenu(" + value.MenuId + ")' data-toggle='collapse' data-target='#SubCatmenu_" + value.MenuId + "'><i class='fa fa-fw fa-plus-circle'></i> " + value.MenuName + "</a>" +
+                                        "<div class='collapse' style='margin-left:4%;' id='SubCatmenu_" + value.MenuId + "' aria-expanded='false'>" +
+                                        "<ul class='flex-column pl-2 nav'>" +
+                                        "<li id='SubCatMenu_" + value.MenuId + "'></li>" +
+                                        "</ul></div></li>";
+                        $(rows).appendTo($("#Submenu_" + menuId));
+                    });
+                }
+            });
+        } else {
+            $('#MainMenu_' + menuId + ' i').removeClass("fa-minus-circle").addClass("fa-plus-circle");
+        }
+    }
+    function GetSubCategoryMenu(SubMenuId) {
+        debugger;
+        console.log(SubMenuId);
+        if ($('#SubMainMenu_' + SubMenuId).hasClass("collapsed")) {
+            $('#SubCatmenu_' + SubMenuId).empty();
+            $('#SubMainMenu_' + SubMenuId + ' i').removeClass("fa-plus-circle").addClass("fa-minus-circle");
+            $.ajax({
+                json: 'POST',
+                url: "@Url.Action("GetSubCategory", "SuzlonHelpDesk")",
+                datatype: "json",
+                data: { CategoryId: SubMenuId },
+                async: false,
+                success: function (data) {
+                    $.each(data, function (Index, value) {
+                        var rows = '<li class="nav-item"><a class="nav-link" href="#" onclick="getAssigneeDetails(' + value.MenuId + ',\'' + value.MenuName + '\')" ><i class="fa fa-fw fa-file"></i>' + value.MenuName + '</a></li>';
+                        $(rows).appendTo($("#SubCatmenu_" + SubMenuId));
+                    });
+                }
+            });
+        } else {
+            $('#SubMainMenu_' + SubMenuId + ' i').removeClass("fa-minus-circle").addClass("fa-plus-circle");
+        }
+    }
+    function getAssigneeDetails(SubCatId, MenuName) {
+        console.log(SubCatId);
+        $.ajax({
+            json: 'POST',
+            url: "@Url.Action("getAssigneeDetails", "SuzlonHelpDesk")",
+            datatype: "json",
+            data: { SubCategoryId: SubCatId },
+            async: false,
+            success: function (response) {
+                debugger;
+                if (!(response == null || response == "")) {
+                    $("#AssigneeName").val(response.Name);
+                    $("#AssigneeGroup").val(response.VertialGroup);
+                    $("#AssigneeContactNo").val(response.PhoneNo);
+                    $("#ClosingTime").val(response.ExpectedClosingDate);
+                    $("#RequestArea").val(MenuName);
+                    $("#AssigneeId").val(response.DomainId);
+                    $("#VerMapId").val(response.VerMapId);
+                    //bind assignee
+                    $("#AssigneeName").find("option").remove();
+                    $.each(response.AssignneList, function (k, v) {
+                        $("#AssigneeName").append('<option value="' + v.MenuId + '">' + v.MenuName + '</option>');
+                    });
+
+                    //close bind assignee
+                } else {
+                    console.log("Assignee Details not Found");
+                }
+                $("#RequestAreaModal").modal('hide');
+            }
+        });
+    }
+    $("#Status").change(function () {
+        debugger;
+        if ($(this).val() == '6') {
+            $("#btnSubmit").html("<i class='fa fa-exchange'></i> Submit");
+            $("#RequestArea").focus();
+            $('#AssigneeName').removeAttr('disabled');
+            $(".fa-search").click();
+        }
+        else if ($(this).val() == '2') {
+            $("#btnSubmit").html("<i class='fa fa-times'></i> Submit");
+            $('#AssigneeName').attr('disabled', 'disabled');
+        }
+        else if ($(this).val() == '1' || $(this).val() == '3' || $(this).val() == '4') {
+            $('#AssigneeName').attr('disabled', 'disabled');
+        }
+    });
+
+</script>

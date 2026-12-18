@@ -1,0 +1,203 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    th {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+
+    .card-body {
+        padding: 0.25rem !important;
+    }
+
+    .parent {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        height: 0px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="header-without-menu">
+   
+    <div style="margin-left:10px !important;">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a id="show-sidebar" class="text-info" href="#" style="margin-right:10px; text-decoration:none;">
+                    <div style="display:inline-table">
+                        <i class="fa fa-bars" style="margin-left: 11.5px;font-size: 21px; margin-top:10px;"></i>
+                        <span id="menuText" style="font-size: 14px;display: block;margin-top: -6px;font-weight: 600;">Menu</span>
+                    </div>
+                </a>
+                <span class="parent" href="#">
+                    <h5 style="color:#003b72 !important; font-weight:bold"> People Policies </h5>
+                </span>
+            </li>
+        </ul>
+
+
+        <div class="row">
+            <div class="col-md-1"></div>
+            <div class="col-md-10">
+                @*<table id="" class="table  table-bordered table-striped" style="font-size:12px">*@
+                <table class="display dataTable " cellspacing="0" border="1" style="font-size:12px;">
+                    <thead>
+                        <tr>
+                            <td colspan="4" style="font-weight: bold;font-size:14px;">Click on respective policies to view detailed document.​​ ​ ​</td>
+                        </tr>
+
+                        <tr>
+                            <th>​Policy ​</th>
+                            <th>​Key Highlights</th>
+                            <th>​​w.e.f.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="http://explore.suzlon.com/Policy/Staffing/Rehiring%20Policy.pdf" target="_blank">Re-hiring Policy</a></td>
+                            <td>
+                                . Ex-Employee to get opportunity to join back the company, once<br />
+                                . At least One A/B rating in previous 3 Assessment years. Employees having 2 "D" in last 3 year shall not be considered.<br />
+                                . Rehiring to be preferred in locations where business is high<br />
+                                . Rehiring should be preferred in roles needing technology expertise<br />
+                                . "E" rated employee not to be considered<br />
+                                . Approval of Group CEO in all Rehire cases except for those voluntary attritions which were part of Organization optimization decisions<br />
+                                . Involuntary attritions under organization optimization shall not be considered for Rehire<br />
+                            </td>
+                            <td>1st Feb 2018</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://explore.suzlon.com/Policy/Welfare/Employee%20Education%20Award.pdf" target="_blank">
+                                    Employee Education Award Policy
+                                </a>
+                            </td>
+                            <td>
+                                . ​Course duration should be Minimum 6 months for special skills and minimum 1 year for degree/diploma courses<br />
+                                . Prior approval of Manager for opting any certification / course<br />
+                                . Employees doing certification/courses through Weekend classes, Part time / correspondence courses shall be covered under this policy<br />
+                                . Courses under known universities affiliated to UGC, AICTE recognized institutes, Government<br />
+                                . Institutions, AIU (Association of India Universities) and other known independent institutions shall be considered under this policy<br />
+                                . Technicians completing Diploma Engineering shall be considered under this policy<br />
+                            </td>
+                            <td>1st Feb 2018</td>
+                        </tr>
+                        <tr>
+                            <td><a href="http://explore.suzlon.com/Policy/Staffing/Employee%20Referral%20Policy.pdf" target="_blank">Employee Referral Policy</a></td>
+                            <td>
+                                . ​Employee can refer 6 candidates in a financial year from existing 3 candidates<br />
+                                . Referral Bonus amount increased in the category of Manager to Sr. Manager<br />
+                                &nbsp;&nbsp;&nbsp;(15,000/- from existing 10,000/-) and AGM/DGM category <br />
+                                &nbsp;&nbsp;&nbsp;(20,000/- from existing 15,000/-)
+                            </td>
+                            <td>​1st Feb 2018</td>
+                        </tr>
+                        <tr>
+                            <td>​<a href="http://explore.suzlon.com/Policy/Compensation%20and%20Benefits/Leave%20Travel%20Allowance%20Policy.pdf" target="_blank">Leave Travel Allowance (LTA) Policy</a></td>
+                            <td>. ​LTA Policy has been extended to employees of M4, M5 and M6 grade</td>
+                            <td>​1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td>​<a href="http://explore.suzlon.com/Policy/Welfare/Wedding%20Gift%20Policy.pdf" target="_blank">Wedding Gift Policy</a></td>
+                            <td>
+                                . ​For Self – Rs. 5,000/-<br />
+                                . For Children’s – Rs. 10,000/-<br />
+                                . Child/Self Marriage leave is part of Flexi Leave<br />
+                            </td>
+                            <td>
+                                1st April 2018
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><a href="http://explore.suzlon.com/Policy/Welfare/Suzlon%20Children%20Education%20Support/Suzlon%20Children%20Education%20Support%20Policy.pdf" target="_blank">Suzlon Children Education Support Policy</a></td>
+                            <td>
+                                . ​​Coverage extended from current 20,000/- FCTC p.m. to Rs. 30,000/- FCTC p.m.<br />
+                                . Maximum Fees reimbursement limit raised from current Rs. 5,000/- to Rs. 7,000/-
+                            </td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td><a href="http://explore.suzlon.com/Policy/Welfare/Forms/AllItems.aspx?RootFolder=/Policy/Welfare/Health%20Check-up%20Policies&FolderCTID=0x0120000D8E308DA6F0494A99DE1037955F2469&View=%7b786627E0-4D2D-4D6D-8079-9DECC6A990EB%7d" target="_blank">Health Check up Policy</a></td>
+                            <td>
+                                . ​​Periodic Health check-up policy is made mandatory for all eligible employees (40 yrs and above)<br />
+                                . Optional Periodic check-up for Spouse (50 years & above). This cost shall be borne by the company<br />
+                                . For female spouses, test similar to female employees shall be done.<br />
+                                . Company negotiated rates to be made available for family members health check-up.<br />
+                                . Pre-employment health check to be done as per the list of medical tests recommended in<br />
+                                . Periodic health check-up policy for 40 years and above candidates, as per doctor’s recommendation
+                            </td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td>​<a href="http://explore.suzlon.com/Policy/Compensation%20and%20Benefits/Leave_and_Holidays_Policy.pdf" target="_blank">Leave & Holidays Policy</a></td>
+                            <td>
+                                . ​Any employee can now gift his/her leaves to any employee who is suffering from critical illness (as defined in the policy) or from Partial / permanent disability<br />
+                                . Company shall contribute equal leaves as gifted by the employee to the suffering employee<br />
+                            </td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://explore.suzlon.com/Policy/Staffing/Internship%20Policy.pdf" target="_blank">
+                                    ​Internship Policy
+                                </a>
+                            </td>
+                            <td>. ​LLM, LLB courses added under this policy</td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td>​<a href="http://explore.suzlon.com/Policy/Staffing/Internal%20Job%20Posting%20Policy-Propel.pdf" target="_blank">Internal Job Posting (IJP) Policy (PROPEL)  </a></td>
+                            <td>
+                                ​. Open Positions shall be displayed on Explore portal for 15 days<br />
+                                . Prior approval of Manager’s Manager is required for applying through IJP<br />
+                            </td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td><a href="http://explore.suzlon.com/Policy/Governance/A.pdf" target="_blank">Exit Policy</a></td>
+                            <td>
+                                ​. Notice period can be waived off with HOD and BU HR Head approval, if recommended by Manager of the employee<br />
+                                . Notice Pay can be waived off with approval from respective EG & Group CHRO, if recommended by Manager of the employee and BU HR Head.<br />
+                                . Voluntary Resignation : Recovery/Payment of shortfall of notice period on gross salary<br />
+                                . Involuntary Resignation : Payout on Gross salary<br />
+                                . Notice Period<br />
+                                &nbsp;&nbsp; S3 & above – 3 months<br />
+                                &nbsp;&nbsp; M7 to S2 – 2 months<br />
+                                &nbsp;&nbsp; M6 & below – 1 month<br />
+                                . Notice Period under Probation :<br />
+                                &nbsp;&nbsp; S2 & Below – 1 month<br />
+                                &nbsp;&nbsp; MT, GET, DET – 15 days<br />
+                            </td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://explore.suzlon.com/Policy/Welfare/Employee%20C-Off%20Policy.pdf" target="_blank">
+                                    ​Employee Compensatory-Off (C-off) Policy
+                                </a>
+                            </td>
+                            <td>
+                                . ​Existing Good work policy (for M3 & M4 grade) and C-Off Policy (M5-S2) is merged as one policy<br />
+                                . Option to either encash or avail C-off for employees in M3 & M4 grades working at sites and factories<br />
+                            </td>
+                            <td>1st April 2018</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="font-weight: bold;font-size:12px;text-align:center;">“National Pension Scheme (NPS) is also extended to M4, M5 and M6 grade employees” ​ ​</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    </div>
+       
+
+
+  

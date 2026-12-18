@@ -1,0 +1,125 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="CarBooking.Master.cs" Inherits="EmployeeDigitalZone.CarBookingMst" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Car Booking</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <%-- <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9,IE=edge" />--%>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <script src="assets/js/jquery-1.8.2.js"></script>
+
+    <script src="Scripts/bootstrap-timepicker.js"></script>
+    <link href="StylesTime/jquery-ui.css" rel="stylesheet" />
+    <script src="scriptTime/jquery.min.js"></script>
+    <script src="scriptTime/jquery-ui.min.js"></script>
+    <link href="StylesTime/bootstrap-timepicker.css" rel="stylesheet" />
+
+
+    <link href="assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap-theme.min.css" rel="stylesheet" />
+    <script src="scriptTime/jquery-3.7.1.min.js"></script>
+   
+    <link href="assets/css/Site.css" rel="stylesheet" />
+    <%--<script src="assets/js/custom/jquery-1.11.0.min.js"></script>--%>
+    <script src="assets/js/custom/jquery-3.7.1.min.js"></script>
+    <script src="assets/DataTables/DataTables-1.10.16/js/jquery.dataTables.js"></script>
+    <link href="assets/DataTables/DataTables-1.10.16/css/jquery.dataTables.css" rel="stylesheet" />
+    <link type="text/css" rel="Stylesheet" href="assets/datetimePicker/jquery-ui.css" />
+    <link href="assets/css/custom/ssd.css" rel="stylesheet" />
+
+     <link rel="stylesheet" href="assets/css/main.css" />
+     
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header -->
+        <header id="header">
+            <div class="logo">
+                <a href="#">
+                    <img src="images/Suzlon Logo-white.png" /></a>
+            </div>
+
+           <%-- <a id="lnkDashboard" runat="server" href="Dashboard.aspx">
+                <i class="icon fa-home" style="text-decoration: none !important"></i>&nbsp HOME
+            </a>
+            <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click">
+                 <i class="icon fa-sign-out" style="text-decoration:none !important"></i>&nbsp LOGOUT
+            </asp:LinkButton>--%>
+        </header>
+
+        <!-- One -->
+        <section id="One" class="wrapper style2">
+            <div class="inner">
+                <header class="align-center">
+                    <h2>Employee Digital Zone</h2>
+                   <%-- <p class="special">
+                        Welcome : <span>
+                            <asp:Label ID="lblHEmpCode" runat="server"></asp:Label></span>
+                    </p>--%>
+                </header>
+            </div>
+        </section>
+
+        <!-- Main -->
+        <div id="main" class="container">
+            <div style="text-align: left !important;">
+                <asp:LinkButton ID="lnkAllBooking" runat="server" Text="" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkAllBooking_Click"> 
+                    <i class="icon fa-th-list" style="text-decoration:none !important"></i> All Booking
+                </asp:LinkButton>
+
+                <asp:LinkButton ID="lnkMyBooking" runat="server" Text="My Requests Report" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkMyBooking_Click">
+                    <i class="icon fa-th-large" style="text-decoration:none !important"></i> My booking
+                </asp:LinkButton>
+
+                <asp:LinkButton ID="lnkCreateNewRequest" runat="server" Text="" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkCreateNewRequest_Click1"> 
+                    <i class="icon fa-plus " style="text-decoration:none !important"></i> New Booking
+                </asp:LinkButton>
+
+                <asp:LinkButton ID="lnkCBRequestReport" runat="server" Text="Request Report" Style="text-decoration: none;" CssClass="ClsLnkBtnLoginAs" OnClick="lnkCBRequestReport_Click1">
+                    <i class="icon fa-bar-chart " style="text-decoration:none !important"></i> Reports
+                </asp:LinkButton>
+            </div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="copyright">
+                &copy; Suzlon Energy Limited
+                <asp:Label ID="lblFY" runat="server"></asp:Label>
+            </div>
+        </footer>
+    </form>
+    <!-- Scripts -->
+
+
+
+
+    <script src="scriptTime/bootstrap.js"></script>
+    <script src="scriptTime/bootstrap-datepicker.js"></script>
+    <script src="scriptTime/bootstrap-timepicker.js"></script>
+
+
+    <script src="Scripts/jquery-ui.js"></script>
+    <script src="Scripts/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/skel.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+
+
+
+</body>
+</html>
+

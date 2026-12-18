@@ -1,0 +1,133 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@using System.Configuration;
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+<aside id="sidebar" class="col-xs-12 col-md-3">
+    <!-- Widget of the page -->
+    <section class="widget profile-widget version-ii hidden-sm hidden-xs wow fadeInUp" data-wow-delay="0.4s">
+        <div class="profile-pic">
+            <a href="~/CEOQuesSugg.aspx" target="_blank">
+                <img src="~/All_EDZ_Images/CEO/JPC-150X1301.jpg" alt="John Aston">
+            </a>
+        </div>
+        <h3>
+            <a href="~/CEOQuesSugg.aspx" target="_blank">CEO Connect</a>
+        </h3>
+    </section>
+
+    <section class="widget profile-widget version-ii hidden-sm hidden-xs wow fadeInUp" data-wow-delay="0.4s">
+        <div class="profile-pic">
+            <a href="javascript:CHROConnect()">
+                <img src="~/Images/CHRO-connect-image.jpg" alt="John Aston" />
+            </a>
+        </div>
+        <h3> <a href="javascript:CHROConnect()">CHRO Connect</a></h3>
+    </section>
+
+    <div class="widget widget_categories version-ii wow fadeInUp" data-wow-delay="0.4s" style="margin-top:34px;">
+        <header class="widget-head">
+            <h3>Quick Links</h3>
+        </header>
+        <ul>
+            <li><a href="javascript:POAAL()">POA/AL</a></li>
+            <li><a href="@Url.Action("Spectrum","Home")">Spectrum</a></li>
+            <li><a href="javascript:ddPost()">Donation Drive</a></li>
+            <li><a href="javascript:SuzSehatPost()">Suz Sehat</a></li>
+            <li><a href="https://support.suzlon.com/" target="_blank">User Helpdesk</a></li>
+            <li><a href="javascript:TmsPost()">Travel Management System</a></li>
+            <li><a href="javascript:javascript:digitalsignature()">Digital Signature</a></li>
+            <li><a href="javascript:Vendorinvoice()">IT Indent</a></li>
+
+            @*<li><a href="javascript:ExpenseReimbursement()">Expense Reimbursement</a></li>
+                <li><a href="~/Form16Request.aspx" target="_blank">Form-16</a></li>
+                <li><a href="javascript:Vendorinvoice()">Vendor Invoice</a></li>
+            *@
+
+            @*<li><a href="~/TimesheetEPunch.aspx" target="_blank">Timesheet Management System</a></li>*@
+
+
+        </ul>
+    </div>
+    <!-- Widget of the page end -->
+</aside>
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+
+    function TmsPost() {
+        //window.open("https://uat-ext.suzlon.com/GLOBALTMS/Login.aspx?isOut=" + btoa(session.DomainID), '_blank').focus();
+        window.open("@ConfigurationManager.AppSettings["TMS_Url"].ToString()" + btoa(session.DomainID), '_blank').focus();
+        // window.open("https://globaltms.suzlon.com//Login.aspx?isOut=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function ExpenseReimbursement() {
+       // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+        window.open("@ConfigurationManager.AppSettings["Expense_Reimbursement_Url"].ToString()" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+        //  window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+    }
+
+    function Vendorinvoice() {
+       // window.open("http://selpunbpm:50002/Account/Login?returnUrl=" + btoa(session.DomainID), '_blank').focus();
+        window.open("@ConfigurationManager.AppSettings["Vendor_Invoice_Url"].ToString()" + btoa(session.DomainID), '_blank').focus();
+        //window.open("http://vi.suzlon.com/Account/Login?returnUrl=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+     function CEOConnect() {
+       // window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+        window.open("@ConfigurationManager.AppSettings["CEOConnect_Url"].ToString()", '_blank').focus();
+    }
+	
+	  function POAAL() {
+       // window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+        window.open("https://ses.suzlon.com/POAAL/Login?DomainId=" +session.DomainID, '_blank').focus();
+    }
+
+     function SuzSehatPost() {
+        window.open("@ConfigurationManager.AppSettings["SuzSehar_Url"].ToString()" + session.DomainID, '_blank').focus();
+       // window.open("https://apps.suzlon.com/ohm/auth/index?DomainId=" + btoa(session.DomainID),'_blank').focus();
+    }
+
+
+    //function CHROConnect() {
+       // window.open("https://uat-int.suzlon.com/CHRO/?DomainId=" + session.DomainID, '_blank').focus();
+     //   window.open("@ConfigurationManager.AppSettings["CHROConnect_Url"].ToString()" +"?DomainId=" + session.DomainID, '_blank').focus();
+        //$.ajax({
+        //    url: "",
+        //    data: { DomainId: session.DomainID },
+        //    type: "post",
+        //    success: function (data) {
+        //        window.location = data;
+        //    }
+        //});
+  //  }
+	
+	function CHROConnect() {
+			    $.ajax({
+					url: "https://ses.suzlon.com/CHROConnect",
+					data: { DomainId: session.DomainID },
+					type: "post",
+					success: function (data) {
+						window.location = data;
+					}
+				});
+			}
+
+  function ddPost() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+         $.ajax({
+            url:"@EnumCls.SelfServiceUrl.Donation_Drive_Url",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+	function digitalsignature() {
+        window.open("https://suzlondigital.truecopy.in/", '_blank').focus();
+    }
+</script>

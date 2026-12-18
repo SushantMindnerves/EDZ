@@ -1,0 +1,190 @@
+﻿/* Move down content because we have a fixed navbar that is 50px tall */
+body {
+    /*padding-top: 50px;
+    padding-bottom: 20px;*/
+
+}
+
+/* Wrapping element */
+/* Set some basic padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set widths on the form inputs since otherwise they're 100% wide */
+/*input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="select"] {
+    max-width: 280px;
+}*/
+.top-buffer { margin-top:20px; }
+.bottom-buffer { margin-bottom:20px; }
+/* Responsive: Portrait tablets and up */
+@media screen and (min-width: 768px) {
+    .jumbotron {
+        margin-top: 20px;
+    }
+    .body-content {
+        padding: 0;
+    }
+}
+.Loginbody {
+    background: url("images/S1.jpg");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+    background-size: cover;    
+}
+
+.textboxwidth {
+    width:100px;
+}
+.rowstyle {   
+    background-color:#578EAD;    
+    border-radius: 6px;
+    margin-left:0px;
+    margin-right:0px;
+    text-align:left;
+    padding-top:10px;   
+    margin-bottom:10px;
+          
+}
+
+.form-control-height {
+    height:25px;
+    padding: 3px 12px;
+}
+.radiolabel {
+    margin-left:5px;
+}
+
+li {
+    /*list-style:none;*/
+}
+.jumbotronpage {
+  padding-top: 5px;
+  margin-top:5px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 100;
+  line-height: 1;
+  color: inherit;
+  background-color: #eeeeee;
+  
+}
+
+.jumbotronpage h1 {  
+  color: inherit;
+  text-align:center;
+  
+}
+.jumbotronpage h4 {  
+  color: inherit;
+  text-align:center;
+}
+
+.jumbotronpage p {
+  line-height: 1.4;
+}
+.panel-heading {
+  padding: 0px 0px;
+  border-bottom: 1px solid transparent;
+  border-top-right-radius: 3px;
+  border-top-left-radius: 3px;
+  height:20px;
+  background-color: #428bca;
+}
+.panel-body {
+  padding: 5px 5px 10px 5px;
+}
+.reportpage { 
+  margin-top:40px; 
+}
+@media screen and (min-width: 768px) {
+  .jumbotron {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .container .jumbotron {
+    padding-right: 60px;
+    padding-left: 60px;
+  }
+  .jumbotron h1 {
+    font-size: 63px;
+  }
+}
+.textstyle {
+    width:80px;
+    /*background-color: #428BCA;*/
+    background-color: #793d70;
+    text-align:center;
+    color:#fff;
+}
+.wrap {
+    margin:0;
+background-color: #FFCC99;
+border: 1px solid #DDD;
+margin-bottom:5px;
+}
+.readonly
+{
+  /*background-color: #eee;*/
+  opacity: 1;
+  cursor: not-allowed;
+}
+ .messagealert {
+            width: 30%;
+            /*position: fixed;*/
+             top:50%;
+            z-index: 100000;
+            padding: 0;
+            font-size: 15px;            
+        }
+.paneloverflow {
+    overflow-y:auto;
+}
+.table thead > tr > th,
+.table tbody > tr > th,
+.table tfoot > tr > th,
+.table thead > tr > td,
+.table tbody > tr > td,
+.table tfoot > tr > td {
+  padding-top: 1px;
+  padding-bottom:1px;
+ 
+}
+.panel {
+  margin-bottom: 10px; 
+}
+.panel-body {
+  padding-bottom: 5px;
+}
+.btnradio{
+    height:12px;
+
+}
+
+
+/*.bg {
+	 /*The image used*/ 
+background-image: url('images/loginpage.jpg')
+ /*Full height*/ 
+height:100%;
+ /*Center and scale the image nicely*/ ;
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+}*/

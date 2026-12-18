@@ -1,0 +1,54 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@model CEOQues
+@{
+    ViewBag.Title = "SubmitQues";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+<br />
+<div style="display:flex;justify-content:flex-end;margin-right:20px;">
+    <a href="@Url.Action("Index","CEOConnect")" class="btn " style="background:navy ;color:white"><i class="fa fa-arrow-left"></i> Back</a>
+</div>
+<br />
+<style>
+    .border {
+        border: solid 1px black;
+        border-right: none;
+    }
+</style>
+<div style="margin-right:10px;">
+    <div class="card page-card marginbottom">
+        <div class="card-header">
+            <span class="heading">CEO Connect</span>
+        </div>
+        <div class="Card-body">
+            <br />
+            @*@if (ViewBag.pnlData)
+                {*@
+            @using (Html.BeginForm("Index", "CEOConnect", FormMethod.Post, new { role = "form", @id = "form" }))
+            {
+               
+                <div id="Thanks" Width="100%">
+                    <table style="width:100%; border:0px;">
+                        <tr>
+                            <td style="text-align: center; height: 300px;padding:1%;">
+                                <img src="~/All_EDZ_Images/thnku.jpg" />
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="text-align: center;padding:2%;">
+                                <button id="btnClose" type="submit" class="btn btn-right btn-success"><i class="fa fa-paper-plane"></i> Close</button>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+
+</script>

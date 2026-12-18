@@ -1,0 +1,181 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@model CEOQues
+@{
+    ViewBag.Title = "SubmitQues";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+<div class="header-without-menu">
+    <a href="@Url.Action("Index", "CEOConnect")" class="btn btn-sm card-right-btn" style="background-color:#003b72 !important; color:white;"><i class="fa fa-arrow-left"></i> Back</a>
+    <div style=" display: flex;justify-content: center;">
+        <span style="color:#003b72 !important; align-content:center">CEO Connect</span>
+    </div>
+</div>
+
+<style>
+   
+    .table td {
+        border-top: none;
+    }
+
+    .table td, .table th {
+        padding: 10px 0px 10px 0px !important;
+    }
+</style>
+<div style="margin-right:10px;">
+    <div class="card page-card marginbottom">
+        <div class="card-header" style="background-color:#003b72 !important;">
+            <span class="heading">CEO Connect</span>
+        </div>
+        <div class="Card-body">
+            <br />
+            @*@if (ViewBag.pnlData)
+                {*@
+            @using (Html.BeginForm("Thank", "CEOConnect", FormMethod.Post, new { role = "form", @id = "form" }))
+            {
+                <div id="Data">
+
+                    <div class="row ">
+                        <div class="col-md-1"></div>
+                        <div class="col-sm-1">   Identity </div>
+
+                        <div class="col-md-9">
+                            <table class="table" style="font-size:15px;">
+                                <tbody>
+                                    <tr>
+                                        <td style="border:solid 1px black; border-right:none;">
+                                            &nbsp;&nbsp; Disclose &nbsp;&nbsp;&nbsp;
+                                            @Html.RadioButton("Identity", "Disclose", new { @checked = "true", @id = "Disclose" })
+                                        </td>
+                                        <td style="border:solid 1px black;border-left:none;">
+                                            Anonymous &nbsp;&nbsp;&nbsp;
+                                            @Html.RadioButton("Identity", "Anonymous", new { @id = "Anonymous" })
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-1"></div>
+                        <div class="col-sm-1">   Category </div>
+
+                        <div class="col-md-9">
+                            <table class="table" style="font-size:15px;">
+                                <tbody>
+                                    <tr>
+                                        <td style="border:solid 1px black; border-right:none;">
+                                            &nbsp;&nbsp;Idea &nbsp;&nbsp;&nbsp;
+                                            @Html.RadioButton("Category", "Idea", new { @checked = "true" })
+                                        </td>
+                                        <td style="border:solid 1px black; border-right:none; border-left:none;">
+                                            Suggestion &nbsp;&nbsp;&nbsp;
+                                            @Html.RadioButton("Category", "Suggestion")
+                                        </td>
+                                        <td style="border:solid 1px black; border-left:none; border-right:none;">
+                                            Anonymous &nbsp;&nbsp;&nbsp;
+                                            @Html.RadioButton("Category", "Complaint")
+                                        </td>
+                                        <td style="border:solid 1px black; border-left:none;">
+                                            Anonymous &nbsp;&nbsp;&nbsp;
+                                            @Html.RadioButton("Category", "Other")
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-1"></div>
+                        <div class="col-sm-1">   Subject <label class="MandatoryAsterick">*</label> </div>
+
+                        <div class="col-md-9">
+                            <table class="table" style="font-size:15px">
+                                <tbody>
+                                    <tr>
+                                        <td>@Html.TextBoxFor(m => m.Subject, new { @class = "form-control", @style = "resize:none; border:solid 1px black" })</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-1"></div>
+                        <div class="col-sm-1">   Message <label class="MandatoryAsterick">*</label> </div>
+
+                        <div class="col-md-9">
+                            <table class="table" style="font-size:15px">
+                                <tbody>
+                                    <tr>
+                                        @*<td><textarea class="form-control" cols="40" maxlength="500" rows="5" style="resize:none; border:solid 1px black" spellcheck="false"></textarea></td>*@
+                                        <td>@Html.TextAreaFor(m => m.Message, new { @class = "form-control", cols = "40", maxlength = "500", rows = "5", @style = "resize:none; border:solid 1px black", @spellcheck = "false" })</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-1"></div>
+                        <div class="col-md-11">
+                            @*You are sending this message as <Label ID="lblName">@_userInfo.Name</Label><br />*@
+                            <label id="lblmsg">If this is incorrect, please log off and login with your credentials.</label>
+                        </div>
+                    </div><br />
+                    <div class="row">
+                        <div class="col-md-10"></div>
+
+                        <div class="form-group text-right">
+                            <button id="btnSubmit" type="submit" class="btn btn-right btn-success"><i class="fa fa-paper-plane"></i> Send</button>
+                            <a href="javascript:void(0)" id="btnCancel" class="btn btn-info"><i class="fa fa-undo"></i> Reset</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            }
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+    var usr = @Html.Raw(Json.Encode(_userInfo));
+    $("#btnCancel").click(function () {
+        $("#Subject").val("");
+        $("#Message").val("");
+    });
+
+
+    $("#Anonymous").click(function () {
+        var value = $("#Anonymous:checked").val();
+        changeuser(value);
+    });
+
+    function changeuser(value){
+        if (value == "Anonymous") {
+            $("#lblName").text('Anonymous');
+            $("#lblmsg").css("display", "none");
+        } else {
+            $("#lblName").text(usr["Name"]);
+            $("#lblmsg").css("display", "block");
+        }
+    }
+
+    $("#Disclose").click(function () {
+        var value = $("#Disclose:checked").val();
+        changeuser(value);
+    });
+
+    $("#form").submit(function (e) {
+        debugger;
+        if ($("#Subject").val() == "") {
+            toastr.warning("Subject is required", "EmployeeProfile");
+            return false;
+        }
+
+        if ($("#Message").val() == "") {
+            toastr.warning("Message is required", "EmployeeProfile");
+            return false;
+        }
+    });
+</script>

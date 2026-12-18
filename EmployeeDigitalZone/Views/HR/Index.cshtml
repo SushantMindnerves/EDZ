@@ -1,0 +1,192 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using System.Configuration;
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+@if (DateTime.Now.Day > 20)
+{
+    <marquee width="100%" direction="left" style="color:orangered; font-size:14pt">
+        <b><u style="color: orangered;">Note:</u></b> VPF and Superannuation portal will be open only for first 20 days of the month(i.e. 1st to 20th).
+    </marquee>
+}
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:NDCPost()"><img alt="image description" src="~/SelfServiceImage/No Dues Certificate.jpg"></a>
+                </div>
+                <time><a href="javascript:NDCPost()"> No Dues Certificate (NDC)</a></time>
+                <h2><a href="javascript:NDCPost()" class="ellipsis_2_line">Employee relieving workflow</a></h2>
+            </div>
+        </div>*@
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:IJPPost()"><img alt="image description" src="~/SelfServiceImage/Internal Job Posting.jpg"></a>
+                </div>
+                <time><a href="javascript:IJPPost()"> Internal Job Posting </a></time>
+                <h2><a href="javascript:IJPPost()" class="ellipsis_2_line">Applying the internal vacancies posted in the IJP portal</a></h2>
+            </div>
+        </div>
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:EmployeeConfirmation()"><img alt="image description" src="~/SelfServiceImage/Employee Confirmation.jpg"></a>
+                </div>
+                <time><a href="javascript:EmployeeConfirmation()">Employee Confirmation</a></time>
+                <h2><a href="javascript:EmployeeConfirmation()" class="ellipsis_2_line"> Suzlon Employee Confirmation</a></h2>
+            </div>
+        </div>*@
+
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/TimesheetEPunch.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Timesheet Management Systeam.jpg"></a>
+                </div>
+                <time><a href="~/TimesheetEPunch.aspx" target="_blank">Timesheet Management System</a></time>
+                <h2><a href="~/TimesheetEPunch.aspx" target="_blank" class="ellipsis_2_line">Working from home facility</a></h2>
+            </div>
+        </div>*@
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:FacilityIndentPost()"><img alt="image description" src="~/SelfServiceImage/Facility Indent Form.jpg"></a>
+                </div>
+                <time><a href="javascript:FacilityIndentPost()">Facility Indent Form </a></time>
+                <h2><a href="javascript:FacilityIndentPost()" class="ellipsis_2_line">HR raises requests to offer new employees amenities like Lync, VPN, Desk phones, etc.</a></h2>
+            </div>
+        </div>
+        @*<div class="post-block single-post-block" id="VPFPost">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/VPFDeclaration.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/VPF.jpg"></a>
+                </div>
+                <time><a href="~/VPFDeclaration.aspx" target="_blank">VPF & Superannuation </a></time>
+                <h2><a href="~/VPFDeclaration.aspx" target="_blank" class="ellipsis_2_line">Option the VPF through SES portal</a></h2>
+            </div>
+        </div>*@
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:OHMPost()"><img alt="image description" src="~/SelfServiceImage/Occupational Health management.jpg"></a>
+                </div>
+                <time><a href="javascript:OHMPost()">Occupational Health Mgnt.</a></time>
+                <h2><a href="javascript:OHMPost()" class="ellipsis_2_line">Employee joining medical reports verification</a></h2>
+            </div>
+        </div>
+
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/RHDetail.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Salary Reimbursement.jpg"></a>
+                </div>
+                <time><a href="~/RHDetail.aspx" target="_blank">Salary Declaration</a></time>
+                <h2><a href="~/RHDetail.aspx" target="_blank" class="ellipsis_2_line">Declaration of Fuel, Telephone or LTA, etc.</a></h2>
+            </div>
+        </div>*@
+		<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SSAMS()"><img alt="image description" src="~/SelfServiceImage/SSAMS.jpg"></a>
+                </div>
+                <time><a href="javascript:SSAMS()">SSAMS </a></time>
+                <h2><a href="javascript:SSAMS()" class="ellipsis_2_line">Site Attendance Portal </a></h2>
+            </div>
+        </div>
+		<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:DBDataCollectionPost()"><img alt="image description" src="~/SelfServiceImage/Employee Confirmation.jpg"></a>
+                </div>
+                <time><a href="javascript:DBDataCollectionPost()">Data DB Collection </a></time>
+                <h2><a href="javascript:DBDataCollectionPost()" class="ellipsis_2_line"> Data DB Collection </a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));    
+
+    function IJPPost() {
+        $.ajax({
+            url: "https://ses.suzlon.com/IJP",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+   function SSAMS() {
+        $.ajax({
+            url: "https://ses.suzlon.com/SSAMS",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+  
+     function NDCPost() {
+        $.ajax({
+            url: "https://ses.suzlon.com/NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function FacilityIndentPost() {
+       // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+        window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+
+    }
+
+    function EmployeeConfirmation() {
+        //window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+          window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+
+    }
+    function OHMPost() {
+        //window.open("https://uat-int.suzlon.com/ohm/auth/index?DomainId=" + btoa(session.DomainID), '_blank').focus();
+        window.open(" https://apps.suzlon.com/OHM" ,'_blank').focus();
+		
+		//window.open("@ConfigurationManager.AppSettings["OHM_Url"].ToString()" + btoa(session.DomainID), '_blank').focus();
+    }
+	function DBDataCollectionPost() {
+      
+       window.open("https://ses.suzlon.com/LATLONG/Auth?DomainId=" + (session.DomainID),'_blank').focus();
+    }
+	
+	
+	 $(document).ready(function () {
+
+        var date = new Date();
+        var day = date.getDate();
+        if (day > 20) {
+            $("#VPFPost").hide();
+        }
+        else {
+            $("#VPFPost").show();
+        }
+    });
+
+    
+</script>

@@ -1,0 +1,209 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+	
+		<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:bopdmsPost()"><img alt="image description" src="~/BusinessImages/C2C/PEDMS.jpg"></a>
+                </div>
+                <time><a href="javascript:bopdmsPost()">BOPDMS</a></time>
+                <h2><a href="javascript:bopdmsPost()" class="ellipsis_2_line">BOPDMS</a></h2>
+            </div>
+        </div>
+	
+		<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:crmibPost()"><img alt="image description" src="~/BusinessImages/C2C/crmib.jpg"></a>
+                </div>
+                <time><a href="javascript:crmibPost()">CRMIB</a></time>
+                <h2><a href="javascript:crmibPost()" class="ellipsis_2_line">Customer Relationship Management India Business</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:pedmsPost()"><img alt="image description" src="~/BusinessImages/C2C/PEDMS.jpg"></a>
+                </div>
+                <time><a href="javascript:pedmsPost()">PeDMS</a></time>
+                <h2><a href="javascript:pedmsPost()" class="ellipsis_2_line">Power evacuation Document Management System.</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:CatsPost()"><img alt="image description" src="~/BusinessImages/C2C/CATS.jpg"></a>
+                </div>
+                <time><a href="javascript:CatsPost()">CATS</a></time>
+                <h2><a href="javascript:CatsPost()" class="ellipsis_2_line">Crane Management Administartion & Timesheet</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:LimbsPost()"><img alt="image description" src="~/BusinessImages/C2C/LIMBS.jpg"></a>
+                </div>
+                <time><a href="javascript:LimbsPost()">LIMBS </a></time>
+                <h2><a href="javascript:LimbsPost()" class="ellipsis_2_line">LIMBS Management Logistics Integrated System </a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:LandDMS()"><img alt="image description" src="~/BusinessImages/C2C/Lands DMS.jpg"></a>
+                </div>
+                <time><a href="javascript:LandDMS()">Land DMS</a></time>
+                <h2><a href="javascript:LandDMS()" class="ellipsis_2_line">LAND Management Document Management System</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:SVTPost()"><img alt="image description" src="~/BusinessImages/C2C/C2C Online Training.jpg"></a>
+                </div>
+                <time><a href="javascript:SVTPost()">C2C Online Training </a></time>
+                <h2><a href="javascript:SVTPost()" class="ellipsis_2_line">Online Training Management System </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:WRDPost()"><img alt="image description" src="~/BusinessImages/C2C/WRD.jpg"></a>
+                </div>
+                <time><a href="javascript:WRDPost()">WRD </a></time>
+                <h2><a href="javascript:WRDPost()" class="ellipsis_2_line">WRD Platform Request Fulfillment.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:HotoPost()"><img alt="image description" src="~/BusinessImages/C2C/Hand Over Take Over (HOTO).jpg"></a>
+                </div>
+                <time><a href="javascript:HotoPost()">PROMIS</a></time>
+                <h2 style="padding-top: 14px;"><a href="javascript:HotoPost()" class="ellipsis_2_line">Hand over Take over since DOC to COD</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ibhsePost()"><img alt="image description" src="~/BusinessImages/OMS/India Bussiness Health Safety Environment (IBHSE).jpg"></a>
+                </div>
+                <time><a href="javascript:ibhsePost()">India Business Health Safety Enviroment (IBHSE) </a></time>
+                <h2><a href="javascript:ibhsePost()" class="ellipsis_2_line">Maintains the records for HSE department related to incidents - health and safety.</a></h2>
+            </div>
+        </div>
+			
+    </section>
+
+</article>
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+	var CurUsr1 = btoa(session.DomainID);
+    var Curubhushanser =@_userInfo.DomainID
+
+    function pedmsPost() {
+  var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://ses.suzlon.com/PEDMS",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+        
+    }
+
+	function crmibPost(){
+		window.open("https://ses.suzlon.com/CRMIB/Login?DomainId=" + session.DomainID, '_blank').focus();
+	}
+	
+ 
+ function bopdmsPost(){
+		window.open("https://ses.suzlon.com/BOPDMS/", '_blank').focus();
+	}
+
+
+    function CatsPost() {
+	 window.open("https://limbs.suzlon.com/CATSLIMBS/Login?usr=" + CurUsr1, '_blank').focus();
+    //    window.open("https://limbs.suzlon.com/CATSLIMBS", '_blank').focus();
+    }
+    function HotoPost() {
+        window.open("https://mob.suzlon.com/hoto_fe/#/", '_blank').focus();
+    }
+
+    function LimbsPost() {
+	 window.open("https://limbs.suzlon.com/CATSLIMBS/Login?usr=" + CurUsr1, '_blank').focus();
+       // window.open("https://limbs.suzlon.com/LOGISTICS/", '_blank').focus();
+    }
+    function LandDMS() {
+	window.open("http://app.suzlon.com/landdms/Login?usr=" + CurUsr1, '_blank').focus();
+       // window.open("http://app.suzlon.com/landdms" , '_blank').focus();
+    }
+
+    function SVTPost() {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+             url: "https://ses.suzlon.com/SVT",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function WRDPost() {
+    
+        $.ajax({
+            //url: "https://ses.suzlon.com/WRD",
+            url: "https://ses.suzlon.com/WRD",
+            data: { DomainId: session.DomainID  },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function CEOConnect() {
+        window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+    }
+	function ibhsePost() {
+       window.open("https://ibhse.suzlon.com/?" + btoa(session.DomainID), '_blank').focus();
+       //window.open("https://uat-ext.suzlon.com/ibhse/?" + btoa(session.DomainID), '_blank').focus();
+    }
+	
+    function CHROConnect() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "https://ses.suzlon.com/CHROConnect/",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+</script>

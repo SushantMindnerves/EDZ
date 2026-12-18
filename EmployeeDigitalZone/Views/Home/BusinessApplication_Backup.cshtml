@@ -1,0 +1,213 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+                    <article id="content" class="col-xs-12 col-md-9">
+                        <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+						   <div class="post-block single-post-block">
+								<div class="post-holder">
+									<div class="img-holder">
+										<a href="@Url.Action("Index", "OMS")" target="_blank"><img alt="image description" src="~/BusinessImages/OMS Application.jpg"></a>
+									</div>
+									<time><a href="@Url.Action("Index", "OMS")" target="_blank">OMS  </a></time>
+									<h2><a href="@Url.Action("Index", "OMS")" target="_blank" class="ellipsis_2_line">Wind Turbine operational related applications</a></h2>
+								</div>
+							</div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="@Url.Action("Index", "SCM")"><img alt="image description" src="~/SelfServiceImage/SCM Application.jpg"></a>
+                                    </div>
+                                    <time><a href="@Url.Action("Index", "SCM")">SCM  </a></time>
+                                    <h2><a href="@Url.Action("Index", "SCM")" class="ellipsis_2_line">Supply Chain Management related workflow</a></h2>
+                                </div>
+                            </div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="@Url.Action("Index", "C2C")"><img alt="image description" src="~/BusinessImages/C2C Application.jpg"></a>
+                                    </div>
+                                    <time><a href="@Url.Action("Index", "C2C")">C2C  </a></time>
+                                    <h2><a href="@Url.Action("Index", "C2C")" class="ellipsis_2_line">Making the difference C2C  Successful Solutions –Superior Services With Proven Results</a></h2>
+                                </div>
+                            </div>
+
+
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="@Url.Action("Index", "Finance")"><img alt="image description" src="~/BusinessImages/Finance Application.jpg"></a>
+                                    </div>
+                                    <time><a href="@Url.Action("Index", "Finance")"> Finance  </a></time>
+                                    <h2><a href="@Url.Action("Index", "Finance")" class="ellipsis_2_line">Managing finances workflows, like vendor invoices and reimbursements, etc.</a></h2>
+                                </div>
+                            </div>
+                            @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@Url.Action("Index", "Quality")"><img alt="image description" src="~/BusinessImages/Quality Application.jpg"></a>
+                </div>
+                <time><a href="@Url.Action("Index", "Quality")">Quality  </a></time>
+            </div>
+        </div>*@
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="@Url.Action("Index", "TGGroup")"><img alt="image description" src="~/BusinessImages/TG Group Application.jpg"></a>
+                                    </div>
+                                    <time><a href="@Url.Action("Index", "TGGroup")">Technology Group </a></time>
+                                    <h2><a href="@Url.Action("Index", "TGGroup")" class="ellipsis_2_line">Turbine design change initiation, service desk, etc portals.</a></h2>
+                                </div>
+                            </div>
+
+<div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="@Url.Action("Index", "HR")"><img alt="image description" src="~/SelfServiceImage/HR.jpg"></a>
+                                    </div>
+                                    <time><a href="@Url.Action("Index", "HR")">Human Resource </a></time>
+                                    <h2><a href="@Url.Action("Index", "HR")" class="ellipsis_2_line">Human resource related application.</a></h2>
+                                </div>
+                            </div>
+
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="@Url.Action("Index", "CorporateCommunication")"><img alt="image description" src="~/BusinessImages/Corporate Communication Application.jpg"></a>
+                                    </div>
+                                    <time><a href="@Url.Action("Index", "CorporateCommunication")">Corporate Communications  </a></time>
+                                    <h2><a href="@Url.Action("Index", "CorporateCommunication")" class="ellipsis_2_line">Corporate communications related portals</a></h2>
+                                </div>
+                            </div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:digitalsignature()"><img alt="image description" src="~/BusinessImages/Digital Signature.jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:digitalsignature()">Digital Signature </a></time>
+                                    <h2><a href="javascript:digitalsignature()" class="ellipsis_2_line">A solution for electronic signatures on various documents.</a></h2>
+                                </div>
+                            </div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:MAAuditpost()"><img alt="image description" src="~/BusinessImages/OMS/MA Audit.jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:MAAuditpost()">Management Audit</a></time>
+                                    <h2><a href="javascript:MAAuditpost()" class="ellipsis_2_line">Online automated workflow for Management Assurance team.</a></h2>
+                                </div>
+                            </div>
+                            <div class="post-block single-post-block">
+                                <div class="post-holder">
+                                    <div class="img-holder">
+                                        <a href="javascript:FacilityIndentPost()"><img alt="image description" src="~/SelfServiceImage/Price Change Process.jpg"></a>
+                                    </div>
+                                    <time><a href="javascript:FacilityIndentPost()">Price Change Processs</a></time>
+                                    <h2><a href="javascript:FacilityIndentPost()" class="ellipsis_2_line">Material price change workflow. </a></h2>
+                                </div>
+                            </div>
+							
+							<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:AuditUPSI()"><img alt="image description" src="~/BusinessImages/OMS/MA Audit.jpg"></a>
+                </div>
+                <time><a href="javascript:AuditUPSI()">UPSI Audit</a></time>
+                <h2><a href="javascript:AuditUPSI()" class="ellipsis_2_line">Upload excel data for Audit.</a></h2>
+            </div>
+        </div>
+                          
+						  
+						  
+		<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@Url.Action("Index", "Admin")"><img alt="image description" src="~/BusinessImages/Admin/Admin.jpg"></a>
+                </div>
+                <time><a href="@Url.Action("Index", "Admin")">Administration</a></time>
+                <h2><a href="@Url.Action("Index", "Admin")" class="ellipsis_2_line">Ensuring adept administration of corporate duties to maximize operational efficiency.</a></h2>
+            </div>
+        </div>
+
+
+                            @*<div class="post-block single-post-block">
+            <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+                <time><a href="javascript:MailerTemplate()">Mailer Template</a></time>
+            </div>
+        </div>*@
+                            @*<div class="post-block single-post-block">
+        <div class="post-holder" style="background-image: url('../../Content/images/sample_post_bg.jpg');">
+            <time><a href="@Url.Action("Index", "CorporateHelpdek")">Corporate Communication Helpdesk</a></time>*@
+                            @*<h2><a href="#" class="ellipsis_2_line">Job Opening made available to the employee,who boost their carrier aspiration within the organization.</a></h2>*@
+                            @*</div>
+        </div>*@
+                        </section>
+                    </article>
+
+                   
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+    var Curuser = '@_userInfo.DomainID';
+
+       
+        function MailerTemplate() {
+            var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+            $.ajax({
+                url: "https://uat-int.suzlon.com/ses/MailerTemplate",
+                data: { DomainId: session.DomainID },
+                type: "post",
+                success: function (data) {
+                    window.location = data;
+                }
+            });
+        }
+        
+    function MAAuditpost() {
+        //  window.open("https://apps.suzlon.com/maaudit", '_blank').focus();
+		window.open("https://apps.suzlon.com/maaudit/Default.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+        //window.open("https://uat-int.suzlon.com/maaudit/Default.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+    }
+	
+    function FacilityIndentPost() {
+        // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+         window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID), '_blank').focus();
+    }
+	
+   function windchimpsPost() {
+       var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+		window.open("https://ses.suzlon.com/Suzlonexp/?DomainId=" + session.DomainID, 'blank').focus();
+	}
+    function digitalsignature() {
+        window.open("https://suzlondigital.truecopy.in/", '_blank').focus();
+    }
+    function CEOConnect() {
+        window.open("https://ses.suzlon.com/CEODashboard.aspx", '_blank').focus();
+    }
+     function CHROConnect() {
+        $.ajax({
+            url: "https://uat-int.suzlon.com/ses/CHRO",
+            data: { DomainId: btoa(session.DomainID) },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+	
+	function AuditUPSI() {
+        window.open("https://ses.suzlon.com/UPSI/?domainId=" + btoa(session.DomainID), '_blank').focus();
+    }
+</script>

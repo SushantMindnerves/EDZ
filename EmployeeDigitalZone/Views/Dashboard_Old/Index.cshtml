@@ -1,0 +1,235 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+       
+        <div class="card-body">
+            <div class="row" style="border-bottom: 1px solid teal;">
+                <div class="col-md-6">
+                    <h5 class="header-text">Management Connect</h5>
+                    <asp:LinkButton runat="server" OnClick="Unnamed2_Click">
+
+                        <div id="CEOConnect" class="x22 col-sm-2">
+                            <img class="image fit" src="NewIcons/Project/Corp/CEOXConnect.jpg" />
+                        </div>
+                    </asp:LinkButton>
+                </div>
+
+                <div class="col-md-6" id="leftBorder" style="border-left: 1px solid teal;">
+                    <h5 class="header-text">Business Application</h5>
+                    <a href="OmsDashboard.aspx">
+                        <div id="omsdashboard" class="x22 col-sm-2">
+                            <img class="image fit" src="NewIcons/Department/oms.jpg" />
+                        </div>
+                    </a>
+                    <a href="C2CDashboard.aspx">
+                        <div id="c2cdashboard" class="x22 col-sm-2">
+                            <img class="image fit" src="NewIcons/Department/c2c.jpg" />
+                        </div>
+                    </a>
+                    <a href="QualityDashboard.aspx">
+                        <div id="qualitydashboard" class="x22 col-sm-2">
+                            <img class="image fit" src="NewIcons/Department/quality.jpg" />
+                        </div>
+                    </a>
+                    <a href="TechologyGroupDashboard.aspx">
+                        <div id="TechologyGroupDashboard" class="x22 col-sm-2">
+                            <img class="image fit" src="NewIcons/Department/TechnicalGroup.jpg" />
+                        </div>
+                    </a>
+                    <a href="FinanceDashboard.aspx">
+                        <div id="financedashboard" class="x22 col-sm-2 ">
+                            <img class="image fit" src="NewIcons/Department/finance.jpg" />
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <h5 class="header-text">Employee Self Services</h5>
+            <div class="row">
+
+                <a href="TimesheetEPunch.aspx" class="x22 col-sm-1">
+                    <div id="TimeSheetManagement">
+                        <img class="image fit" src="NewIcons/Project/HR/TimeSheetManagement.jpg" />
+                    </div>
+                </a>
+
+                <div id="TMS" class="x22 col-sm-1">
+                    <a href="javascript:TmsPost()">
+                        <img class="image fit" src="NewIcons/Project/Admin/TravelManagementSystem.jpg" />
+                    </a>
+                </div>
+                <a href="javascript:ddPost()" class="block2 x22 col-sm-1">
+                    <div id="DonationDrive">
+                        <img class="image fit" src="NewIcons/Project/HR/DonationDrive.jpg" />
+                    </div>
+                </a>
+                <a href="javascript:digitalsignature()" class="x22 col-sm-1">
+                    <div id="digitalsignature">
+                        <img class="image fit" src="NewIcons/Project/TG/Digital_Signature.jpg" />
+                    </div>
+                </a>
+                <a href="DigitalSign.aspx" class="x22 col-sm-1">
+                    <div id="digitalUserManual">
+                        <img class="image fit" src="NewIcons/Project/TG/DigitalSignature_UserManual.jpg" />
+                    </div>
+                </a>
+                <a href="javascript:avyktPost()" class="x22 col-sm-1">
+                    <div id="hrconnect">
+                        <img class="image fit" src="NewIcons/Project/HR/HRConnect.jpg" />
+                    </div>
+                </a>
+                <a href="javascript:IjpPost()" class="x22 col-sm-1">
+                    <div id="JobPosting">
+                        <img class="image fit" src="NewIcons/Project/HR/IJP.jpg" />
+                    </div>
+                </a>
+                <a href="@Url.Action("Index","Form16Request")" class="x22 col-sm-1">
+                    <div id="Form16">
+                        <img class="image fit" src="NewIcons/Project/HR/Form16.jpg" />
+                    </div>
+                </a>
+                <a href="CallList.aspx" class="x22 col-sm-1">
+                    <div id="calllist">
+                        <img class="image fit" src="Image/SuzlonHelpdeskIcon.jpg" />
+                    </div>
+                </a>
+                <a href="CorpCallList.aspx" class="x22 col-sm-1">
+                    <div id="corpcalllist">
+                        <img class="image fit" src="Image/CorpCommHelpdeskIcon.jpg" />
+                    </div>
+                </a>
+                <a href="javascript:NDCPost()" class="x22 col-sm-1">
+                    <div id="nodues">
+                        <img class="image fit" src="Image/NDC_21.jpg" />
+                    </div>
+                </a>
+                <div id="epms" class="x22 col-sm-1">
+                    <a href="javascript:EpmsPost()">
+                        <img class="image fit" src="NewIcons/Project/HR/epms.jpg" />
+                    </a>
+                </div>
+                <a href="@Url.Action("Index","VPFDeclaration")" class="x22 col-sm-1">
+                    <div id="VPF">
+                        <img class="image fit" src="NewIcons/Project/HR/VPF.jpg" />
+                    </div>
+                </a>
+
+                <div id="employeeSalaryR" class="x22 col-sm-1">
+                    <img class="image fit" src="NewIcons/Project/Finance/EmployeeSalaryRembustment.jpg" />
+                </div>
+
+                <div id="hritd" class="x22 col-sm-1">
+                    <a href="javascript:ITDPost()">
+                        <img class="image fit" src="NewIcons/Project/HR/itd.jpg" />
+                    </a>
+                </div>
+                <div id="FactSheet" class="x22 col-sm-1">
+                    <a href="javascript:csDoPost()">
+                        <img class="image fit" src="NewIcons/Project/Corp/Fact.jpg" />
+                    </a>
+                </div>
+                <div id="shipIt" class="x22 col-sm-1">
+                    <a href="javascript:SCMShipid()">
+                        <img class="image fit" src="NewIcons/Project/SCM/ShipId.jpg" />
+                    </a>
+                </div>
+                <div id="hrinflux" class="x22 col-sm-1">
+                    <a href="javascript:InfluxPost()">
+                        <img class="image fit" src="NewIcons/Project/HR/Influx.jpg" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    
+
+<script type="text/javascript">
+
+    function ddPost() {
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "./DonationDrive",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function IjpPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            //url: "http://localhost:58900/Auth/Index?DomainId=" + session.DomainID,
+            url: "./IJP",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function NDCPost() {
+        var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+        $.ajax({
+            url: "./NDC",
+            data: { DomainId: session.DomainID },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    function csDoPost() {
+          var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+        $.ajax({
+            url: "./cheatsheet",
+            data: { DomainId: CurUsr },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+    function avyktPost() {
+          var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+        $.ajax({
+            url: "./Abhivyakti",
+            data: { DomainId: CurUsr },
+            type: "post",
+            success: function (data) {
+                window.location = data;
+            }
+        });
+    }
+
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+
+    function TmsPost() {
+        //window.open("https://uat-ext.suzlon.com/GLOBALTMS/Login.aspx?usr=" + CurUsr, '_blank').focus();
+        //window.open("https://globaltms.suzlon.com" + CurUsr, '_blank').focus();
+        window.open("https://uat-ext.suzlon.com/GLOBALTMS/Login.aspx?isOut=" + CurUsr, '_blank').focus();
+
+    }
+    function digitalsignature() {
+        //window.open("https://DCM.suzlon.com/CharterPortal", '_blank').focus();
+        window.open("https://suzlon.truecopy.in/", '_blank').focus();
+    }
+    function ITDPost() {
+        window.open("https://uat-int.suzlon.com/ITD/Login.aspx?usr=" + CurUsr, '_blank').focus();
+        //window.open("https://itd.suzlon.com/", '_blank').focus();
+    }
+
+    function EpmsPost() {
+        window.open("https://uat-ext.suzlon.com/epmsindia/", '_blank').focus();
+        //window.open("https://pms.suzlon.com", '_blank').focus
+    }
+    function SCMShipid() {
+        //window.open("https://shipit.suzlon.com/" , '_blank').focus();
+        window.open("https://uat-ext.suzlon.com/SEZ_External/Login/Index", '_blank').focus();
+    }
+
+    function InfluxPost() {
+        window.open("https://uat-ext.suzlon.com/HRINFLUX/login", '_blank').focus();
+        //window.open("https://influx.suzlon.com/", '_blank').focus();
+    }
+</script>

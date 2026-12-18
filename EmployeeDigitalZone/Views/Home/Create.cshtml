@@ -1,0 +1,877 @@
+﻿@using System.Web.Optimization
+@using Mailer_Template.Models
+@model TemplateModel
+
+@{ UserInfo userInfo = (UserInfo)HttpContext.Current.Session["_TemplateUser"]; }
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .ck-editor__editable {
+        height: 500px !important;
+    }
+
+    .cke_chrome {
+        display: block;
+        border: 1px solid #d1d1d1;
+        padding: 0;
+    }
+</style>
+
+@*<script src="https://cdn.ckeditor.com/ckeditor5/33.0.0/classic/ckeditor.js"></script>*@
+<script src="https://cdn.ckeditor.com/4.20.0/full/ckeditor.js"></script>
+
+<script src="~/ckeditor/adapters/jquery.js"></script>
+
+
+<div style="margin-right:10px;margin-top:10px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="heading">  @Model.templateListModel.TemplateHeader  @Model.templateListModel.TemplateName</span>
+        </div>
+
+        @*@Request.QueryString["TemplateId"]*@
+        <div class="card-body">
+
+            @using (Html.BeginForm("Create_Template", "Home", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form", @id = "form" }))
+            {
+                var Template_Id = Request.QueryString["TemplateId"];
+                @Html.HiddenFor(m => m.DomainId)
+                @Html.HiddenFor(m => m.RequesterName)
+                @Html.HiddenFor(m => m.RequesterEmail)
+                @Html.HiddenFor(m => m.templateListModel.TemplateHeader)
+                if (Template_Id != "11" && Template_Id != "14")
+                {
+
+                    if (Template_Id == "17")
+                    {
+                        <div class="row">
+                            @Html.HiddenFor(m => m.Id)
+                            @Html.HiddenFor(m => m.TemplateId)
+
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    @Html.Label("Date")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.Date, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="form-group">
+                                    @Html.Label("Phase")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.Phase, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.Label("Heading ")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.Heading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                  
+                                  
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.Label("Sub-Heading ")<label></label>
+                                    @Html.TextAreaFor(m => m.SubHeading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.Label("Table_Header1 ")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.Tableheader1, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.Label("Table_Header2 ")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.Tableheader2, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.Label("SideImage_Content ")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.ImageSideContent, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.Label("Upload Image") <label class="MandatoryAsterick">*</label>
+                                    <input type="file" id="uploadImage" class="form-control-file" name="attachment" />
+                                </div>
+
+                                @if (@Model.Id > 0)
+                                {
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            @Html.Label("Attachment") <label></label>
+                                            @Html.TextBoxFor(m => m.UploadImage, new { @class = "form-control", @autocomplete = "off", @readonly = "true" })
+                                        </div>
+                                    </div>
+                                }
+                                <br />
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    @Html.Label("Label-After-Image")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.LabelAfterImage, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content1: ")<label class="MandatoryAsterick">*</label>
+                                    @Html.DropDownListFor(m => m.FooterContent1, new SelectList(ViewBag.FooterList, "FooterContentID", "Footercommunication"), "Select", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content2: ")<label class="MandatoryAsterick">*</label>
+                                    @Html.DropDownListFor(m => m.FooterContent2, new SelectList(ViewBag.FooterList_New, "FooterContentID2", "FooterList"), "Select", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            @if (@userInfo.RoleId > 0)
+                            {
+
+
+                                if (@Model.Id > 0)
+                                {
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                        @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control" })
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                        @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                    @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            }
+                        </div>
+                        @Html.HiddenFor(m => m.TableId);
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @Html.HiddenFor(m => m.walkhethonModelList)
+
+                                <table id="tblWalkthon" class="table" cellpadding="0" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:150px">EmpNameTable1</th>
+                                            <th style="width:150px">Prize1</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @*@foreach (var item in Model.walkhethonModelList)
+                                    {
+                                        <tr>
+                                            <td>@item.Name</td>
+                                            <td>@item.Prize</td>
+                                            <td><input type="button"  value="Remove" onclick="Remove(this)" /></td>
+                                        </tr>
+                                    }*@
+                                        @{
+                                            for (int i = 0; i < Model.walkhethonModelList.Count; i++)
+                                            {
+
+                                                <tr>
+                                                    <th>  @Html.TextBoxFor(model => model.walkhethonModelList[i].Name)</th>
+
+
+                                                    <th>  @Html.TextBoxFor(model => model.walkhethonModelList[i].Prize)</th>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td><input type="text" id="txtEmpName" /></td>
+                                            <td><input type="text" id="txtPrize" /></td>
+                                            <td><input type="button" id="btnAdd" value="Add" formaction='@Url.Action("AddData", "Home")' /></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+
+
+
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Html.HiddenFor(m => m.walkhethonModelList)
+
+                                <table id="tblWalkthon_Table2" class="table" cellpadding="0" cellspacing="0">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:150px">EmpNameTable2</th>
+                                            <th style="width:150px">Prize2</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @*@foreach (var item in Model.walkhethonModelList)
+                                    {
+                                        <tr>
+                                            <td>@item.Name</td>
+                                            <td>@item.Prize</td>
+                                            <td><input type="button"  value="Remove" onclick="Remove(this)" /></td>
+                                        </tr>
+                                    }*@
+                                        @*@{
+                                        for (int i = 0; i < Model.walkhethonModelList.Count; i++)
+                                        {
+
+                                            <tr>
+                                                <th>  @Html.TextBoxFor(model => model.walkhethonModelList[i].NameTable2)</th>
+
+
+                                                <th>  @Html.TextBoxFor(model => model.walkhethonModelList[i].PrizeTable2)</th>
+                                            </tr>
+                                        }
+                                    }*@
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td><input type="text" id="txtEmpName2" /></td>
+                                            <td><input type="text" id="txtPrize2" /></td>
+                                            <td><input type="button" id="btnAdded" value="Add" formaction='@Url.Action("AddData", "Home")' /></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+
+
+
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            @Html.HiddenFor(m => m.Id)
+                            @Html.HiddenFor(m => m.TemplateId)
+                            <div class="col-sm-8">
+                                <div style="font-size:13px;color:blue;">
+                                    <b>Note:-</b> There aren't limited options for the below editor to generate the mailer template, so please prepare the mailer in a Word document and paste it into the editor below.
+                                </div><br />
+                                @if (Template_Id == "12")
+                                {
+                                    @Html.Label("Body Content ") <label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.htmlContent, new { @rows = "100" })
+
+                                    <br />
+
+                                    @Html.Label("Button-Content ")<label></label>
+                                    @Html.TextAreaFor(m => m.ButtonContent, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+
+                                    @Html.Label("Body Content ") <label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.html_contentwindchimes, new { @rows = "100" })
+                                }
+                                else
+                                {
+                                    <div class="form-group">
+                                        @Html.Label("Body Content ") <label class="MandatoryAsterick">*</label>
+                                        @Html.TextAreaFor(m => m.html_content, new { @rows = "100" })
+                                    </div>
+                                }
+                            </div>
+                            @if (Template_Id == "15")
+                            {
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        @Html.Label("Upload Image") <label class="MandatoryAsterick">*</label>
+                                        <input type="file" id="uploadImage" class="form-control-file" name="attachment" />
+                                    </div>
+
+                                    @if (@Model.Id > 0)
+                                    {
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                @Html.Label("Attachment") <label></label>
+                                                @Html.TextBoxFor(m => m.UploadImage, new { @class = "form-control", @autocomplete = "off", @readonly = "true" })
+                                            </div>
+                                        </div>
+                                    }
+                                    <br />
+                                    <div class="form-group">
+                                        @Html.Label("Heading ")<label class="MandatoryAsterick">*</label>
+                                        @Html.TextBoxFor(m => m.Heading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                    </div>
+                                    <br />
+                                    <div class="form-group">
+                                        @Html.Label("Sub-Heading ")<label></label>
+                                        @Html.TextAreaFor(m => m.SubHeading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                    </div>
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content1: ")<label class="MandatoryAsterick">*</label>
+                                        @Html.DropDownListFor(m => m.FooterContent1, new SelectList(ViewBag.FooterList, "FooterContentID", "Footercommunication"), "Select", new { @class = "form-control" })
+
+                                    </div>
+                                    <br />
+                                    @*<div class="form-group">
+                                    @Html.Label("Footer_Content2")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.FooterContent2, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>*@
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content2: ")<label class="MandatoryAsterick">*</label>
+                                        @Html.DropDownListFor(m => m.FooterContent2, new SelectList(ViewBag.FooterList_New, "FooterContentID2", "FooterList"), "Select", new { @class = "form-control" })
+                                    </div>
+                                    <br />
+                                    @if (@userInfo.RoleId > 0)
+                                    {
+
+                                        if (@Model.Id > 0)
+                                        {
+                                            <div class="form-group">
+                                                <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                                @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control" })
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="form-group">
+                                                <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                                @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group">
+                                            <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                            @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                        </div>
+                                    }
+                                    <br />
+                                    @if (userInfo.RoleId > 0)
+                                    {
+                                        <div class="form-group">
+                                            @Html.Label("Remark")<label class="MandatoryAsterick">*</label>
+                                            @Html.TextAreaFor(m => m.Remark, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group">
+                                            @Html.Label("Remark")<label class="MandatoryAsterick">*</label>
+                                            @Html.TextAreaFor(m => m.Remark, new { @class = "form-control", @placeholder = "", @autocomplete = "off", @disabled = "disabled" })
+                                        </div>
+                                    }
+
+                                </div>
+                            }
+
+                            else
+                            {
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        @Html.Label("Heading ")<label class="MandatoryAsterick">*</label>
+                                        @Html.TextBoxFor(m => m.Heading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                    </div>
+                                    <br />
+                                    <div class="form-group">
+                                        @Html.Label("Sub-Heading ")<label></label>
+                                        @Html.TextAreaFor(m => m.SubHeading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                    </div>
+                                    <br />
+
+                                    @*<div class="form-group">
+                                    @Html.Label("Footer_Content1")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.FooterContent1, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>*@
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content1: ")<label class="MandatoryAsterick">*</label>
+                                        @Html.DropDownListFor(m => m.FooterContent1, new SelectList(ViewBag.FooterList, "FooterContentID", "Footercommunication"), "Select", new { @class = "form-control" })
+
+                                    </div>
+                                    <br />
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content2: ")<label class="MandatoryAsterick">*</label>
+                                        @Html.DropDownListFor(m => m.FooterContent2, new SelectList(ViewBag.FooterList_New, "FooterContentID2", "FooterList"), "Select", new { @class = "form-control" })
+                                    </div>
+                                    @*<div class="form-group">
+                                    @Html.Label("Footer_Content2")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextBoxFor(m => m.FooterContent2, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>*@
+                                    <br />
+                                    @if (@userInfo.RoleId > 0)
+                                    {
+
+
+                                        if (@Model.Id > 0)
+                                        {
+                                            <div class="form-group">
+                                                <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                                @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control" })
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="form-group">
+                                                <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                                @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group">
+                                            <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                            @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                        </div>
+                                    }
+
+                                    @if (userInfo.RoleId > 0)
+                                    {
+                                        <div class="form-group">
+                                            @Html.Label("Remark")<label class="MandatoryAsterick">*</label>
+                                            @Html.TextAreaFor(m => m.Remark, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group">
+                                            @Html.Label("Remark")<label class="MandatoryAsterick">*</label>
+                                            @Html.TextAreaFor(m => m.Remark, new { @class = "form-control", @placeholder = "", @autocomplete = "off", @disabled = "disabled" })
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+
+                }
+
+
+                else
+                {
+                    <div class="row">
+                        @Html.HiddenFor(m => m.Id)
+                        @Html.HiddenFor(m => m.TemplateId)
+                        <div class="col-sm-8">
+                            <div style="font-size:13px;color:blue;">
+                                <b>Note:-</b> There aren't limited options for the below editor to generate the mailer template, so please prepare the mailer in a Word document and paste it into the editor below.
+                            </div><br />
+                            @if (Template_Id == "14")
+                            {
+                                @Html.Label("Body Content ") <label class="MandatoryAsterick">*</label>
+                                @Html.TextAreaFor(m => m.html_content, new { @rows = "100" })
+
+                                @*<br />
+
+                            @Html.Label("Body Content ") <label class="MandatoryAsterick">*</label>
+                            @Html.TextAreaFor(m => m.html_contentwindchimes, new { @rows = "100" })*@
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    @Html.Label("Body Content ") <label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.html_content, new { @rows = "100" })
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.Label("Upload Image") <label class="MandatoryAsterick">*</label>
+                                <input type="file" id="uploadImage" class="form-control-file" name="attachment" />
+                            </div>
+
+                            @if (@Model.Id > 0)
+                            {
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        @Html.Label("Attachment") <label></label>
+                                        @Html.TextBoxFor(m => m.UploadImage, new { @class = "form-control", @autocomplete = "off", @readonly = "true" })
+                                    </div>
+                                </div>
+                            }
+                            <div class="form-group">
+                                @Html.Label("Heading ")<label class="MandatoryAsterick">*</label>
+                                @Html.TextBoxFor(m => m.Heading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                            </div>
+                            <br />
+                            @*<div class="form-group">
+                            @Html.Label("Sub-Heading ")<label></label>
+                            @Html.TextAreaFor(m => m.SubHeading, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                        </div>
+                        <br />*@
+
+                            <div class="form-group">
+                                <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content1: ")<label class="MandatoryAsterick">*</label>
+                                @Html.DropDownListFor(m => m.FooterContent1, new SelectList(ViewBag.FooterList, "FooterContentID", "Footercommunication"), "Select", new { @class = "form-control" })
+
+                            </div>
+                            <br />
+                            <div class="form-group">
+                                <i class="fa fa-info-circle"></i> @Html.Label(" Footer_Content2: ")<label class="MandatoryAsterick">*</label>
+                                @Html.DropDownListFor(m => m.FooterContent2, new SelectList(ViewBag.FooterList_New, "FooterContentID2", "FooterList"), "Select", new { @class = "form-control" })
+                            </div>
+                            <br />
+                            @if (@userInfo.RoleId > 0)
+                            {
+
+
+                                if (@Model.Id > 0)
+                                {
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                        @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control" })
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="form-group">
+                                        <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                        @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <i class="fa fa-info-circle"></i> @Html.Label(" Status: ")
+                                    @Html.DropDownListFor(m => m.Status, new SelectList(ViewBag.StatusList, "StatusId", "StatusName"), new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            }
+                            <br />
+
+                            @if (userInfo.RoleId > 0)
+                            {
+                                <div class="form-group">
+                                    @Html.Label("Remark")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.Remark, new { @class = "form-control", @placeholder = "", @autocomplete = "off" })
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    @Html.Label("Remark")<label class="MandatoryAsterick">*</label>
+                                    @Html.TextAreaFor(m => m.Remark, new { @class = "form-control", @placeholder = "", @autocomplete = "off", @disabled = "disabled" })
+                                </div>
+                            }
+                        </div>
+
+                    </div>
+                }
+
+
+                <div class="row">
+                    <div class=" col-md-1"></div>
+                    <div class="col-md-10">
+                        <div class="form-group text-right">
+                            @*<button id="btnSubmit" type="submit" class="btn btn-right btn-success"><i class="fa fa-save"></i> Submit</button>*@
+                            <button id="btnSubmit" type="submit" class="btn btn-right btn-success"><i class="fa fa-save"></i> @(Model.Id == 0 ? "Save" : "Update" )</button>
+                            <a href="javascript:void(0)" id="btnReset" class="btn btn-info" style="display:@(Model.Id==0?"bloack":"none")"><i class="fa fa-recycle"></i> Reset</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    @if (Model.Id > 0)
+    {
+        <!-- History Card Start -->
+        <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+                <div class="container-fluid px-3">
+                    <div class="d-flex justify-content-between">
+                        <span class="heading">History</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body p-2">
+                <div class="container-fluid p-0 table-responsive">
+                    <table id="tblHistory" class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Action By</th>
+                                <th>Log Description</th>
+                                <th>Remark</th>
+                                <th>Action Taken On</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (@ViewBag.lstActivityLog != null)
+                            {
+                                foreach (var item in ViewBag.lstActivityLog)
+                                {
+                                    <tr>
+                                        <td>@item.EmpName (@item.ActionTakenBy)</td>
+                                        <td>@item.LogDescription</td>
+                                        <td>@item.Remarks</td>
+                                        <td>@item.ActionTakenOn</td>
+                                        <td>@item.StatusName</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    }
+
+</div>
+
+
+
+@Scripts.Render("~/bundles/jquery")
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        //$("#tblWalkthon").DataTable({
+        //    searching: false,
+        //    paging: false,
+        //    ordering: false,
+        //    info: false,
+        //});
+
+        var model = @Html.Raw(Json.Encode(Model));
+        var TemplateID = $("#TemplateId").val();
+        var Id = $("#Id").val();
+        $("#btn-back").attr("href", '@Url.Action("Template", "Home")'+'?TemplateId=' + @Model.TemplateId);
+
+        $("#tblHistory").dataTable({
+            searching: true,
+            paging: true,
+            ordering: false,
+            info: true
+        });
+
+            //ClassicEditor
+            //    .create(document.querySelector('#html_content'))
+            //    .then(editor => {
+            //        console.log(editor);
+            //        ClassicEditor.replace("body", "350px");
+            //    })
+            //    .catch(error => {
+            //        console.error(error);
+            //    });
+            });
+        CKEDITOR.replace('html_content', {
+            height: '500px', 
+    });
+    CKEDITOR.replace('html_contentwindchimes', {
+            height: '200px', 
+    }); CKEDITOR.replace('htmlContent', {
+            height: '200px', 
+    });
+
+
+
+        //CKEDITOR.replace('html_content', {
+
+        //});
+
+
+    $("body").on("click", "#btnAdd", function () {
+        //Reference the Name and Country TextBoxes.
+        var txtEmpName = $("#txtEmpName");
+        var txtPrize = $("#txtPrize");
+        //Get the reference of the Table's TBODY element.
+        var tBody = $("#tblWalkthon > TBODY")[0];
+
+        //Add Row.
+        var row = tBody.insertRow(-1);
+
+        //Add Name cell.
+        var cell = $(row.insertCell(-1));
+        cell.html(txtEmpName.val());
+
+        //Add Country cell.
+        cell = $(row.insertCell(-1));
+        cell.html(txtPrize.val());
+
+        //Add Button cell.
+        cell = $(row.insertCell(-1));
+        var btnRemove = $("<input />");
+        btnRemove.attr("type", "button");
+        btnRemove.attr("onclick", "Remove(this);");
+        btnRemove.val("Remove");
+        cell.append(btnRemove);
+
+        function Remove(button) {
+            //Determine the reference of the Row using the Button.
+            var row = $(button).closest("TR");
+            var name = $("TD", row).eq(0).html();
+            if (confirm("Do you want to delete: " + name)) {
+                //Get the reference of the Table.
+                var table = $("#tblWalkthon")[0];
+
+                //Delete the Table row using it's Index.
+                table.deleteRow(row[0].rowIndex);
+            }
+        };
+
+        //Clear the TextBoxes.
+        txtEmpName.val("");
+        txtPrize.val("");
+    });
+
+    $("body").on("click", "#btnAdded", function () {
+        debugger;
+        //Reference the Name and Country TextBoxes.
+        var txtEmpName2 = $("#txtEmpName2");
+        var txtPrize2 = $("#txtPrize2");
+        //Get the reference of the Table's TBODY element.
+        var tBody = $("#tblWalkthon_Table2 > TBODY")[0];
+
+        //Add Row.
+        var row = tBody.insertRow(-1);
+
+        //Add Name cell.
+        var cell = $(row.insertCell(-1));
+        cell.html(txtEmpName2.val());
+
+        //Add Country cell.
+        cell = $(row.insertCell(-1));
+        cell.html(txtPrize2.val());
+
+        //Add Button cell.
+        cell = $(row.insertCell(-1));
+        var btnRemove = $("<input />");
+        btnRemove.attr("type", "button");
+        btnRemove.attr("onclick", "Remove(this);");
+        btnRemove.val("Remove");
+        cell.append(btnRemove);
+
+        function Remove(button) {
+            //Determine the reference of the Row using the Button.
+            var row = $(button).closest("TR");
+            var name = $("TD", row).eq(0).html();
+            if (confirm("Do you want to delete: " + name)) {
+                //Get the reference of the Table.
+                var table = $("#tblWalkthon_Table2")[0];
+
+                //Delete the Table row using it's Index.
+                table.deleteRow(row[0].rowIndex);
+            }
+        };
+
+        //Clear the TextBoxes.
+        txtEmpName2.val("");
+        txtPrize2.val("");
+    });
+
+
+    $("#form").submit(function (e) {
+
+            if ($("#FooterContent1").val() == "") {
+                toastr.warning("Footer Content1 is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#FooterContent2").val() == "") {
+                toastr.warning("Footer Content2 is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#Date").val() == "") {
+                toastr.warning("Date is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#Phase").val() == "") {
+                toastr.warning("Phase is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#Heading").val() == "") {
+                toastr.warning("Heading is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#Tableheader1").val() == "") {
+                toastr.warning("Table Header1 is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#Tableheader2").val() == "") {
+                toastr.warning("Table Header2 is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#ImageSideContent").val() == "") {
+                toastr.warning("Image Side Content is Required", "MailerTemplate");
+                return false;
+            }
+            if ($("#LabelAfterImage").val() == "") {
+                toastr.warning("Label After Image is Required", "MailerTemplate");
+                return false;
+            }
+            if (($("#uploadImage").val() == "") && ($("#UploadImage").val() == "")) {
+                toastr.warning("Please select image.", "Warning");
+                return false;
+            }
+
+        debugger;
+
+            if (@Model.TemplateId==17) {
+                var tBody = $("#tblWalkthon > TBODY")[0];
+                var rows = tBody.children;
+                let WalkhethonModels = [];
+                debugger;
+                for (let row of rows) {
+                    let WalkhethonModel = {};
+                    let cells = row.children;
+                    WalkhethonModel.Name = cells[0].textContent;
+                    WalkhethonModel.Prize = cells[1].textContent;
+                    WalkhethonModels.push(WalkhethonModel);
+                }
+                $("#walkhethonModelList").val(JSON.stringify(WalkhethonModels));
+
+
+
+                //var tBody = $("#tblWalkthon_Table2 > TBODY")[0];
+                //var rows = tBody.children;
+                //let WalkhethonModelslist = [];
+                //debugger;
+                //for (let row of rows) {
+                //    let WalkhethonModelslists = {};
+                //    let cells = row.children;
+                //    WalkhethonModelslist.NameTable2 = cells[0].textContent;
+                //    WalkhethonModelslist.PrizeTable2 = cells[1].textContent;
+                //    WalkhethonModelslists.push(WalkhethonModelslist);
+                //}
+                //$("#walkhethonModelListTable2").val(JSON.stringify(WalkhethonModelslists));
+            }
+
+
+            debugger;
+            $("#Status").prop("disabled", false);
+
+        });
+
+        $("#btnReset").click(function () {
+            debugger;
+            $("#Heading").val("");
+            $("#SubHeading").val("");
+            $("#html_content").val("");
+            $("#FooterContent1").val("");
+            $("#FooterContent2").val("");
+
+        });
+</script>
+
+
+
+
+

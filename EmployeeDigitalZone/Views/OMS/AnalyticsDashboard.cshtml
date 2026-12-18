@@ -1,0 +1,125 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@using EmployeeDigitalZone.CommonCls
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+
+<article id="content" class="col-12 col-md-12">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Inventory_Dashboard_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Inventory Dashboard.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Inventory_Dashboard_URL" target="_blank">Inventory Dashboard</a></time>
+                <h2><a href="@EnumCls.OMSUrl.Inventory_Dashboard_URL" target="_blank" class="ellipsis_2_line">OMS Inventory Details.</a></h2>
+            </div>
+        </div>*@
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Installed_WTG_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Installed Base.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Installed_WTG_URL" target="_blank">Installed WTG's Base </a></time>
+                <h2><a href="@EnumCls.OMSUrl.Installed_WTG_URL" target="_blank" class="ellipsis_2_line">Installed WTG's Base </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Machine_Availability_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Machine Availability.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Machine_Availability_URL" target="_blank">Machine Availability </a></time>
+                <h2><a href="@EnumCls.OMSUrl.Machine_Availability_URL" target="_blank" class="ellipsis_2_line">State / Site review Dashboard </a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.MA_Balance_hour_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Machine Availability - Balance Hours.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.MA_Balance_hour_URL" target="_blank">MA - Balance hour </a></time>
+                <h2><a href="@EnumCls.OMSUrl.MA_Balance_hour_URL" target="_blank" class="ellipsis_2_line">To achieve Targeted MA %</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.MA_Lost_Bucketing_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Machine Availability - Waterfall Analysis.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.MA_Lost_Bucketing_URL" target="_blank">MA - Lost Bucketing</a></time>
+                <h2><a href="@EnumCls.OMSUrl.MA_Lost_Bucketing_URL" target="_blank" class="ellipsis_2_line">MA Lost - Waterfall Analysis</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Energy_Availability_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Energy Availability.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Energy_Availability_URL" target="_blank">Energy Availability</a></time>
+                <h2><a href="@EnumCls.OMSUrl.Energy_Availability_URL"  target="_blank" class="ellipsis_2_line">Energy Availability.</a></h2>
+            </div>
+        </div>
+        
+        @*<div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Generation_Analysis_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Generation Analysis.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Energy_Availability_URL" target="_blank">Generation Analysis </a></time>
+                <h2><a href="@EnumCls.OMSUrl.Energy_Availability_URL"  target="_blank" class="ellipsis_2_line">Generation Analysis. </a></h2>
+            </div>
+        </div>*@
+        
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Major_Braekdown_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/MAjor Braekdown.jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Major_Braekdown_URL" target="_blank">Major Braekdown </a></time>
+                <h2><a href="@EnumCls.OMSUrl.Major_Braekdown_URL" target="_blank" class="ellipsis_2_line">Major Braekdown</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.Power_Curtailment_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Power Curtailment (PPC).jpg"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.Power_Curtailment_URL" target="_blank">Power Curtailment (PPC) </a></time>
+                <h2><a href="@EnumCls.OMSUrl.Power_Curtailment_URL"  target="_blank" class="ellipsis_2_line">Power Curtailment (PPC)</a></h2>
+            </div>
+        </div>
+        
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.PM_NC_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Preventive Maintenance & NC.JPG"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.PM_NC_URL" target="_blank">Preventive Maintenance & NC </a></time>
+                <h2><a href="@EnumCls.OMSUrl.PM_NC_URL" target="_blank" class="ellipsis_2_line">Preventive Maintenance & NC</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="@EnumCls.OMSUrl.MAJOR_Stopages_URL" target="_blank"><img alt="image description" src="~/BusinessImages/OMS/Preventive Maintenance & NC.JPG"></a>
+                </div>
+                <time><a href="@EnumCls.OMSUrl.MAJOR_Stopages_URL" target="_blank">Major Stoppages  </a></time>
+                <h2><a href="@EnumCls.OMSUrl.MAJOR_Stopages_URL" target="_blank" class="ellipsis_2_line">Major Stoppages </a></h2>
+            </div>
+        </div>
+
+    </section>
+</article>
+

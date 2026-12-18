@@ -1,0 +1,96 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<section class="blocks-slider container-fluid">
+    <div class="row">
+        <div class="mask">
+
+            @{
+                String bgCustomer = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../../BusinessImages/OMS/Customer-New.jpg');" : "url('~/../../BusinessImages/OMS/Customer-New.jpg');";
+                String bgWTG = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../../BusinessImages/OMS/WTG.jpg');" : "url('~/../../BusinessImages/OMS/WTG.jpg');";
+                String bgPeople = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../../BusinessImages/OMS/PPL.jpg');" : "url('~/../../BusinessImages/OMS/PPL.jpg');";
+                String bgAccespoint = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../../BusinessImages/OMS/Access Point.jpg');" : "url('~/../../BusinessImages/OMS/Access Point.jpg');";
+                String bgProcess = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../../BusinessImages/OMS/Process-New.jpg');" : "url('~/../../BusinessImages/OMS/Process-New.jpg');";
+                String bgWindchimes = ViewContext.RouteData.Values["action"].ToString() == "Index" ? "url('~/../All_EDZ_Images/Home Page-Windchimes.jpg');" : "url('../All_EDZ_Images/Home Page-Windchimes.jpg');";
+            }
+
+           
+            <div class="slide" style="background-image: @bgCustomer">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("Customer", "OMS")">Customer</a></h2>                      
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide hidden-xs" style="background-image: @bgWTG">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("WTG", "OMS")">WTG</a></h2>
+                        @*<time datetime="2011-01-12"><a href="#">2nd january, 2016</a></time>
+                    <a href="@Url.Action("BusinessApplication", "Home")" class="read-more">Continue Reading</a>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide active hidden-xs" style="background-image: @bgPeople">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("People", "OMS")">People</a></h2>
+                        @*<time datetime="2011-01-12"><a href="#" ">2nd january, 2016</a></time>
+                    <a href="@Url.Action("ExplorerPortal", "Home")" class="read-more">Continue Reading</a>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide hidden-xs" style="background-image: @bgProcess">
+
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("Process", "OMS")">Process</a></h2>
+                        @*<time datetime="2011-01-12"><a href="#">2nd january, 2016</a></time>
+                    <a href="@Url.Action("BusinessApplication", "Home")" class="read-more">Continue Reading</a>*@
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide hidden-xs" style="background-image: @bgAccespoint">
+                <div class="align-holder">
+                    <div class="align">
+                        <h2><a href="@Url.Action("AccessPoint", "OMS")">Access Point</a></h2>
+                        @*<time datetime="2011-01-12"><a href="#">2nd january, 2016</a></time>
+                    <a href="javascript:windchimpsPost()" class="read-more">Continue Reading</a>*@
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+
+    function windchimpsPost() {
+            var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+            window.open("https://ses.suzlon.com/SuzlonExp?DomainId=" + session.DomainID, 'blank').focus();
+        }
+
+    function CEOConnect() {
+        window.open("~/CEODashboard.aspx", '_blank').focus();
+            }
+
+</script>

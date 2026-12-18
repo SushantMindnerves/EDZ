@@ -1,0 +1,175 @@
+﻿@using System.Web.Optimization
+@using EmployeeDigitalZone.Models
+@{
+    ViewBag.Title = "";
+    UserInfoModel _userInfo = (UserInfoModel)HttpContext.Current.Session["__userDetails"];
+}
+
+<article id="content" class="col-xs-12 col-md-9">
+    <section class="posts-blocks extra wow fadeInUp" data-wow-delay="0.4s">
+
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:LCPost()"><img alt="image description" src="~/BusinessImages/Finance/Letter of Credit.jpg"></a>
+                </div>
+                <time><a href="javascript:LCPost()">Letter Of Credit(LC) </a></time>
+                <h2><a href="javascript:LCPost()" class="ellipsis_2_line">Takes care of the credit Note management rekated to credit to be obtained from the banks for the materials</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ForeignpaymentpPost()"><img alt="image description" src="~/BusinessImages/Finance/Foreign Payments.jpg"></a>
+                </div>
+                <time><a href="javascript:ForeignpaymentpPost()">Foreign Payment</a></time>
+                <h2><a href="javascript:ForeignpaymentpPost()" class="ellipsis_2_line">To manage foreign payment.</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:Vendorinvoice()"><img alt="image description" src="~/BusinessImages/Finance/VEndor Invoicing.jpg"></a>
+                </div>
+                <time><a href="javascript:Vendorinvoice()">Vendor Invoicing </a></time>
+                <h2><a href="javascript:Vendorinvoice()" class="ellipsis_2_line">System for processing invoices, approval and SAP posting</a></h2>
+            </div>
+        </div>
+
+        <div class="post-block single-post-block">
+            <div class="post-holder" >
+                <div class="img-holder">
+                    <a href="javascript:VendorMaster()"><img alt="image description" src="~/BusinessImages/Finance/Vendor Master Creation.jpg"></a>
+                </div>
+                <time><a href="javascript:VendorMaster()">Vendor Master Creation</a></time>
+                <h2><a href="javascript:VendorMaster()" class="ellipsis_2_line">This application is used to create Vendor Code</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:BankKey()"><img alt="image description" src="~/BusinessImages/Finance/Bank Key.jpg"></a>
+                </div>
+                <time><a href="javascript:BankKey()">Bank Key</a></time>
+                <h2><a href="javascript:BankKey()" class="ellipsis_2_line">This application is used to create Bank Key</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:GLAccount()"><img alt="image description" src="~/BusinessImages/Finance/GL Account.jpg"></a>
+                </div>
+                <time><a href="javascript:GLAccount()">GL-Account</a></time>
+                <h2><a href="javascript:GLAccount()" class="ellipsis_2_line">This application is used to create/Extend/Block/Unblock GL</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:CashBankPost()"><img alt="image description" src="~/BusinessImages/Finance/Cash & Bank.jpg"></a>
+                </div>
+                <time><a href="javascript:CashBankPost()">Cash & Bank</a></time>
+                <h2><a href="javascript:CashBankPost()" class="ellipsis_2_line">Digitation of Cash & Bank activities</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ExpenseReimbursement()"><img alt="image description" src="~/BusinessImages/Finance/Expence Reimbursment.jpg"></a>
+                </div>
+                <time><a href="javascript:ExpenseReimbursement()">Expenses Reimbursement</a></time>
+                <h2><a href="javascript:ExpenseReimbursement()" class="ellipsis_2_line">Employee can reimburse the expenses(Mobile or Conveyance and/or Other) spent for company</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ApprovalForExpense()"><img alt="image description" src="~/BusinessImages/Finance/Approval for Expense.jpg"></a>
+                </div>
+                <time><a href="javascript:ApprovalForExpense()">Approval For Expense</a></time>
+                <h2><a href="javascript:ApprovalForExpense()" class="ellipsis_2_line">Approval of additional expenditure (for reasons such as Standard requirement, any damage, Theft, Extra Work, Other reasons,etc.)</a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="javascript:ITDPost()"><img alt="image description" src="~/SelfServiceImage/Income Tax Decleration.jpg"></a>
+                </div>
+                <time><a href="javascript:ITDPost()">Income Tax Declaration (ITD)</a></time>
+                <h2><a href="javascript:ITDPost()" class="ellipsis_2_line">Income Tax Declaration Portal </a></h2>
+            </div>
+        </div>
+        <div class="post-block single-post-block">
+            <div class="post-holder">
+                <div class="img-holder">
+                    <a href="~/Form16Request.aspx" target="_blank"><img alt="image description" src="~/SelfServiceImage/Form 16.jpg"></a>
+                </div>
+                <time><a href="~/Form16Request.aspx" target="_blank">Form-16</a></time>
+                <h2><a href="~/Form16Request.aspx" target="_blank" class="ellipsis_2_line">Employee generate the Form 16 from SES portal</a></h2>
+            </div>
+        </div>
+    </section>
+</article>
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+@if (ViewBag.ResultMsg != null)
+{
+    <script type="text/javascript">toastr.warning("@ViewBag.ResultMsg", "EmployeeProfile");</script>
+}
+
+<script type="text/javascript">
+    var session = @Html.Raw(Json.Encode(Session["__userDetails"]));
+    var CurUsr = @Html.Raw(Json.Encode(Session["Usr"]));
+
+    function LCPost() {
+       // window.open("https://uat-int.suzlon.com/LC/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+        window.open("https://apps.suzlon.com/lc/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+
+        }
+
+    function ForeignpaymentpPost() {
+        //window.open("https://uat-ext.suzlon.com/FOREIGNPMT/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+        window.open("https://foreignpmt.suzlon.com/Login.aspx?usr=" + btoa(session.DomainID), '_blank').focus();
+    }
+
+    function Vendorinvoice() {
+        //window.open("http://selpunbpm:50002/Account/Login?returnUrl=" + btoa(session.DomainID), '_blank').focus();
+        window.open("http://vi.suzlon.com/Account/Login?returnUrl=" + btoa(session.DomainID), '_blank').focus();
+    }
+       function ExpenseReimbursement() {
+       // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+          window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Expense/Reimbursement/index", '_blank').focus();
+    }
+    function VendorMaster() {
+        //window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/VendorMaster/Index", '_blank').focus();
+         window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/VendorMaster/Index", '_blank').focus();
+    }
+    function BankKey() {
+       // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/BankKey/Index", '_blank').focus();
+         window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/BankKey/Index", '_blank').focus();
+    }
+
+    function GLAccount() {
+       // window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/GLAccount/Create", '_blank').focus();
+          window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/GLAccount/Create", '_blank').focus();
+    }
+    function ApprovalForExpense() {
+        //window.open("https://uat-int.suzlon.com/Sez/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/AppExpense/Index", '_blank').focus();
+         window.open(" https://apps.suzlon.com/EmpSelfServices/Dashboard/Index?Param=" + btoa(session.DomainID) + "#/Finance/AppExpense/Index", '_blank').focus();
+    }
+
+
+    function CashBankPost() {
+        //window.open("https://uat-int.suzlon.com/suzlonbpp/Login.aspx?param=" + (session.DomainID), '_blank').focus();
+        window.open("https://apps.suzlon.com/Suzlonbpp/Login.aspx?param=" + btoa(session.DomainID), '_blank').focus();
+    }
+    
+	
+	function ITDPost() {
+      //window.open("https://uat-int.suzlon.com/ITD/Login.aspx?uname=" + btoa(session.DomainID), '_blank').focus();
+       window.open("https://itd.suzlon.com/Login.aspx?Uname=" + btoa(session.DomainID), '_blank').focus();
+    }
+</script>
